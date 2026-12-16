@@ -6,7 +6,6 @@ use mindex::pieces::PieceSet;
 use mindex::state::{Question, State};
 use mindex::tokenizer::Tokenizer;
 use mindex::Runtime;
-use rand::prelude::*;
 use std::fs;
 use std::path::PathBuf;
 
@@ -84,7 +83,7 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn train(data: PathBuf, out: PathBuf, max_vocab: usize, dim: usize, layers: usize, heads: usize) -> Result<(), Box<dyn std::error::Error>> {
-    use mindex::train::{train_mlm, Trainer, default_corpus, save_corpus};
+    use mindex::train::{train_mlm, Trainer, default_corpus};
     use rand::prelude::*;
 
     // Collect training files

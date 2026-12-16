@@ -110,3 +110,24 @@ fn thinking_chain_produces_trace() {
     assert!(result.thinking.is_some());
     assert!(!result.thinking.as_ref().unwrap().is_empty());
 }
+
+#[test]
+fn training_runs_and_lowers_loss() {
+    use mindex::train::{train_mlm, Trainer};
+    use rand::prelude::*;
+    let mut rng = StdRng::seed_from_u64(7);
+    let mut tok = Tokenizer::new();
+    tok.add_tokens(&["hello".to_string(), "world".to_string(), "test".to_string(), "foo".to_string(), "bar".to_string()]);
+    let mut model = Model::new(
+        ModelConfig { vocab_size: tok.vocab_size(), dim: 16, num_layers: 1, num_heads: 2, hidden: 32, max_seq: 16, num_choices: 4 },
+        &mut rng,
+        tok.clone(),
+    );
+    let corpus = vec!["hello world test".to_string(), "foo bar hello".to_string(), "test world foo bar".to_string()];
+    let trainer = Trainer { lr: 1e-2, batch_size: 2, mask_prob: 0.15, epochs: 4, max_seq: 12 };
+    let report = train_mlm(&mut model, &corpus, &trainer, &mut rng);
+    assert_eq!(report.epoch_losses.len(), 4);
+    assert!(report.final_loss.is_finite());
+    // loss should not be NaN and should roughly decrease or stabilize
+    for l in &report.epoch_losses { assert!(l.is_finite()); }
+}

@@ -1,4 +1,4 @@
-//! Error types for the modular-mind runtime.
+//! Error types for the mindex runtime.
 
 use thiserror::Error;
 

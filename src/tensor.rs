@@ -97,7 +97,6 @@ impl Tensor {
         // last-dim broadcast: self [.., d], other [d]
         if self.rank() >= 1 && other.rank() == 1 && *self.shape.last().unwrap() == other.shape[0] {
             let d = *self.shape.last().unwrap();
-            let batch = self.data.len() / d;
             let mut out = Vec::with_capacity(self.data.len());
             for i in 0..self.data.len() {
                 out.push(self.data[i] + other.data[i % d]);

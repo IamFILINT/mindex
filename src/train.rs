@@ -222,14 +222,11 @@ fn add_into(dst: &mut [f32], src: &[f32]) {
 struct LayerCache {
     x: Vec<f32>,              // layer input [seq, dim]
     q: Vec<f32>, k: Vec<f32>, v: Vec<f32>,   // [seq, dim]
-    attn_out: Vec<f32>,       // [seq, dim]
     residual1: Vec<f32>,      // [seq, dim]
     ln1_out: Vec<f32>,        // [seq, dim]
     ln1_mean: Vec<f32>, ln1_inv: Vec<f32>,
     hidden: Vec<f32>,         // [seq, hidden]
-    out2: Vec<f32>,           // [seq, dim]
     residual2: Vec<f32>,      // [seq, dim]
-    ln2_out: Vec<f32>,        // [seq, dim]
     ln2_mean: Vec<f32>, ln2_inv: Vec<f32>,
     attn_probs: Vec<f32>,     // [num_heads, seq, seq]
     attn_ctx: Vec<f32>,       // [seq, dim]
@@ -303,8 +300,8 @@ fn model_forward(model: &Model, ids: &[usize]) -> (Vec<f32>, Vec<LayerCache>) {
         let (ln2o, lm2, li2) = layernorm_fwd(&r2, seq, dim, &layer.ln2.weight.data, &layer.ln2.bias.data, 1e-5);
 
         h = ln2o.clone();
-        caches.push(LayerCache { x, q, k, v, attn_out: attn_proj, residual1: r1, ln1_out: ln1o,
-            ln1_mean: lm1, ln1_inv: li1, hidden: hidden_out, out2, residual2: r2, ln2_out: ln2o,
+        caches.push(LayerCache { x, q, k, v, residual1: r1, ln1_out: ln1o,
+            ln1_mean: lm1, ln1_inv: li1, hidden: hidden_out, residual2: r2,
             ln2_mean: lm2, ln2_inv: li2, attn_probs: probs, attn_ctx: ctx });
     }
 
@@ -437,7 +434,7 @@ fn mlm_single(model: &Model, ids: &[usize], mask_prob: f32, rng: &mut impl RngCo
         n_masked += 1;
         let dl = &mut dlogits[i * vocab..];
         for c in 0..vocab {
-            let p = ((lg[c] - mx).exp() / s);
+            let p = (lg[c] - mx).exp() / s;
             dl[c] = p - if c == t { 1.0 } else { 0.0 };
         }
     }

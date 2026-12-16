@@ -1,10 +1,10 @@
-# modular-mind
+# mindex
 
 A modular AI runtime in pure Rust: a **decision model with an internal thinking chain**, built from file-based pieces, CPU-only, trains on your own data.
 
 ## What it is
 
-`modular-mind` is not one fixed model. It's a runtime that assembles **swappable pieces** — tokenizer, encoder, decision head — into a decision model that:
+`mindex` is not one fixed model. It's a runtime that assembles **swappable pieces** — tokenizer, encoder, decision head — into a decision model that:
 
 - Takes a **state** (text / JSON / text array)
 - Runs one or more **typed questions** in parallel: `noul` (yes/no), `choice` (pick one), `score` (rate on a scale), `thinking` (internal chain-of-thought trace)
