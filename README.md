@@ -1,0 +1,78 @@
+# modular-mind
+
+A modular AI runtime in pure Rust: a **decision model with an internal thinking chain**, built from file-based pieces, CPU-only, trains on your own data.
+
+## What it is
+
+`modular-mind` is not one fixed model. It's a runtime that assembles **swappable pieces** — tokenizer, encoder, decision head — into a decision model that:
+
+- Takes a **state** (text / JSON / text array)
+- Runs one or more **typed questions** in parallel: `noul` (yes/no), `choice` (pick one), `score` (rate on a scale), `thinking` (internal chain-of-thought trace)
+- Returns **typed answers with probabilities and calibrated confidence**
+- Optionally runs a **thinking chain**: internal thought → conditioned action decision
+
+The same core can behave as a decision model, a small generative LLM, or a hybrid that thinks internally before deciding.
+
+## Why
+
+- **No GPU, no big RAM**: pure Rust CPU math, tiny footprint, trains on commodity hardware.
+- **Everything is a file**: model config, vocab, weights, head configs live as files under `pieces/`. Swap a piece directory to change behavior without rewriting code.
+- **Trains on your data**: `cargo run -- train` builds a tokenizer + initializes pieces from your `.txt` files.
+- **CI-compiled**: builds and tests run on GitHub Actions, not locally required.
+
+## Quick start
+
+```bash
+# 1. Initialize empty pieces
+cargo run -- init --out pieces
+
+# 2. Train tokenizer + init pieces from your text files
+mkdir -p data && echo "your training text" > data/train.txt
+cargo run -- train --data data --out pieces --max-vocab 2048 --dim 128 --layers 2 --heads 4
+
+# 3. Run a decision
+cargo run -- decide --pieces pieces --state "production returning 500s, three failed deploys"
+```
+
+Example output:
+
+```json
+{
+  "answers": [
+    { "id": "needs_human", "noul": 0.92, "confidence": 0.84, "type": "Noul" },
+    { "id": "route", "selected": "technical", "confidence": 0.71, "type": "Choice" },
+    { "id": "urgency", "score": 1.8, "confidence": 0.7, "type": "Score" }
+  ],
+  "thinking": "Thinking about ... via urgency assessment ...",
+  "elapsed_ms": 3
+}
+```
+
+## Project layout
+
+```
+pieces/
+  tokenizer/   config.json + vocab/tokenizer.json   (swappable)
+  encoder/     config.json + weights.json            (swappable)
+  head/        config.json + weights.json            (swappable)
+data/          your .txt training files
+src/           pure Rust implementation
+.github/workflows/ci.yml  GitHub Actions: build + test + clippy
+```
+
+## Question types
+
+| Type | Purpose | Output |
+|------|---------|--------|
+| `noul` | yes/no judgment | probability of true + confidence |
+| `choice` | pick from options | selected choice + per-option probabilities + confidence |
+| `score` | rate on ordered scale | score + level probabilities + confidence |
+| `thinking` | internal trace | thought string + confidence (feeds later decisions) |
+
+## CI
+
+GitHub Actions installs stable Rust, builds in release mode, runs `cargo test`, and runs clippy on every push/PR.
+
+## License
+
+MIT

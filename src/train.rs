@@ -1,0 +1,661 @@
+//! Training: MLM (mask + predict tokens) with reverse-mode backprop,
+//! Adam optimizer, and a synthetic-corpus generator (teacher distillation).
+
+use crate::model::Model;
+use crate::state::{Entry, Question, State};
+use crate::tokenizer::Tokenizer;
+use rand::prelude::*;
+use std::path::Path;
+
+pub struct Trainer {
+    pub lr: f32,
+    pub batch_size: usize,
+    pub mask_prob: f32,
+    pub epochs: usize,
+    pub max_seq: usize,
+}
+
+impl Default for Trainer {
+    fn default() -> Self {
+        Trainer { lr: 1e-3, batch_size: 8, mask_prob: 0.15, epochs: 5, max_seq: 32 }
+    }
+}
+
+pub struct TrainReport {
+    pub epoch_losses: Vec<f32>,
+    pub final_loss: f32,
+}
+
+// ===========================================================================
+// Teacher corpus (distilled knowledge)
+// ===========================================================================
+
+pub fn default_corpus() -> Vec<String> {
+    const CORPUS: &[&str] = &[
+        "production is down and the site is returning 500 errors for every user",
+        "payment processing has completely stopped customers cannot pay",
+        "database is unreachable the whole application is offline",
+        "users are locked out and cannot log in at all right now",
+        "the checkout page is broken and we are losing revenue every minute",
+        "api latency has spiked to 30 seconds and requests are timing out",
+        "memory usage keeps growing until the server crashes every few hours",
+        "all deployments are failing the build is red and nothing ships",
+        "security incident unauthorized access to the customer database",
+        "the site is fully unavailable and customers are complaining loudly",
+        "the export button sometimes does not download the report",
+        "search results are slow but they eventually return correct data",
+        "the mobile layout is misaligned on small phones",
+        "emails are delayed by about an hour but they still arrive",
+        "password reset link expires too quickly for the customer to use",
+        "the dashboard shows stale numbers until the user refreshes",
+        "some users see a blank profile picture randomly",
+        "the printer dialog hangs and needs to be cancelled manually",
+        "error messages are shown in english instead of the local language",
+        "billing invoice totals are slightly off by a few cents",
+        "the beta feature flag does not apply to some accounts",
+        "the footer copyright year still says 2021",
+        "colour contrast on the secondary button could be improved",
+        "the favicon is missing in some browsers",
+        "text in the newsletter template has a small typo",
+        "icons are slightly misaligned on high dpi screens",
+        "the loading spinner jitter is a little choppy",
+        "documentation links point to the old help center",
+        "tooltip text wraps awkwardly on narrow screens",
+        "the office will be closed on friday for maintenance",
+        "our team meeting is scheduled for tuesday morning as usual",
+        "please review the attached quarterly report before next week",
+        "we welcome the new engineers joining the platform team",
+        "the package arrived safely at the reception desk",
+        "coffee and snacks are available in the kitchen area",
+        "photos from the conference are now in the shared album",
+        "thanks everyone for joining the workshop this afternoon",
+        "happy holidays to the entire distributed team",
+        "the new parking policy starts on the first of next month",
+        "the training session recorded for remote participants",
+        "lunch is provided for attendees during the full day event",
+        "the meeting notes and action items were published to the wiki",
+        "we updated the team photo on the about page",
+        "books donated to the office library sorted by topic",
+        "the reception desk moved to the ground floor near the entrance",
+        "plant watering duty rotates between the floor volunteers",
+        "seating plan changed to open the collaboration corner",
+    ];
+    CORPUS.iter().map(|s| s.to_string()).collect()
+}
+
+pub fn default_decisions() -> (Vec<State>, Vec<Question>) {
+    let states = vec![
+        State { entry: Entry::text("production is down and the site is returning 500 errors for every user") },
+        State { entry: Entry::text("payment processing has completely stopped customers cannot pay") },
+        State { entry: Entry::text("the mobile layout is misaligned on small phones") },
+        State { entry: Entry::text("the footer copyright year still says 2021") },
+        State { entry: Entry::text("the office will be closed on friday for maintenance") },
+        State { entry: Entry::text("search results are slow but they eventually return correct data") },
+        State { entry: Entry::text("security incident unauthorized access to the customer database") },
+        State { entry: Entry::text("please review the attached quarterly report before next week") },
+    ];
+    let questions = vec![
+        Question::noul("urgent", "Does this require immediate human escalation?"),
+        Question::choice("team", "Which team should own this?", vec!["engineering".into(), "billing".into(), "facilities".into(), "other".into()]),
+        Question::score("priority", "How urgent is this issue?", vec!["low".into(), "medium".into(), "high".into()]),
+    ];
+    (states, questions)
+}
+
+pub fn save_corpus<P: AsRef<Path>>(dir: P) -> std::io::Result<()> {
+    let dir = dir.as_ref();
+    std::fs::create_dir_all(dir)?;
+    std::fs::write(dir.join("teacher_corpus.txt"), default_corpus().join("\n"))?;
+    Ok(())
+}
+
+// ===========================================================================
+// Flat-tensor helpers
+// ===========================================================================
+
+fn relu(x: &[f32]) -> Vec<f32> { x.iter().map(|v| v.max(0.0)).collect() }
+
+fn layernorm_fwd(x: &[f32], batch: usize, dim: usize, weight: &[f32], bias: &[f32], eps: f32) -> (Vec<f32>, Vec<f32>, Vec<f32>) {
+    let mut out = vec![0.0f32; batch * dim];
+    let mut means = vec![0.0f32; batch];
+    let mut invs = vec![0.0f32; batch];
+    for b in 0..batch {
+        let xb = &x[b * dim..];
+        let mean: f32 = xb.iter().sum::<f32>() / dim as f32;
+        let var: f32 = xb.iter().map(|v| { let d = v - mean; d * d }).sum::<f32>() / dim as f32;
+        let inv_std = 1.0 / (var + eps).sqrt();
+        means[b] = mean; invs[b] = inv_std;
+        let ob = &mut out[b * dim..];
+        for i in 0..dim { ob[i] = (xb[i] - mean) * inv_std * weight[i] + bias[i]; }
+    }
+    (out, means, invs)
+}
+
+fn layernorm_bwd(dout: &[f32], x: &[f32], batch: usize, dim: usize, mean: &[f32], inv_std: &[f32],
+                 weight: &[f32]) -> (Vec<f32>, Vec<f32>, Vec<f32>) {
+    let mut dx = vec![0.0f32; batch * dim];
+    let mut dw = vec![0.0f32; dim];
+    let mut db = vec![0.0f32; dim];
+    for b in 0..batch {
+        let xb = &x[b * dim..];
+        let db_row = &dout[b * dim..];
+        let dxb = &mut dx[b * dim..];
+        let m = mean[b]; let is = inv_std[b];
+        let mut sum_dy = 0.0f32;
+        let mut sum_dy_xn = 0.0f32;
+        for i in 0..dim {
+            let xn = (xb[i] - m) * is;
+            sum_dy += db_row[i] * weight[i];
+            sum_dy_xn += db_row[i] * weight[i] * xn;
+        }
+        for i in 0..dim {
+            let xn = (xb[i] - m) * is;
+            let term1 = db_row[i] * weight[i] * is;
+            let term2 = xn * sum_dy_xn / (dim as f32);
+            let term3 = sum_dy / (dim as f32);
+            dxb[i] = is * (term1 - term2 - term3);
+            dw[i] += db_row[i] * xn;
+            db[i] += db_row[i];
+        }
+    }
+    (dx, dw, db)
+}
+
+fn softmax_rows(logits: &[f32], rows: usize, cols: usize) -> Vec<f32> {
+    let mut out = vec![0.0f32; rows * cols];
+    for r in 0..rows {
+        let lg = &logits[r * cols..];
+        let ob = &mut out[r * cols..];
+        let mx = lg.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        let mut s = 0.0f32;
+        for c in 0..cols { let v = (lg[c] - mx).exp(); ob[c] = v; s += v; }
+        for c in 0..cols { ob[c] /= s; }
+    }
+    out
+}
+
+fn linear_fwd(x: &[f32], batch: usize, inp: usize, w: &[f32], out_dim: usize, bias: &[f32]) -> Vec<f32> {
+    let mut out = vec![0.0f32; batch * out_dim];
+    for b in 0..batch {
+        let xb = &x[b * inp..];
+        let ob = &mut out[b * out_dim..];
+        for j in 0..out_dim {
+            let mut acc = bias[j];
+            let wj = &w[j * inp..];
+            for p in 0..inp { acc += xb[p] * wj[p]; }
+            ob[j] = acc;
+        }
+    }
+    out
+}
+
+// backward linear: returns (dx[b,i], dw[j,i], db[j])
+fn linear_bwd(dout: &[f32], x: &[f32], batch: usize, inp: usize, out_dim: usize, w: &[f32]) -> (Vec<f32>, Vec<f32>, Vec<f32>) {
+    let mut dx = vec![0.0f32; batch * inp];
+    let mut dw = vec![0.0f32; out_dim * inp];
+    let mut db = vec![0.0f32; out_dim];
+    for b in 0..batch {
+        let db_row = &dout[b * out_dim..];
+        let xb = &x[b * inp..];
+        let dxb = &mut dx[b * inp..];
+        for j in 0..out_dim {
+            let d = db_row[j];
+            db[j] += d;
+            let wj = &w[j * inp..];
+            for p in 0..inp {
+                dw[j * inp + p] += d * xb[p];
+                dxb[p] += d * wj[p];
+            }
+        }
+    }
+    (dx, dw, db)
+}
+
+fn add_into(dst: &mut [f32], src: &[f32]) {
+    for (a, b) in dst.iter_mut().zip(src.iter()) { *a += b; }
+}
+
+// ===========================================================================
+// Forward pass with full cache
+// ===========================================================================
+
+struct LayerCache {
+    x: Vec<f32>,              // layer input [seq, dim]
+    q: Vec<f32>, k: Vec<f32>, v: Vec<f32>,   // [seq, dim]
+    attn_out: Vec<f32>,       // [seq, dim]
+    residual1: Vec<f32>,      // [seq, dim]
+    ln1_out: Vec<f32>,        // [seq, dim]
+    ln1_mean: Vec<f32>, ln1_inv: Vec<f32>,
+    hidden: Vec<f32>,         // [seq, hidden]
+    out2: Vec<f32>,           // [seq, dim]
+    residual2: Vec<f32>,      // [seq, dim]
+    ln2_out: Vec<f32>,        // [seq, dim]
+    ln2_mean: Vec<f32>, ln2_inv: Vec<f32>,
+    attn_probs: Vec<f32>,     // [num_heads, seq, seq]
+    attn_ctx: Vec<f32>,       // [seq, dim]
+}
+
+fn model_forward(model: &Model, ids: &[usize]) -> (Vec<f32>, Vec<LayerCache>) {
+    let dim = model.config.dim;
+    let seq = ids.len();
+    let num_heads = model.config.num_heads;
+    let head_dim = dim / num_heads;
+    let hidden = model.config.hidden;
+
+    let mut h = vec![0.0f32; seq * dim];
+    for i in 0..seq {
+        let src = &model.embedding.weight.data[ids[i] * dim..];
+        let pos = &model.pos_embedding.data[i * dim..];
+        let eb = &mut h[i * dim..];
+        for d in 0..dim { eb[d] = src[d] + pos[d]; }
+    }
+
+    let mut caches = Vec::with_capacity(model.encoder.layers.len());
+    for layer in &model.encoder.layers {
+        let x = h.clone();
+
+        let q = linear_fwd(&x, seq, dim, &layer.attention.q_proj.weight.data, dim, &layer.attention.q_proj.bias.data);
+        let k = linear_fwd(&x, seq, dim, &layer.attention.k_proj.weight.data, dim, &layer.attention.k_proj.bias.data);
+        let v = linear_fwd(&x, seq, dim, &layer.attention.v_proj.weight.data, dim, &layer.attention.v_proj.bias.data);
+
+        let mut scores = vec![0.0f32; num_heads * seq * seq];
+        for hh in 0..num_heads {
+            for i in 0..seq {
+                for j in 0..seq {
+                    let mut acc = 0.0f32;
+                    for d in 0..head_dim {
+                        acc += q[i * dim + hh * head_dim + d] * k[j * dim + hh * head_dim + d];
+                    }
+                    scores[hh * seq * seq + i * seq + j] = acc / (head_dim as f32).sqrt();
+                }
+            }
+        }
+        let probs = softmax_rows(&scores, num_heads * seq, seq);
+
+        let mut ctx = vec![0.0f32; seq * dim];
+        for hh in 0..num_heads {
+            for i in 0..seq {
+                for d in 0..head_dim {
+                    let mut acc = 0.0f32;
+                    for j in 0..seq {
+                        acc += probs[hh * seq * seq + i * seq + j] * v[j * dim + hh * head_dim + d];
+                    }
+                    ctx[i * dim + hh * head_dim + d] = acc;
+                }
+            }
+        }
+
+        let attn_proj = linear_fwd(&ctx, seq, dim, &layer.attention.out_proj.weight.data, dim, &layer.attention.out_proj.bias.data);
+
+        let mut r1 = vec![0.0f32; seq * dim];
+        for i in 0..(seq * dim) { r1[i] = x[i] + attn_proj[i]; }
+
+        let (ln1o, lm1, li1) = layernorm_fwd(&r1, seq, dim, &layer.ln1.weight.data, &layer.ln1.bias.data, 1e-5);
+
+        let w1o = linear_fwd(&ln1o, seq, dim, &layer.feed_forward.w1.weight.data, hidden, &layer.feed_forward.w1.bias.data);
+        let hidden_out = relu(&w1o);
+
+        let out2 = linear_fwd(&hidden_out, seq, hidden, &layer.feed_forward.w2.weight.data, dim, &layer.feed_forward.w2.bias.data);
+
+        let mut r2 = vec![0.0f32; seq * dim];
+        for i in 0..(seq * dim) { r2[i] = ln1o[i] + out2[i]; }
+
+        let (ln2o, lm2, li2) = layernorm_fwd(&r2, seq, dim, &layer.ln2.weight.data, &layer.ln2.bias.data, 1e-5);
+
+        h = ln2o.clone();
+        caches.push(LayerCache { x, q, k, v, attn_out: attn_proj, residual1: r1, ln1_out: ln1o,
+            ln1_mean: lm1, ln1_inv: li1, hidden: hidden_out, out2, residual2: r2, ln2_out: ln2o,
+            ln2_mean: lm2, ln2_inv: li2, attn_probs: probs, attn_ctx: ctx });
+    }
+
+    (h, caches)
+}
+
+// ===========================================================================
+// MLM training step
+// ===========================================================================
+
+pub fn train_mlm(model: &mut Model, corpus: &[String], trainer: &Trainer, rng: &mut impl RngCore) -> TrainReport {
+    let seqs: Vec<Vec<usize>> = corpus.iter()
+        .map(|l| model.tok.encode(l))
+        .map(|ids| ids.iter().take(trainer.max_seq).copied().collect())
+        .filter(|ids: &Vec<usize>| ids.len() >= 3)
+        .collect();
+    if seqs.is_empty() {
+        return TrainReport { epoch_losses: vec![], final_loss: f32::NAN };
+    }
+
+    let n_params = param_count(model);
+    let mut m = vec![0.0f32; n_params];
+    let mut v = vec![0.0f32; n_params];
+    let mut t = 0usize;
+    let (b1, b2, eps) = (0.9f32, 0.999f32, 1e-8f32);
+    let mut epoch_losses = Vec::new();
+
+    let mut flat = vec![0.0f32; n_params];
+    let offs = flat_offsets(model);
+
+    for _ in 0..trainer.epochs {
+        let mut shuffled = seqs.clone();
+        shuffled.shuffle(rng);
+        let mut loss_sum = 0.0f64;
+        let mut count = 0usize;
+
+        for batch in shuffled.chunks(trainer.batch_size) {
+            flat.iter_mut().for_each(|x| *x = 0.0);
+            let mut batch_loss = 0.0f32;
+            for ids in batch {
+                let (loss, g) = mlm_single(model, ids, trainer.mask_prob, rng, &offs);
+                batch_loss += loss;
+                add_into(&mut flat, &g);
+            }
+            batch_loss /= batch.len() as f32;
+            loss_sum += batch_loss as f64;
+            count += 1;
+            t += 1;
+            adam_apply(model, &flat, &mut m, &mut v, t, trainer.lr, b1, b2, eps);
+        }
+        epoch_losses.push((loss_sum / count.max(1) as f64) as f32);
+    }
+
+    TrainReport { final_loss: *epoch_losses.last().unwrap_or(&f32::NAN), epoch_losses }
+}
+
+fn param_count(model: &Model) -> usize {
+    let dim = model.config.dim;
+    let mut n = model.config.vocab_size * dim + model.config.max_seq * dim;
+    for l in &model.encoder.layers {
+        n += l.attention.q_proj.weight.len() + l.attention.q_proj.bias.len();
+        n += l.attention.k_proj.weight.len() + l.attention.k_proj.bias.len();
+        n += l.attention.v_proj.weight.len() + l.attention.v_proj.bias.len();
+        n += l.attention.out_proj.weight.len() + l.attention.out_proj.bias.len();
+        n += l.feed_forward.w1.weight.len() + l.feed_forward.w1.bias.len();
+        n += l.feed_forward.w2.weight.len() + l.feed_forward.w2.bias.len();
+        n += l.ln1.weight.len() + l.ln1.bias.len();
+        n += l.ln2.weight.len() + l.ln2.bias.len();
+    }
+    n += model.mlm_head.weight.len() + model.mlm_head.bias.len();
+    n
+}
+
+fn flat_offsets(model: &Model) -> Vec<(usize, usize)> {
+    let dim = model.config.dim;
+    let mut offs = Vec::new();
+    let mut cur = 0usize;
+    let push_range = |offs: &mut Vec<(usize, usize)>, cur: &mut usize, len: usize| {
+        offs.push((*cur, *cur + len));
+        *cur += len;
+    };
+    push_range(&mut offs, &mut cur, model.config.vocab_size * dim);        // embedding
+    push_range(&mut offs, &mut cur, model.config.max_seq * dim);          // pos
+    for l in &model.encoder.layers {
+        for lw in [&l.attention.q_proj, &l.attention.k_proj, &l.attention.v_proj, &l.attention.out_proj] {
+            push_range(&mut offs, &mut cur, lw.weight.len() + lw.bias.len());
+        }
+        for lw in [&l.feed_forward.w1, &l.feed_forward.w2] {
+            push_range(&mut offs, &mut cur, lw.weight.len() + lw.bias.len());
+        }
+        push_range(&mut offs, &mut cur, l.ln1.weight.len() + l.ln1.bias.len());
+        push_range(&mut offs, &mut cur, l.ln2.weight.len() + l.ln2.bias.len());
+    }
+    push_range(&mut offs, &mut cur, model.mlm_head.weight.len() + model.mlm_head.bias.len());
+    offs
+}
+
+fn mlm_single(model: &Model, ids: &[usize], mask_prob: f32, rng: &mut impl RngCore, offs: &[(usize, usize)]) -> (f32, Vec<f32>) {
+    let dim = model.config.dim;
+    let seq = ids.len();
+    let vocab = model.config.vocab_size;
+    let num_heads = model.config.num_heads;
+    let head_dim = dim / num_heads;
+    let hidden = model.config.hidden;
+
+    let mut mask = vec![false; seq];
+    for i in 1..seq - 1 { if rng.gen::<f32>() < mask_prob { mask[i] = true; } }
+    if !mask.iter().any(|&x| x) { mask[seq / 2] = true; }
+
+    let masked_ids: Vec<usize> = ids.iter().enumerate().map(|(i, &id)| {
+        if mask[i] { model.tok.vocab.get(Tokenizer::MASK).copied().unwrap_or(id) } else { id }
+    }).collect();
+
+    let (h, caches) = model_forward(model, &masked_ids);
+
+    let logits = linear_fwd(&h, seq, dim, &model.mlm_head.weight.data, vocab, &model.mlm_head.bias.data);
+
+    let mut dlogits = vec![0.0f32; seq * vocab];
+    let mut loss_sum = 0.0f32;
+    let mut n_masked = 0usize;
+    for i in 0..seq {
+        if !mask[i] { continue; }
+        let t = ids[i];
+        let lg = &logits[i * vocab..];
+        let mx = lg.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        let mut s = 0.0f32;
+        for c in 0..vocab { s += (lg[c] - mx).exp(); }
+        let lse = mx + s.ln();
+        loss_sum += lse - lg[t];
+        n_masked += 1;
+        let dl = &mut dlogits[i * vocab..];
+        for c in 0..vocab {
+            let p = ((lg[c] - mx).exp() / s);
+            dl[c] = p - if c == t { 1.0 } else { 0.0 };
+        }
+    }
+    let loss = loss_sum / n_masked.max(1) as f32;
+
+    let total: usize = offs.iter().map(|(_, s)| *s).sum();
+    let mut g = vec![0.0f32; total];
+
+    // mlm head grads
+    let (m_off, _) = *offs.last().unwrap();
+    let mlm_base = m_off;
+    let w_len = model.mlm_head.weight.len();
+    for i in 0..seq {
+        if !mask[i] { continue; }
+        let dl = &dlogits[i * vocab..];
+        let hi = &h[i * dim..];
+        for j in 0..vocab {
+            let d = dl[j];
+            for p in 0..dim { g[mlm_base + j * dim + p] += d * hi[p]; }
+            g[mlm_base + w_len + j] += d;
+        }
+    }
+
+    // dh [seq, dim]
+    let mut dh = vec![0.0f32; seq * dim];
+    for i in 0..seq {
+        if !mask[i] { continue; }
+        let dl = &dlogits[i * vocab..];
+        let dh_row = &mut dh[i * dim..];
+        for j in 0..vocab {
+            let d = dl[j];
+            let wj = &model.mlm_head.weight.data[j * dim..];
+            for p in 0..dim { dh_row[p] += d * wj[p]; }
+        }
+    }
+
+    // backward through encoder layers in reverse
+    let mut grad_h = dh;
+    for (li, layer) in model.encoder.layers.iter().enumerate().rev() {
+        let c = &caches[li];
+        let base = 2 + li * 8;
+
+        // ln2 backward -> (d_r2, dw_ln2, db_ln2)
+        let ln2_off = offs[base + 7];
+        let (d_r2, dw_ln2, db_ln2) = layernorm_bwd(&grad_h, &c.residual2, seq, dim, &c.ln2_mean, &c.ln2_inv, &layer.ln2.weight.data);
+        add_into(&mut g[ln2_off.0..ln2_off.0 + layer.ln2.weight.len()], &dw_ln2);
+        add_into(&mut g[ln2_off.0 + layer.ln2.weight.len()..ln2_off.1], &db_ln2);
+
+        // r2 = ln1o + out2  => d_ln1o = d_r2 ; dout2 = d_r2
+        let mut d_ln1o = d_r2.clone();
+        let dout2 = &d_r2;
+
+        // out2 = hidden @ W2^T + b2
+        let w2_off = offs[base + 5];
+        let (d_hidden, dw_w2, db_w2) = linear_bwd(dout2, &c.hidden, seq, hidden, dim, &layer.feed_forward.w2.weight.data);
+        add_into(&mut g[w2_off.0..w2_off.0 + layer.feed_forward.w2.weight.len()], &dw_w2);
+        add_into(&mut g[w2_off.0 + layer.feed_forward.w2.weight.len()..w2_off.1], &db_w2);
+
+        // hidden = relu(w1o)
+        let dw1o: Vec<f32> = d_hidden.iter().zip(c.hidden.iter()).map(|(d, hh)| d * if *hh > 0.0 { 1.0 } else { 0.0 }).collect();
+        let w1_off = offs[base + 4];
+        let (d_ln1o_ff, dw_w1, db_w1) = linear_bwd(&dw1o, &c.ln1_out, seq, dim, hidden, &layer.feed_forward.w1.weight.data);
+        add_into(&mut g[w1_off.0..w1_off.0 + layer.feed_forward.w1.weight.len()], &dw_w1);
+        add_into(&mut g[w1_off.0 + layer.feed_forward.w1.weight.len()..w1_off.1], &db_w1);
+
+        for i in 0..d_ln1o.len() { d_ln1o[i] += d_ln1o_ff[i]; }
+
+        // ln1 backward -> (d_r1, dw_ln1, db_ln1)
+        let ln1_off = offs[base + 6];
+        let (d_r1, dw_ln1, db_ln1) = layernorm_bwd(&d_ln1o, &c.residual1, seq, dim, &c.ln1_mean, &c.ln1_inv, &layer.ln1.weight.data);
+        add_into(&mut g[ln1_off.0..ln1_off.0 + layer.ln1.weight.len()], &dw_ln1);
+        add_into(&mut g[ln1_off.0 + layer.ln1.weight.len()..ln1_off.1], &db_ln1);
+
+        // r1 = x + attn_out => d_x = d_r1 ; d_attn_out = d_r1
+        let mut d_x = d_r1.clone();
+        let d_attn_out = &d_r1;
+
+        // attn_out = ctx @ Wo^T + bo
+        let outp_off = offs[base + 3];
+        let (d_ctx, dw_o, db_o) = linear_bwd(d_attn_out, &c.attn_ctx, seq, dim, dim, &layer.attention.out_proj.weight.data);
+        add_into(&mut g[outp_off.0..outp_off.0 + layer.attention.out_proj.weight.len()], &dw_o);
+        add_into(&mut g[outp_off.0 + layer.attention.out_proj.weight.len()..outp_off.1], &db_o);
+
+        // ctx[i,h,d] = sum_j probs[h][i][j]*v[j,h,d]
+        let mut d_probs = vec![0.0f32; num_heads * seq * seq];
+        let mut d_v = vec![0.0f32; seq * dim];
+        for hh in 0..num_heads {
+            for i in 0..seq {
+                for j in 0..seq {
+                    let mut acc = 0.0f32;
+                    for d in 0..head_dim {
+                        acc += d_ctx[i * dim + hh * head_dim + d] * c.v[j * dim + hh * head_dim + d];
+                    }
+                    d_probs[hh * seq * seq + i * seq + j] = acc;
+                    let dvj = &mut d_v[j * dim + hh * head_dim..];
+                    for d in 0..head_dim { dvj[d] += c.attn_probs[hh * seq * seq + i * seq + j] * d_ctx[i * dim + hh * head_dim + d]; }
+                }
+            }
+        }
+        // v grads + dx from v branch
+        let v_off = offs[base + 2];
+        let (dxv, dw_v, db_v) = linear_bwd(&d_v, &c.x, seq, dim, dim, &layer.attention.v_proj.weight.data);
+        add_into(&mut g[v_off.0..v_off.0 + layer.attention.v_proj.weight.len()], &dw_v);
+        add_into(&mut g[v_off.0 + layer.attention.v_proj.weight.len()..v_off.1], &db_v);
+
+        // softmax backward: d_scores = probs * (d_probs - sum(d_probs*probs))
+        let mut d_scores = vec![0.0f32; num_heads * seq * seq];
+        for hh in 0..num_heads {
+            for i in 0..seq {
+                let mut dot = 0.0f32;
+                for j in 0..seq { dot += d_probs[hh * seq * seq + i * seq + j] * c.attn_probs[hh * seq * seq + i * seq + j]; }
+                for j in 0..seq {
+                    d_scores[hh * seq * seq + i * seq + j] = c.attn_probs[hh * seq * seq + i * seq + j] *
+                        (d_probs[hh * seq * seq + i * seq + j] - dot);
+                }
+            }
+        }
+
+        let mut d_q = vec![0.0f32; seq * dim];
+        let mut d_k = vec![0.0f32; seq * dim];
+        let scale = 1.0 / (head_dim as f32).sqrt();
+        for hh in 0..num_heads {
+            for i in 0..seq {
+                for d in 0..head_dim {
+                    let mut accq = 0.0f32;
+                    for j in 0..seq {
+                        let ds = d_scores[hh * seq * seq + i * seq + j] * scale;
+                        accq += ds * c.k[j * dim + hh * head_dim + d];
+                        d_k[j * dim + hh * head_dim + d] += ds * c.q[i * dim + hh * head_dim + d];
+                    }
+                    d_q[i * dim + hh * head_dim + d] = accq;
+                }
+            }
+        }
+
+        let q_off = offs[base + 0];
+        let k_off = offs[base + 1];
+        let (dxq, dw_q, db_q) = linear_bwd(&d_q, &c.x, seq, dim, dim, &layer.attention.q_proj.weight.data);
+        add_into(&mut g[q_off.0..q_off.0 + layer.attention.q_proj.weight.len()], &dw_q);
+        add_into(&mut g[q_off.0 + layer.attention.q_proj.weight.len()..q_off.1], &db_q);
+        let (dxk, dw_k, db_k) = linear_bwd(&d_k, &c.x, seq, dim, dim, &layer.attention.k_proj.weight.data);
+        add_into(&mut g[k_off.0..k_off.0 + layer.attention.k_proj.weight.len()], &dw_k);
+        add_into(&mut g[k_off.0 + layer.attention.k_proj.weight.len()..k_off.1], &db_k);
+
+        for i in 0..d_x.len() {
+            d_x[i] += dxq[i] + dxk[i] + dxv[i];
+        }
+
+        grad_h = d_x;
+    }
+
+    // embedding + positional grads from grad_h (grad wrt emb+pos input)
+    let emb_off = offs[0];
+    let pos_off = offs[1];
+    for i in 0..seq {
+        for d in 0..dim {
+            g[emb_off.0 + masked_ids[i] * dim + d] += grad_h[i * dim + d];
+            g[pos_off.0 + i * dim + d] += grad_h[i * dim + d];
+        }
+    }
+
+    (loss, g)
+}
+
+fn adam_apply(model: &mut Model, grads: &[f32], m: &mut [f32], v: &mut [f32], t: usize, lr: f32, b1: f32, b2: f32, eps: f32) {
+    let lr_t = lr * (1.0 - b2.powi(t as i32)).sqrt() / (1.0 - b1.powi(t as i32));
+    let mut idx = 0usize;
+    let mut apply = |g: &mut [f32], mm: &mut [f32], vv: &mut [f32]| {
+        for i in 0..g.len() {
+            let gr = grads[idx]; idx += 1;
+            mm[i] = b1 * mm[i] + (1.0 - b1) * gr;
+            vv[i] = b2 * vv[i] + (1.0 - b2) * gr * gr;
+            let mh = mm[i] / (1.0 - b1.powi(t as i32));
+            let vh = vv[i] / (1.0 - b2.powi(t as i32));
+            g[i] -= lr_t * mh / (vh.sqrt() + eps);
+        }
+    };
+
+    let emb_len = model.embedding.weight.data.len();
+    let pos_len = model.pos_embedding.data.len();
+    apply(&mut model.embedding.weight.data, &mut m[..emb_len], &mut v[..emb_len]);
+    let mut off = emb_len;
+    apply(&mut model.pos_embedding.data, &mut m[off..off + pos_len], &mut v[off..off + pos_len]);
+    off += pos_len;
+
+    for layer in &mut model.encoder.layers {
+        for lw in [&mut layer.attention.q_proj, &mut layer.attention.k_proj, &mut layer.attention.v_proj, &mut layer.attention.out_proj] {
+            let wl = lw.weight.data.len();
+            let bl = lw.bias.data.len();
+            apply(&mut lw.weight.data, &mut m[off..off + wl], &mut v[off..off + wl]);
+            off += wl;
+            apply(&mut lw.bias.data, &mut m[off..off + bl], &mut v[off..off + bl]);
+            off += bl;
+        }
+        for lw in [&mut layer.feed_forward.w1, &mut layer.feed_forward.w2] {
+            let wl = lw.weight.data.len();
+            let bl = lw.bias.data.len();
+            apply(&mut lw.weight.data, &mut m[off..off + wl], &mut v[off..off + wl]);
+            off += wl;
+            apply(&mut lw.bias.data, &mut m[off..off + bl], &mut v[off..off + bl]);
+            off += bl;
+        }
+        let ln1_wl = layer.ln1.weight.data.len();
+        let ln1_bl = layer.ln1.bias.data.len();
+        apply(&mut layer.ln1.weight.data, &mut m[off..off + ln1_wl], &mut v[off..off + ln1_wl]);
+        off += ln1_wl;
+        apply(&mut layer.ln1.bias.data, &mut m[off..off + ln1_bl], &mut v[off..off + ln1_bl]);
+        off += ln1_bl;
+        let ln2_wl = layer.ln2.weight.data.len();
+        let ln2_bl = layer.ln2.bias.data.len();
+        apply(&mut layer.ln2.weight.data, &mut m[off..off + ln2_wl], &mut v[off..off + ln2_wl]);
+        off += ln2_wl;
+        apply(&mut layer.ln2.bias.data, &mut m[off..off + ln2_bl], &mut v[off..off + ln2_bl]);
+        off += ln2_bl;
+    }
+    let mlm_wl = model.mlm_head.weight.data.len();
+    let mlm_bl = model.mlm_head.bias.data.len();
+    apply(&mut model.mlm_head.weight.data, &mut m[off..off + mlm_wl], &mut v[off..off + mlm_wl]);
+    off += mlm_wl;
+    apply(&mut model.mlm_head.bias.data, &mut m[off..off + mlm_bl], &mut v[off..off + mlm_bl]);
+}
