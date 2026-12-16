@@ -90,14 +90,25 @@ fn train(data: PathBuf, out: PathBuf, max_vocab: usize, dim: usize, layers: usiz
     let mut files: Vec<PathBuf> = Vec::new();
     collect_txt_files(&data, &mut files)?;
 
-    // Train tokenizer
-    let tok = if files.is_empty() {
-        eprintln!("no .txt files found in {:?}; using built-in teacher corpus", data);
-        Tokenizer::train_from_files(&[], max_vocab)?
+    // Build training corpus: user files + teacher distilled examples
+    let mut corpus: Vec<String> = Vec::new();
+    for f in &files {
+        let text = fs::read_to_string(f)?;
+        for line in text.lines() {
+            if !line.trim().is_empty() { corpus.push(line.trim().to_string()); }
+        }
+    }
+    // Always add teacher distilled examples for vocabulary and MLM training
+    if corpus.is_empty() {
+        corpus = default_corpus();
     } else {
-        Tokenizer::train_from_files(&files, max_vocab)?
-    };
-    eprintln!("trained tokenizer: {} tokens from {} files", tok.vocab_size(), files.len());
+        corpus.extend(default_corpus());
+    }
+    eprintln!("training corpus: {} sequences", corpus.len());
+
+    // Train tokenizer on the corpus text
+    let tok = Tokenizer::train_from_text(&corpus, max_vocab)?;
+    eprintln!("trained tokenizer: {} tokens", tok.vocab_size());
 
     let hidden = dim * 2;
     let num_choices = 8;
@@ -111,18 +122,12 @@ fn train(data: PathBuf, out: PathBuf, max_vocab: usize, dim: usize, layers: usiz
         tok.clone(),
     );
 
-    // Build training corpus: user files + teacher distilled examples
-    let mut corpus: Vec<String> = Vec::new();
-    for f in &files {
-        let text = fs::read_to_string(f)?;
-        for line in text.lines() {
-            if !line.trim().is_empty() { corpus.push(line.trim().to_string()); }
-        }
+    let trainer = Trainer { lr: 1e-3, batch_size: 8, mask_prob: 0.15, epochs: 10, max_seq };
+    let report = train_mlm(&mut model, &corpus, &trainer, rng);
+    eprintln!("training done: final_loss={:.4}", report.final_loss);
+    for (i, l) in report.epoch_losses.iter().enumerate() {
+        eprintln!("  epoch {}: loss={:.4}", i, l);
     }
-    if corpus.is_empty() {
-        corpus = default_corpus();
-    }
-    eprintln!("training on {} sequences", corpus.len());
 
     let trainer = Trainer { lr: 1e-3, batch_size: 8, mask_prob: 0.15, epochs: 10, max_seq };
     let report = train_mlm(&mut model, &corpus, &trainer, rng);
@@ -226,6 +231,9 @@ fn init_pieces(out: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn collect_txt_files(dir: &PathBuf, out: &mut Vec<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
+    if !dir.exists() {
+        return Ok(());
+    }
     if dir.is_file() {
         if dir.extension().map(|e| e == "txt").unwrap_or(false) {
             out.push(dir.clone());

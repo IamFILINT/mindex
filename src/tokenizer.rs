@@ -63,16 +63,14 @@ impl Tokenizer {
         }
     }
 
-    /// Train from plain-text files: byte-pair-style whitespace split into subword-ish tokens.
-    /// Keeps memory bounded by capping vocab size.
-    pub fn train_from_files(files: &[PathBuf], max_vocab: usize) -> Result<Self, TokenizerError> {
+    /// Train from plain-text strings directly (for in-memory corpora).
+    pub fn train_from_text(texts: &[String], max_vocab: usize) -> Result<Self, TokenizerError> {
         let mut counts: HashMap<String, usize> = HashMap::new();
-        for file in files {
-            let text = fs::read_to_string(file)?;
+        for text in texts {
             for line in text.lines() {
                 for word in line.split_whitespace() {
-                let w = word.to_string();
-                *counts.entry(w).or_insert(0) += 1;
+                    let w = word.to_string();
+                    *counts.entry(w).or_insert(0) += 1;
                 }
             }
         }
@@ -84,6 +82,17 @@ impl Tokenizer {
             tok.add_tokens(&[word]);
         }
         Ok(tok)
+    }
+
+    /// Train from plain-text files: byte-pair-style whitespace split into subword-ish tokens.
+    /// Keeps memory bounded by capping vocab size.
+    pub fn train_from_files(files: &[PathBuf], max_vocab: usize) -> Result<Self, TokenizerError> {
+        let mut texts = Vec::new();
+        for file in files {
+            let text = fs::read_to_string(file)?;
+            texts.push(text);
+        }
+        Self::train_from_text(&texts, max_vocab)
     }
 
     pub fn encode(&self, text: &str) -> Vec<usize> {
