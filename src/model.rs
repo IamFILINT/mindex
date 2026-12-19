@@ -50,6 +50,43 @@ impl Model {
         self.config.vocab_size
     }
 
+    /// Resize choice projection to accommodate more routes.
+    /// Returns the number of new routes added.
+    pub fn ensure_choice_capacity(&mut self, needed: usize) -> usize {
+        if needed <= self.config.num_choices {
+            return 0;
+        }
+        let dim = self.config.dim;
+        let old_nc = self.config.num_choices;
+        let new_nc = needed;
+        
+        // Resize choice_proj weight: [old_nc * dim] -> [new_nc * dim]
+        let mut new_weight = vec![0.0f32; new_nc * dim];
+        for i in 0..old_nc {
+            for d in 0..dim {
+                new_weight[i * dim + d] = self.head.choice_proj.weight.data[i * dim + d];
+            }
+        }
+        // Initialize new rows with small random values
+        let mut rng = rand::rngs::StdRng::seed_from_u64(42);
+        for i in old_nc..new_nc {
+            for d in 0..dim {
+                new_weight[i * dim + d] = rng.gen_range(-0.01..0.01);
+            }
+        }
+        self.head.choice_proj.weight.data = new_weight;
+        
+        // Resize bias
+        let mut new_bias = vec![0.0f32; new_nc];
+        for i in 0..old_nc {
+            new_bias[i] = self.head.choice_proj.bias.data[i];
+        }
+        self.head.choice_proj.bias.data = new_bias;
+        
+        self.config.num_choices = new_nc;
+        new_nc - old_nc
+    }
+
     pub fn encode_text(&self, text: &str) -> Vec<usize> {
         self.tok.encode(text)
     }
@@ -317,6 +354,9 @@ impl Model {
         let route_to_idx: std::collections::HashMap<String, usize> =
             routes.iter().enumerate().map(|(i, r)| (r.clone(), i)).collect();
         let priority_levels = ["low", "medium", "high"];
+
+        // Ensure choice projection can handle all routes
+        self.ensure_choice_capacity(routes.len());
 
         // Pre-encode all examples once (encoder frozen)
         let encoded: Vec<Vec<f32>> = examples.iter().map(|e| self.encode_pooled(&e.text)).collect();
