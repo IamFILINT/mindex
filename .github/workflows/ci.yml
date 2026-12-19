@@ -103,8 +103,11 @@ jobs:
           ls -la data/clinc_labeled.txt
           head -500 data/clinc_labeled.txt > /tmp/clinc_subset.txt
           wc -l /tmp/clinc_subset.txt
-          ls -la /tmp/clinc_subset.txt
-          head -5 /tmp/clinc_subset.txt
+          # First create pieces from small training data
+          echo "hello world test" > /tmp/tiny.txt
+          cargo run --quiet -- train --data /tmp/tiny.txt --out /tmp/mindex_pieces --max-vocab 128 --dim 16 --layers 1 --heads 1
+          ls -la /tmp/mindex_pieces/
+          # Now train decision head
           cargo run -- train-decisions --data /tmp/clinc_subset.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 5 --batch-size 8 2>&1
         timeout-minutes: 10
 
