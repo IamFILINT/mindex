@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:  # Allow manual trigger
 
 jobs:
   build-and-test:
@@ -36,3 +37,73 @@ jobs:
 
       - name: Clippy lint (warn only)
         run: cargo clippy --release
+
+  train-small:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          profile: minimal
+          override: true
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Train small model (quick test)
+        run: |
+          cargo run --quiet -- train --data /dev/null --out /tmp/mindex_test --max-vocab 128 --dim 16 --layers 1 --heads 1
+        timeout-minutes: 10
+
+      - name: Train decision head (small test)
+        run: |
+          cargo run --quiet -- train-decisions --data data/labeled_training.txt --pieces /tmp/mindex_test --out /tmp/mindex_trained --lr 0.01 --epochs 1 --batch-size 16
+        timeout-minutes: 10
+
+  train-large:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          profile: minimal
+          override: true
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Train decision head on CLINC labeled data
+        run: |
+          cargo run --quiet -- train-decisions --data data/clinc_labeled.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 20 --batch-size 16
+        timeout-minutes: 120
+
+      - name: Upload trained model
+        uses: actions/upload-artifact@v4
+        with:
+          name: mindex-trained-model
+          path: /tmp/mindex_trained/
+          retention-days: 7
