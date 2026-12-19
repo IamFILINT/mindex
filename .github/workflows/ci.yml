@@ -100,8 +100,10 @@ jobs:
       - name: Train decision head on CLINC subset (streaming)
         run: |
           # Use first 500 examples for CI (memory-safe)
+          ls -la data/clinc_labeled.txt
           head -500 data/clinc_labeled.txt > /tmp/clinc_subset.txt
-          cargo run --quiet -- train-decisions --data /tmp/clinc_subset.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 5 --batch-size 8
+          wc -l /tmp/clinc_subset.txt
+          cargo run -- train-decisions --data /tmp/clinc_subset.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 5 --batch-size 8 2>&1
         timeout-minutes: 10
 
       - name: Upload trained model
