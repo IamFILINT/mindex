@@ -248,3 +248,179 @@ fn apply_layernorm(l: &mut LayerNorm, w: LayerNormWeights) {
     l.weight = w.weight;
     l.bias = w.bias;
 }
+
+/// Labeled training example for supervised decision-head training.
+#[derive(Debug, Clone)]
+pub struct LabeledExample {
+    pub text: String,
+    pub needs_human: f32,   // 0.0 or 1.0
+    pub priority: String,   // "low" | "medium" | "high"
+    pub route: String,      // team name
+}
+
+/// Simple SGD trainer for the decision head only (encoder frozen).
+/// Reuses existing forward passes — no custom backprop needed.
+pub struct DecisionTrainer {
+    pub lr: f32,
+    pub epochs: usize,
+    pub batch_size: usize,
+}
+
+impl Default for DecisionTrainer {
+    fn default() -> Self {
+        DecisionTrainer { lr: 1e-2, epochs: 30, batch_size: 16 }
+    }
+}
+
+impl Model {
+    /// Encode text and return mean-pooled representation [dim].
+    /// Encoder is frozen (read-only).
+    fn encode_pooled(&self, text: &str) -> Vec<f32> {
+        let ids = self.tok.encode(text);
+        let seq = ids.len().min(self.config.max_seq);
+        if seq == 0 {
+            return vec![0.0; self.config.dim];
+        }
+        let ids: Vec<usize> = ids.iter().take(seq).copied().collect();
+        match self.forward(&ids) {
+            Ok(out) => {
+                let mut pooled = vec![0.0f32; self.config.dim];
+                let dim = self.config.dim;
+                for i in 0..seq {
+                    for d in 0..dim {
+                        pooled[d] += out.data[i * dim + d];
+                    }
+                }
+                for d in 0..dim {
+                    pooled[d] /= seq as f32;
+                }
+                pooled
+            }
+            Err(_) => vec![0.0; self.config.dim],
+        }
+    }
+
+    /// Train the decision head on labeled examples (encoder frozen).
+    /// Returns per-epoch loss values.
+    pub fn train_decision_head(
+        &mut self,
+        examples: &[LabeledExample],
+        trainer: &DecisionTrainer,
+        rng: &mut impl RngCore,
+    ) -> Vec<f32> {
+        use rand::seq::SliceRandom;
+
+        // Collect route vocabulary from labels
+        let mut routes: Vec<String> = examples.iter().map(|e| e.route.clone()).collect();
+        routes.sort();
+        routes.dedup();
+        let route_to_idx: std::collections::HashMap<String, usize> =
+            routes.iter().enumerate().map(|(i, r)| (r.clone(), i)).collect();
+        let priority_levels = ["low", "medium", "high"];
+
+        // Pre-encode all examples once (encoder frozen)
+        let encoded: Vec<Vec<f32>> = examples.iter().map(|e| self.encode_pooled(&e.text)).collect();
+
+        let dim = self.config.dim;
+        let mut losses = Vec::new();
+
+        for epoch in 0..trainer.epochs {
+            let mut shuffled: Vec<usize> = (0..examples.len()).collect();
+            shuffled.shuffle(rng);
+            let mut epoch_loss = 0.0f32;
+            let mut count = 0usize;
+
+            for batch in shuffled.chunks(trainer.batch_size) {
+                let mut batch_loss = 0.0f32;
+
+                for &idx in batch {
+                    let ex = &examples[idx];
+                    let pooled = &encoded[idx];
+
+                    // --- noul (needs_human) ---
+                    let logit = dot(pooled, &self.head.noul_proj.weight.data) + self.head.noul_proj.bias.data[0];
+                    let pred = 1.0 / (1.0 + (-logit).exp());
+                    let target = ex.needs_human;
+                    let loss = -(target * pred.ln() + (1.0 - target) * (1.0 - pred).ln());
+                    batch_loss += loss;
+                    // grad wrt logit: (pred - target)
+                    let dlogit = pred - target;
+                    // SGD update: W -= lr * dlogit * pooled
+                    for d in 0..dim {
+                        self.head.noul_proj.weight.data[d] -= trainer.lr * dlogit * pooled[d];
+                    }
+                    self.head.noul_proj.bias.data[0] -= trainer.lr * dlogit;
+
+                    // --- priority score ---
+                    let slogit = dot(pooled, &self.head.score_proj.weight.data) + self.head.score_proj.bias.data[0];
+                    let spred = (slogit.tanh() + 1.0) / 2.0 * 2.0; // 0..2
+                    let sidx = priority_levels.iter().position(|p| *p == ex.priority).unwrap_or(1) as f32;
+                    let sloss = (spred - sidx).powi(2);
+                    batch_loss += sloss;
+                    // d(loss)/d(slogit) = 2*err * d(tanh)/d(logit)
+                    let err = spred - sidx;
+                    let dtanh = 1.0 - slogit.tanh().powi(2);
+                    let dslogit = 2.0 * err * dtanh;
+                    for d in 0..dim {
+                        self.head.score_proj.weight.data[d] -= trainer.lr * dslogit * pooled[d];
+                    }
+                    self.head.score_proj.bias.data[0] -= trainer.lr * dslogit;
+
+                    // --- route choice ---
+                    let nc = self.config.num_choices;
+                    let mut logits = vec![0.0f32; nc];
+                    for c in 0..nc {
+                        logits[c] = dot(pooled, &self.head.choice_proj.weight.data[c * dim..])
+                            + self.head.choice_proj.bias.data[c];
+                    }
+                    // softmax
+                    let mx = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+                    let mut sum = 0.0f32;
+                    for c in 0..nc { logits[c] = (logits[c] - mx).exp(); sum += logits[c]; }
+                    for c in 0..nc { logits[c] /= sum; }
+
+                    let tidx = route_to_idx.get(&ex.route).copied().unwrap_or(0);
+                    let rloss = -logits[tidx].ln();
+                    batch_loss += rloss;
+
+                    // grad: softmax - onehot
+                    for c in 0..nc {
+                        let g = logits[c] - if c == tidx { 1.0 } else { 0.0 };
+                        for d in 0..dim {
+                            self.head.choice_proj.weight.data[c * dim + d] -= trainer.lr * g * pooled[d];
+                        }
+                        self.head.choice_proj.bias.data[c] -= trainer.lr * g;
+                    }
+                }
+
+                epoch_loss += batch_loss / batch.len().max(1) as f32;
+                count += 1;
+            }
+            losses.push(epoch_loss / count.max(1) as f32);
+        }
+        losses
+    }
+
+    /// Parse a labeled line: "text || needs_human:1.0 || priority:high || route:engineering"
+    pub fn parse_labeled_line(line: &str) -> Option<LabeledExample> {
+        let parts: Vec<&str> = line.split("||").map(|s| s.trim()).collect();
+        if parts.len() < 4 { return None; }
+        let text = parts[0].to_string();
+        let needs_human: f32 = parts[1].split(':').nth(1)?.trim().parse().ok()?;
+        let priority = parts[2].split(':').nth(1)?.trim().to_string();
+        let route = parts[3].split(':').nth(1)?.trim().to_string();
+        Some(LabeledExample { text, needs_human, priority, route })
+    }
+
+    pub fn load_labeled_file(path: &Path) -> Vec<LabeledExample> {
+        std::fs::read_to_string(path)
+            .unwrap_or_default()
+            .lines()
+            .filter_map(|l| Self::parse_labeled_line(l))
+            .collect()
+    }
+}
+
+fn dot(a: &[f32], b: &[f32]) -> f32 {
+    a.iter().zip(b.iter()).map(|(x, y)| x * y).sum()
+}

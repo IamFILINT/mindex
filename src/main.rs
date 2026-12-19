@@ -6,8 +6,9 @@ use mindex::pieces::PieceSet;
 use mindex::state::{Question, State};
 use mindex::tokenizer::Tokenizer;
 use mindex::Runtime;
+use rand::prelude::*;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 #[derive(Parser)]
 #[command(name = "mindex")]
@@ -55,10 +56,26 @@ enum Commands {
         #[arg(long)]
         questions: Option<PathBuf>,
     },
-    /// Initialize empty pieces directory with example configs.
-    Init {
+    /// Train decision head on labeled examples (supervised).
+    TrainDecisions {
+        /// Labeled training data file (format: text || urgent:1.0 || needs_human:0.0 || route:engineering || priority:high)
+        #[arg(short, long, default_value = "data/labeled_training.txt")]
+        data: PathBuf,
+        /// Pieces directory (loads existing model)
+        #[arg(short, long, default_value = "pieces")]
+        pieces: PathBuf,
+        /// Output directory for updated pieces
         #[arg(short, long, default_value = "pieces")]
         out: PathBuf,
+        /// Learning rate
+        #[arg(long, default_value = "1e-3")]
+        lr: f32,
+        /// Training epochs
+        #[arg(long, default_value = "20")]
+        epochs: usize,
+        /// Batch size
+        #[arg(long, default_value = "16")]
+        batch_size: usize,
     },
 }
 
@@ -75,10 +92,12 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         Commands::Train { data, out, max_vocab, dim, layers, heads } => {
             train(data, out, max_vocab, dim, layers, heads)
         }
+        Commands::TrainDecisions { data, pieces, out, lr, epochs, batch_size } => {
+            train_decisions(data, pieces, out, lr, epochs, batch_size)
+        }
         Commands::Decide { pieces, state, state_file, questions } => {
             decide(pieces, state, state_file, questions)
         }
-        Commands::Init { out } => init_pieces(out),
     }
 }
 
@@ -270,4 +289,54 @@ fn question_from_value(v: serde_json::Value) -> Result<Question, Box<dyn std::er
         "thinking" => Ok(Question::thinking(id, v.get("instructions").and_then(|x| x.as_str()).unwrap_or("").to_string())),
         t => Err(format!("unknown question type: {t}").into()),
     }
+}
+
+fn train_decisions(
+    data: PathBuf,
+    pieces: PathBuf,
+    out: PathBuf,
+    lr: f32,
+    epochs: usize,
+    batch_size: usize,
+) -> Result<(), Box<dyn std::error::Error>> {
+    // Load labeled examples
+    let examples = Model::load_labeled_file(&data);
+    if examples.is_empty() {
+        return Err(format!("no labeled examples found in {:?}", data).into());
+    }
+    eprintln!("loaded {} labeled examples", examples.len());
+
+    // Load existing model pieces
+    let set = PieceSet::load_dir(&pieces)?;
+    let mut runtime = Runtime::from_pieces(&set)?;
+
+    // Train decision head (encoder frozen)
+    let trainer = mindex::model::DecisionTrainer { lr, epochs, batch_size };
+    let losses = runtime.model.train_decision_head(
+        &examples,
+        &trainer,
+        &mut rand::rngs::StdRng::seed_from_u64(42),
+    );
+
+    // Save updated pieces
+    std::fs::create_dir_all(&out)?;
+    mindex::model::save_model(&runtime.model, out.join("full"))?;
+
+    let enc_dir = out.join("encoder");
+    std::fs::create_dir_all(&enc_dir)?;
+    let enc_w = mindex::model::encoder_weights(&runtime.model.encoder);
+    std::fs::write(enc_dir.join("weights.json"), serde_json::to_string_pretty(&enc_w)?)?;
+
+    let head_dir = out.join("head");
+    std::fs::create_dir_all(&head_dir)?;
+    let head_w = mindex::model::head_weights(&runtime.model.head);
+    std::fs::write(head_dir.join("weights.json"), serde_json::to_string_pretty(&head_w)?)?;
+
+    // Report
+    eprintln!("decision training done: final_loss={:.4}", losses.last().unwrap_or(&0.0));
+    for (i, l) in losses.iter().enumerate() {
+        eprintln!("  epoch {}: loss={:.4}", i, l);
+    }
+    eprintln!("saved updated pieces to {:?}", out);
+    Ok(())
 }

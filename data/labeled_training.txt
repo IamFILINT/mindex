@@ -1,0 +1,331 @@
+# Production incidents - URGENT, needs human, route to engineering
+production is down and the site is returning 500 errors for every user || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+payment processing has completely stopped customers cannot pay || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+database is unreachable the whole application is offline || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+users are locked out and cannot log in at all right now || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+the checkout page is broken and we are losing revenue every minute || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+api latency has spiked to 30 seconds and requests are timing out || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+memory usage keeps growing until the server crashes every few hours || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+all deployments are failing the build is red and nothing ships || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+security incident unauthorized access to the customer database || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+the site is fully unavailable and customers are complaining loudly || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical production database connection pool exhausted || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority customer cannot complete payment transaction || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical security vulnerability in authentication module || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent memory leak causing service restarts every hour || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent deployment pipeline stuck for two hours || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical data breach detected in user information || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority payment gateway returning 503 errors || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent cache invalidation causing stale data || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical ssl certificate expires tomorrow || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority feature flag causing crash on ios || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent kubernetes pod crashloop backoff || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical database migration failed halfway || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority load balancer health checks failing || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent rabbitmq queue backing up messages || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical redis cluster split brain detected || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority cdn cache purge not propagating || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent elasticsearch cluster yellow status || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical postgres vacuum not running || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority message queue consumer lag increasing || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent docker image vulnerability scan failed || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical kafka broker disk full || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority third party api rate limited || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent terraform plan showing unexpected changes || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical backup job failed for three days || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority jwt token validation failing || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent prometheus alert firing for disk space || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical nginx upstream timeout errors || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority mobile app crash on startup || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent vault unseal keys rotated incorrectly || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical dns resolution failing for internal services || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority feature toggle rollout causing errors || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent helm chart deployment failed || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical certificate transparency log missing || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority rate limiter not respecting headers || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent argo workflow stuck in progress || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical cloudformation stack rollback failed || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority feature experiment not recording data || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent datadog monitor in alert state || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical terraform state lock not released || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority websocket message ordering broken || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent argo workflow stuck in progress || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical cloudformation stack rollback failed || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority feature experiment not recording data || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+urgent datadog monitor in alert state || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+critical terraform state lock not released || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+high priority websocket message ordering broken || urgent:1.0 || needs_human:1.0 || route:engineering || priority:high
+
+# Billing issues - MEDIUM, route to billing
+billing invoice totals are slightly off by a few cents || urgent:0.0 || needs_human:0.0 || route:billing || priority:medium
+high priority customer cannot complete payment transaction || urgent:0.5 || needs_human:0.0 || route:billing || priority:high
+high priority payment gateway returning 503 errors || urgent:0.5 || needs_human:0.0 || route:billing || priority:high
+third party api rate limited || urgent:0.0 || needs_human:0.0 || route:billing || priority:medium
+
+# Security issues - URGENT, route to security/engineering
+security incident unauthorized access to the customer database || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+critical security vulnerability in authentication module || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+critical data breach detected in user information || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+ssl certificate expires tomorrow || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+critical ssl certificate expires tomorrow || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+docker image vulnerability scan failed || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+s3 bucket policy too permissive || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+certificate transparency log missing || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+rate limiter not respecting headers || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+certificate transparency log missing || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+
+# Routing/Network issues - MEDIUM/HIGH, route to platform
+high api rate limiting blocking legitimate customers || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority load balancer health checks failing || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority cdn cache purge not propagating || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature flag causing crash on ios || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature flag causing crash on ios || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature toggle rollout causing errors || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature flag causing crash on ios || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature flag causing crash on ios || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature toggle rollout causing errors || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature experiment not recording data || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature experiment not recording data || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature experiment not recording data || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+
+# Database/Storage issues - HIGH/URGENT
+database is unreachable the whole application is offline || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+critical database migration failed halfway || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+critical postgres vacuum not running || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+critical postgres vacuum not running || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+postgres vacuum not running || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+critical backup job failed for three days || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+postgres vacuum not running || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+critical database migration failed halfway || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+database migration failed halfway || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+
+# Queue/Message issues - HIGH/URGENT
+urgent rabbitmq queue backing up messages || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+rabbitmq queue backing up messages || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical kafka broker disk full || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+kafka broker disk full || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+high priority message queue consumer lag increasing || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+message queue consumer lag increasing || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+urgent argo workflow stuck in progress || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+argo workflow stuck in progress || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+
+# Medium priority - UI/UX issues
+the mobile layout is misaligned on small phones || urgent:0.0 || needs_human:0.0 || route:frontend || priority:medium
+the footer copyright year still says 2021 || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+colour contrast on the secondary button could be improved || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+the favicon is missing in some browsers || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+text in the newsletter template has a small typo || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+icons are slightly misaligned on high dpi screens || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+the loading spinner jitter is a little choppy || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+documentation links point to the old help center || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+tooltip text wraps awkwardly on narrow screens || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+high priority mobile app crash on startup || urgent:0.5 || needs_human:0.0 || route:frontend || priority:high
+mobile app crash on startup || urgent:0.5 || needs_human:0.0 || route:frontend || priority:high
+export csv encoding issue || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+ui color scheme inconsistent on dark mode || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+button hover state missing in design system || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+avatar upload size limit too restrictive || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+spelling error in email template || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+unnecessary api call in component || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+outdated comment in codebase || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+trailing whitespace in source files || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+inconsistent naming convention in api || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+dead code in utils module || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+
+# Low priority - administrative
+the office will be closed on friday for maintenance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+our team meeting is scheduled for tuesday morning as usual || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+please review the attached quarterly report before next week || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+we welcome the new engineers joining the platform team || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+the package arrived safely at the reception desk || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+coffee and snacks are available in the kitchen area || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+photos from the conference are now in the shared album || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+thanks everyone for joining the workshop this afternoon || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+happy holidays to the entire distributed team || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+the new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+the training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+the meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+we updated the team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+the reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+
+# Search/Analytics issues - MEDIUM
+search results are slow but they eventually return correct data || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+search indexing delayed by several hours || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+analytics dashboard showing incorrect metrics || urgent:0.0 || needs_human:0.0 || route:data || priority:medium
+search autocomplete not showing results || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+search index rebuild taking too long || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+search index rebuild taking too long || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+search autocomplete not showing results || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+
+# Email/Communication - LOW/MEDIUM
+emails are delayed by about an hour but they still arrive || urgent:0.0 || needs_human:0.0 || route:email || priority:medium
+password reset link expires too quickly for the customer to use || urgent:0.0 || needs_human:0.0 || route:auth || priority:medium
+the dashboard shows stale numbers until the user refreshes || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+email notification template formatting broken || urgent:0.0 || needs_human:0.0 || route:email || priority:medium
+error messages are shown in english instead of the local language || urgent:0.0 || needs_human:0.0 || route:frontend || priority:medium
+
+# CI/CD issues - HIGH
+all deployments are failing the build is red and nothing ships || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+urgent deployment pipeline stuck for two hours || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+ci pipeline flaky tests blocking release || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+terraform plan showing unexpected changes || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+helm chart deployment failed || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+cloudformation stack rollback failed || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+argo workflow stuck in progress || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+cloudformation stack rollback failed || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+argo workflow stuck in progress || urgent:0.5 || needs_human:0.0 || route:devops || priority:high
+
+# Infrastructure issues - HIGH/URGENT
+memory usage keeps growing until the server crashes every few hours || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+urgent memory leak causing service restarts every hour || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+urgent cache invalidation causing stale data || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical redis cluster split brain detected || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+redis cluster split brain detected || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical kafka broker disk full || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+kafka broker disk full || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical redis cluster split brain detected || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+redis cluster split brain detected || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical elasticsearch cluster yellow status || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+urgent elasticsearch cluster yellow status || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical prometheus alert firing for disk space || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical nginx upstream timeout errors || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical nginx upstream timeout errors || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical vault unseal keys rotated incorrectly || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical dns resolution failing for internal services || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical terraform state lock not released || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+terraform state lock not released || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+critical cloudformation stack rollback failed || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+cloudformation stack rollback failed || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+critical backup job failed for three days || urgent:1.0 || needs_human:1.0 || route:database || priority:high
+critical vault unseal keys rotated incorrectly || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical dns resolution failing for internal services || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+critical terraform state lock not released || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+critical certificate transparency log missing || urgent:1.0 || needs_human:1.0 || route:security || priority:high
+critical terraform state lock not released || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+critical cloudformation stack rollback failed || urgent:1.0 || needs_human:1.0 || route:devops || priority:high
+
+# Monitoring/Alerting - HIGH
+high priority feature flag causing crash on ios || urgent:1.0 || needs_human:0.0 || route:platform || priority:high
+urgent prometheus alert firing for disk space || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+prometheus alert firing for disk space || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+urgent datadog monitor in alert state || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+datadog monitor in alert state || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+urgent datadog monitor in alert state || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+prometheus alert firing for disk space || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+datadog monitor in alert state || urgent:1.0 || needs_human:1.0 || route:platform || priority:high
+
+# Medium priority routing
+the beta feature flag does not apply to some accounts || urgent:0.0 || needs_human:0.0 || route:platform || priority:medium
+the printer dialog hangs and needs to be cancelled manually || urgent:0.0 || needs_human:0.0 || route:frontend || priority:medium
+error messages are shown in english instead of the local language || urgent:0.0 || needs_human:0.0 || route:frontend || priority:medium
+high priority feature flag causing crash on ios || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature toggle rollout causing errors || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature flag causing crash on ios || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature toggle rollout causing errors || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature experiment not recording data || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+feature experiment not recording data || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+high priority feature experiment not recording data || urgent:0.5 || needs_human:0.0 || route:platform || priority:high
+
+# Low priority fixes
+the footer copyright year still says 2021 || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+colour contrast on the secondary button could be improved || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+the favicon is missing in some browsers || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+text in the newsletter template has a small typo || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+icons are slightly misaligned on high dpi screens || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+the loading spinner jitter is a little choppy || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+documentation links point to the old help center || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+tooltip text wraps awkwardly on narrow screens || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+spelling error in email template || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+outdated comment in codebase || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+trailing whitespace in source files || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+inconsistent naming convention in api || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+dead code in utils module || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+unnecessary api call in component || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+footer link redirects to wrong page || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+avatar upload size limit too restrictive || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+spelling error in email template || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+console log spam from deprecated feature || urgent:0.0 || needs_human:0.0 || route:dev || priority:low
+unnecessary api call in component || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+unnecessary re-render in react component || urgent:0.0 || needs_human:0.0 || route:frontend || priority:low
+export csv encoding issue || urgent:0.0 || needs_human:0.0 || route:backend || priority:medium
+documentation links point to the old help center || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+documentation outdated for api version 2 || urgent:0.0 || needs_human:0.0 || route:content || priority:low
+api documentation examples not working || urgent:0.0 || needs_human:0.0 || route:content || priority:medium
+
+# Non-technical
+the office will be closed on friday for maintenance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+our team meeting is scheduled for tuesday morning as usual || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+please review the attached quarterly report before next week || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+we welcome the new engineers joining the platform team || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+the package arrived safely at the reception desk || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+coffee and snacks are available in the kitchen area || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+photos from the conference are now in the shared album || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+thanks everyone for joining the workshop this afternoon || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+happy holidays to the entire distributed team || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+the new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+the training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+the meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+we updated the team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+the reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+new parking policy starts on the first of next month || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+training session recorded for remote participants || urgent:0.0 || needs_human:0.0 || route:hr || priority:low
+lunch is provided for attendees during the full day event || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+meeting notes and action items were published to the wiki || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+team photo on the about page || urgent:0.0 || needs_human:0.0 || route:admin || priority:low
+books donated to the office library sorted by topic || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+reception desk moved to the ground floor near the entrance || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+plant watering duty rotates between the floor volunteers || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low
+seating plan changed to open the collaboration corner || urgent:0.0 || needs_human:0.0 || route:facilities || priority:low

@@ -174,7 +174,7 @@ fn softmax_rows(logits: &[f32], rows: usize, cols: usize) -> Vec<f32> {
     out
 }
 
-fn linear_fwd(x: &[f32], batch: usize, inp: usize, w: &[f32], out_dim: usize, bias: &[f32]) -> Vec<f32> {
+pub fn linear_fwd(x: &[f32], batch: usize, inp: usize, w: &[f32], out_dim: usize, bias: &[f32]) -> Vec<f32> {
     let mut out = vec![0.0f32; batch * out_dim];
     for b in 0..batch {
         let xb = &x[b * inp..];

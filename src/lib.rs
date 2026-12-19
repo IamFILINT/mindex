@@ -16,8 +16,10 @@ pub mod tokenizer;
 pub mod train;
 
 pub use decision::DecisionHead;
-pub use model::Model;
+pub use encoder::{Encoder, LayerNorm};
+pub use model::{Model, ModelConfig};
 pub use pieces::PieceSet;
 pub use runtime::Runtime;
 pub use state::{Entry, Question, State};
+pub use tensor::Linear;
 pub use tokenizer::Tokenizer;
