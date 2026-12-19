@@ -64,7 +64,8 @@ jobs:
 
       - name: Train small model (quick test)
         run: |
-          cargo run --quiet -- train --data /dev/null --out /tmp/mindex_test --max-vocab 128 --dim 16 --layers 1 --heads 1
+          echo "hello world test" > /tmp/tiny.txt
+          cargo run --quiet -- train --data /tmp/tiny.txt --out /tmp/mindex_test --max-vocab 128 --dim 16 --layers 1 --heads 1
         timeout-minutes: 10
 
       - name: Train decision head (small test)
