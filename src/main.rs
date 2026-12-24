@@ -208,6 +208,18 @@ fn decide(pieces: PathBuf, state: Option<String>, state_file: Option<PathBuf>, q
     };
     let state = State::text(text);
 
+    let trained_routes: Vec<String> = set
+        .get("head")
+        .and_then(|p| p.config.params.get("routes"))
+        .and_then(|v| v.as_array())
+        .map(|arr| arr.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect())
+        .unwrap_or_default();
+    let route_choices = if trained_routes.is_empty() {
+        vec!["billing".to_string(), "technical".to_string(), "account".to_string(), "other".to_string()]
+    } else {
+        trained_routes
+    };
+
     let questions: Vec<Question> = match questions {
         Some(qf) => {
             let arr: Vec<serde_json::Value> = serde_json::from_str(&fs::read_to_string(&qf)?)?;
@@ -216,7 +228,7 @@ fn decide(pieces: PathBuf, state: Option<String>, state_file: Option<PathBuf>, q
         None => {
             vec![
                 Question::noul("needs_human", "Does this need immediate human escalation?"),
-                Question::choice("route", "Which team should handle this?", vec!["billing".into(), "technical".into(), "account".into(), "other".into()]),
+                Question::choice("route", "Which team should handle this?", route_choices),
                 Question::score("urgency", "How urgent is this?", vec!["low".into(), "medium".into(), "high".into()]),
                 Question::thinking("think", "Think about the best action for this state."),
             ]
@@ -356,11 +368,18 @@ fn train_decisions(
     // head piece (config + weights)
     let head_dir = out.join("head");
     std::fs::create_dir_all(&head_dir)?;
+    let mut routes: Vec<String> = examples.iter().map(|e| e.route.clone()).collect();
+    routes.sort();
+    routes.dedup();
     let head_cfg = mindex::pieces::PieceConfig {
         name: "head".into(),
         r#type: "head".into(),
         version: "0.1.0".into(),
-        params: serde_json::json!({ "dim": runtime.model.config.dim, "num_choices": runtime.model.config.num_choices }),
+        params: serde_json::json!({
+            "dim": runtime.model.config.dim,
+            "num_choices": runtime.model.config.num_choices,
+            "routes": routes
+        }),
     };
     head_cfg.save(&head_dir)?;
     let head_w = mindex::model::head_weights(&runtime.model.head);

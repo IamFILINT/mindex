@@ -109,7 +109,11 @@ jobs:
       - name: Train decision head on labeled data
         run: |
           set -x
-          cat data/labeled_training.txt data/clinc_labeled.txt > /tmp/decision_data.txt
+          # Keep all hand-labeled examples and cap the large CLINC classes so no route dominates.
+          {
+            cat data/labeled_training.txt
+            awk '/route:other/{if(o++>=500) next} /route:account/{if(a++>=500) next} {print}' data/clinc_labeled.txt
+          } > /tmp/decision_data.txt
           wc -l /tmp/decision_data.txt
           cargo run --release --quiet -- train-decisions --data /tmp/decision_data.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 5 --batch-size 16 2>&1
         timeout-minutes: 50
