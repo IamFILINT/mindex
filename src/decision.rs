@@ -62,7 +62,7 @@ impl DecisionHead {
         let conditioned = if let Some(trace) = &thought_trace {
             // mix thought trace hash into pooled vector as a lightweight bias
             let mut p = pooled.data.clone();
-            let h = hash_trace(trace) as f32 / 1_000_000.0;
+            let h = (hash_trace(trace) % 1_000_000) as f32 / 1_000_000.0 - 0.5;
             for d in 0..p.len() {
                 p[d] += h * 0.01;
             }
@@ -82,9 +82,10 @@ impl DecisionHead {
                 Question::Choice { id, instructions: _, choices } => {
                     let logits = self.choice_proj.forward(&conditioned)?;
                     let n = choices.len().min(logits.data.len());
-                    let probs: Vec<f32> = logits.data[..n].iter().map(|l| l.exp()).collect();
+                    let max_logit = logits.data[..n].iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+                    let probs: Vec<f32> = logits.data[..n].iter().map(|l| (l - max_logit).exp()).collect();
                     let sum: f32 = probs.iter().sum();
-                    let probs: Vec<f32> = probs.iter().map(|p| p / sum).collect();
+                    let probs: Vec<f32> = probs.iter().map(|p| if sum > 0.0 { p / sum } else { 1.0 / n as f32 }).collect();
                     let best = probs.iter().enumerate().max_by(|(_, a), (_, b)| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Less)).map(|(i, _)| i).unwrap_or(0);
                     let confidence = probs[best];
                     let pairs: Vec<(String, f32)> = choices.iter().zip(probs.iter()).map(|(c, p)| (c.clone(), *p)).collect();
@@ -108,7 +109,7 @@ impl DecisionHead {
     fn generate_thought(&self, instructions: &str, pooled: &Tensor) -> String {
         // Deterministic pseudo-thought derived from instructions + state embedding.
         let h = hash_str(instructions);
-        let seed = (h as f32 / 1_000_000.0) + pooled.data.iter().take(4).sum::<f32>() * 0.01;
+        let seed = ((h % 1_000_000) as f32 / 1_000_000.0) + pooled.data.iter().take(4).sum::<f32>() * 0.01;
         let theme = match h % 6 {
             0 => "safety check",
             1 => "urgency assessment",
