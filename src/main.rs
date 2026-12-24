@@ -322,13 +322,51 @@ fn train_decisions(
     std::fs::create_dir_all(&out)?;
     mindex::model::save_model(&runtime.model, out.join("full"))?;
 
+    // Copy tokenizer piece from input (unchanged by decision training)
+    let tok_src = pieces.join("tokenizer");
+    let tok_dst = out.join("tokenizer");
+    if tok_src.exists() {
+        copy_dir_recursive(&tok_src, &tok_dst)?;
+    } else {
+        // Fallback: save tokenizer from the runtime model
+        let tok_cfg = mindex::pieces::PieceConfig {
+            name: "tokenizer".into(),
+            r#type: "tokenizer".into(),
+            version: "0.1.0".into(),
+            params: serde_json::Value::Null,
+        };
+        tok_cfg.save(&tok_dst)?;
+        runtime.model.tok.save(&tok_dst.join("vocab"))?;
+    }
+
+    // encoder piece (config + weights)
     let enc_dir = out.join("encoder");
     std::fs::create_dir_all(&enc_dir)?;
+    let enc_cfg = mindex::pieces::PieceConfig {
+        name: "encoder".into(),
+        r#type: "encoder".into(),
+        version: "0.1.0".into(),
+        params: serde_json::json!({
+            "dim": runtime.model.config.dim,
+            "num_layers": runtime.model.config.num_layers,
+            "num_heads": runtime.model.config.num_heads,
+            "hidden": runtime.model.config.hidden,
+        }),
+    };
+    enc_cfg.save(&enc_dir)?;
     let enc_w = mindex::model::encoder_weights(&runtime.model.encoder);
     std::fs::write(enc_dir.join("weights.json"), serde_json::to_string_pretty(&enc_w)?)?;
 
+    // head piece (config + weights)
     let head_dir = out.join("head");
     std::fs::create_dir_all(&head_dir)?;
+    let head_cfg = mindex::pieces::PieceConfig {
+        name: "head".into(),
+        r#type: "head".into(),
+        version: "0.1.0".into(),
+        params: serde_json::json!({ "dim": runtime.model.config.dim, "num_choices": runtime.model.config.num_choices }),
+    };
+    head_cfg.save(&head_dir)?;
     let head_w = mindex::model::head_weights(&runtime.model.head);
     std::fs::write(head_dir.join("weights.json"), serde_json::to_string_pretty(&head_w)?)?;
 
@@ -338,5 +376,20 @@ fn train_decisions(
         eprintln!("  epoch {}: loss={:.4}", i, l);
     }
     eprintln!("saved updated pieces to {:?}", out);
+    Ok(())
+}
+
+fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    fs::create_dir_all(dst)?;
+    for entry in fs::read_dir(src)? {
+        let entry = entry?;
+        let ty = entry.file_type()?;
+        let dest_path = dst.join(entry.file_name());
+        if ty.is_dir() {
+            copy_dir_recursive(&entry.path(), &dest_path)?;
+        } else {
+            fs::copy(entry.path(), dest_path)?;
+        }
+    }
     Ok(())
 }
