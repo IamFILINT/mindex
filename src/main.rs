@@ -40,6 +40,9 @@ enum Commands {
         /// Number of attention heads
         #[arg(long, default_value = "4")]
         heads: usize,
+        /// MLM training epochs
+        #[arg(long, default_value = "10")]
+        epochs: usize,
     },
     /// Run a decision over a state with typed questions.
     Decide {
@@ -89,8 +92,8 @@ fn main() {
 
 fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
-        Commands::Train { data, out, max_vocab, dim, layers, heads } => {
-            train(data, out, max_vocab, dim, layers, heads)
+        Commands::Train { data, out, max_vocab, dim, layers, heads, epochs } => {
+            train(data, out, max_vocab, dim, layers, heads, epochs)
         }
         Commands::TrainDecisions { data, pieces, out, lr, epochs, batch_size } => {
             train_decisions(data, pieces, out, lr, epochs, batch_size)
@@ -101,7 +104,7 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
     }
 }
 
-fn train(data: PathBuf, out: PathBuf, max_vocab: usize, dim: usize, layers: usize, heads: usize) -> Result<(), Box<dyn std::error::Error>> {
+fn train(data: PathBuf, out: PathBuf, max_vocab: usize, dim: usize, layers: usize, heads: usize, epochs: usize) -> Result<(), Box<dyn std::error::Error>> {
     use mindex::train::{train_mlm, Trainer, default_corpus};
     use rand::prelude::*;
 
@@ -141,14 +144,7 @@ fn train(data: PathBuf, out: PathBuf, max_vocab: usize, dim: usize, layers: usiz
         tok.clone(),
     );
 
-    let trainer = Trainer { lr: 1e-3, batch_size: 8, mask_prob: 0.15, epochs: 10, max_seq };
-    let report = train_mlm(&mut model, &corpus, &trainer, rng);
-    eprintln!("training done: final_loss={:.4}", report.final_loss);
-    for (i, l) in report.epoch_losses.iter().enumerate() {
-        eprintln!("  epoch {}: loss={:.4}", i, l);
-    }
-
-    let trainer = Trainer { lr: 1e-3, batch_size: 8, mask_prob: 0.15, epochs: 10, max_seq };
+    let trainer = Trainer { lr: 1e-3, batch_size: 8, mask_prob: 0.15, epochs, max_seq };
     let report = train_mlm(&mut model, &corpus, &trainer, rng);
     eprintln!("training done: final_loss={:.4}", report.final_loss);
     for (i, l) in report.epoch_losses.iter().enumerate() {

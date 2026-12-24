@@ -97,19 +97,26 @@ jobs:
             target
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Train decision head on CLINC subset (streaming)
+      - name: Build pieces with MLM on real corpus subset
         run: |
           set -x
-          ls -la data/clinc_labeled.txt
-          head -500 data/clinc_labeled.txt > /tmp/clinc_subset.txt
-          wc -l /tmp/clinc_subset.txt
-          # First create pieces from small training data
-          echo "hello world test" > /tmp/tiny.txt
-          cargo run --quiet -- train --data /tmp/tiny.txt --out /tmp/mindex_pieces --max-vocab 128 --dim 16 --layers 1 --heads 1
+          head -500 data/combined_training.txt > /tmp/mlm_corpus.txt
+          wc -l /tmp/mlm_corpus.txt
+          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 1024 --dim 32 --layers 2 --heads 4 --epochs 2
           ls -la /tmp/mindex_pieces/
-          # Now train decision head
-          cargo run -- train-decisions --data /tmp/clinc_subset.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 5 --batch-size 8 2>&1
-        timeout-minutes: 10
+        timeout-minutes: 40
+
+      - name: Train decision head on labeled data
+        run: |
+          set -x
+          cat data/labeled_training.txt data/clinc_labeled.txt > /tmp/decision_data.txt
+          wc -l /tmp/decision_data.txt
+          cargo run --release --quiet -- train-decisions --data /tmp/decision_data.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 3 --batch-size 16 2>&1
+        timeout-minutes: 50
+
+      - name: Inference smoke test
+        run: |
+          cargo run --release --quiet -- decide --pieces /tmp/mindex_trained --state "production is down and the site is returning 500 errors for every user" | tee /tmp/smoke.json
 
       - name: Upload trained model
         uses: actions/upload-artifact@v4
