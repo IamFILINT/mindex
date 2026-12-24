@@ -120,7 +120,7 @@ fn layernorm_fwd(x: &[f32], batch: usize, dim: usize, weight: &[f32], bias: &[f3
     let mut means = vec![0.0f32; batch];
     let mut invs = vec![0.0f32; batch];
     for b in 0..batch {
-        let xb = &x[b * dim..];
+        let xb = &x[b * dim..(b + 1) * dim];
         let mean: f32 = xb.iter().sum::<f32>() / dim as f32;
         let var: f32 = xb.iter().map(|v| { let d = v - mean; d * d }).sum::<f32>() / dim as f32;
         let inv_std = 1.0 / (var + eps).sqrt();
@@ -992,4 +992,37 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
         epoch_losses.push((loss_sum / count.max(1) as f64) as f32);
     }
     SupervisedReport { final_loss: *epoch_losses.last().unwrap_or(&f32::NAN), epoch_losses }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{Model, ModelConfig};
+    use rand::rngs::StdRng;
+
+    #[test]
+    fn tensor_forward_matches_training_forward() {
+        let mut rng = StdRng::seed_from_u64(0);
+        let tok = Tokenizer::new();
+        let cfg = ModelConfig {
+            vocab_size: tok.vocab_size(),
+            dim: 8,
+            num_layers: 2,
+            num_heads: 2,
+            hidden: 16,
+            max_seq: 16,
+            num_choices: 4,
+        };
+        let model = Model::new(cfg, &mut rng, tok);
+        let ids = model.tok.encode("hello world test");
+        let tensor_out = model.forward(&ids).expect("tensor forward");
+        let (flat_out, _) = model_forward(&model, &ids);
+        assert_eq!(tensor_out.data.len(), flat_out.len());
+        let mut max_diff = 0.0f32;
+        for (a, b) in tensor_out.data.iter().zip(flat_out.iter()) {
+            max_diff = max_diff.max((a - b).abs());
+        }
+        eprintln!("max diff between tensor and flat forward: {}", max_diff);
+        assert!(max_diff < 1e-4, "forward paths differ: {}", max_diff);
+    }
 }
