@@ -105,7 +105,7 @@ jobs:
             cut -d'|' -f1 data/labeled_training.txt
           } > /tmp/mlm_corpus.txt
           wc -l /tmp/mlm_corpus.txt
-          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 4096 --dim 64 --layers 2 --heads 4 --epochs 15
+          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 4096 --dim 64 --layers 2 --heads 4 --epochs 8
           ls -la /tmp/mindex_pieces/
         timeout-minutes: 45
 
@@ -113,7 +113,7 @@ jobs:
         run: |
           set -x
           wc -l data/intent_train.txt
-          cargo run --release --quiet -- train-decisions --data data/intent_train.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 50 --batch-size 32 2>&1
+          cargo run --release --quiet -- train-decisions --data data/intent_train.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.005 --epochs 50 --batch-size 32 --encoder-epochs 12 --encoder-lr 0.002 2>&1
         timeout-minutes: 50
 
       - name: Evaluate on held-out test split

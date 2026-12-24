@@ -75,6 +75,7 @@ impl Model {
             }
         }
         self.head.choice_proj.weight.data = new_weight;
+        self.head.choice_proj.weight.shape = vec![new_nc, dim];
         
         // Resize bias
         let mut new_bias = vec![0.0f32; new_nc];
@@ -82,6 +83,7 @@ impl Model {
             new_bias[i] = self.head.choice_proj.bias.data[i];
         }
         self.head.choice_proj.bias.data = new_bias;
+        self.head.choice_proj.bias.shape = vec![new_nc];
         
         self.config.num_choices = new_nc;
         new_nc - old_nc
@@ -153,6 +155,15 @@ pub fn load_model<P: AsRef<Path>>(dir: P) -> Result<Model, std::io::Error> {
     if let Ok(w) = std::fs::read_to_string(dir.join("weights.json")) {
         let weights: ModelWeights = serde_json::from_str(&w).map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
         apply_weights(&mut model, weights);
+    }
+    // Repair choice-layer shapes if an older checkpoint resized data only.
+    let nc = model.config.num_choices;
+    let dim = model.config.dim;
+    if model.head.choice_proj.weight.data.len() == nc * dim {
+        model.head.choice_proj.weight.shape = vec![nc, dim];
+    }
+    if model.head.choice_proj.bias.data.len() == nc {
+        model.head.choice_proj.bias.shape = vec![nc];
     }
     Ok(model)
 }

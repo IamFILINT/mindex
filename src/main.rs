@@ -88,6 +88,12 @@ enum Commands {
         /// Batch size
         #[arg(long, default_value = "16")]
         batch_size: usize,
+        /// Fine-tune encoder + route head for this many supervised epochs (0 = head only)
+        #[arg(long, default_value = "0")]
+        encoder_epochs: usize,
+        /// Learning rate for supervised encoder fine-tuning
+        #[arg(long, default_value = "0.002")]
+        encoder_lr: f32,
     },
 }
 
@@ -104,8 +110,8 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         Commands::Train { data, out, max_vocab, dim, layers, heads, epochs } => {
             train(data, out, max_vocab, dim, layers, heads, epochs)
         }
-        Commands::TrainDecisions { data, pieces, out, lr, epochs, batch_size } => {
-            train_decisions(data, pieces, out, lr, epochs, batch_size)
+        Commands::TrainDecisions { data, pieces, out, lr, epochs, batch_size, encoder_epochs, encoder_lr } => {
+            train_decisions(data, pieces, out, lr, epochs, batch_size, encoder_epochs, encoder_lr)
         }
         Commands::Decide { pieces, state, state_file, questions } => {
             decide(pieces, state, state_file, questions)
@@ -374,6 +380,8 @@ fn train_decisions(
     lr: f32,
     epochs: usize,
     batch_size: usize,
+    encoder_epochs: usize,
+    encoder_lr: f32,
 ) -> Result<(), Box<dyn std::error::Error>> {
     // Load labeled examples
     let examples = Model::load_labeled_file(&data);
@@ -385,6 +393,23 @@ fn train_decisions(
     // Load existing model pieces
     let set = PieceSet::load_dir(&pieces)?;
     let mut runtime = Runtime::from_pieces(&set)?;
+
+    // Optional supervised fine-tuning of encoder + route head.
+    if encoder_epochs > 0 {
+        eprintln!("fine-tuning encoder for {} epochs (lr {})", encoder_epochs, encoder_lr);
+        let report = mindex::train::train_supervised(
+            &mut runtime.model,
+            &examples,
+            encoder_lr,
+            encoder_epochs,
+            batch_size,
+            &mut rand::rngs::StdRng::seed_from_u64(43),
+        );
+        for (i, l) in report.epoch_losses.iter().enumerate() {
+            eprintln!("  encoder epoch {}: loss={:.4}", i, l);
+        }
+        eprintln!("encoder fine-tuning done: final_loss={:.4}", report.final_loss);
+    }
 
     // Train decision head (encoder frozen)
     let trainer = mindex::model::DecisionTrainer { lr, epochs, batch_size };
