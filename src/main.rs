@@ -3,7 +3,7 @@
 use clap::{Parser, Subcommand};
 use mindex::model::{Model, ModelConfig};
 use mindex::pieces::PieceSet;
-use mindex::state::{Question, State};
+use mindex::state::{Answer, Question, State};
 use mindex::tokenizer::Tokenizer;
 use mindex::Runtime;
 use rand::prelude::*;
@@ -59,6 +59,15 @@ enum Commands {
         #[arg(long)]
         questions: Option<PathBuf>,
     },
+    /// Evaluate decision accuracy on a labeled file.
+    Eval {
+        /// Labeled data file
+        #[arg(short, long, default_value = "data/intent_test.txt")]
+        data: PathBuf,
+        /// Pieces directory
+        #[arg(short, long, default_value = "pieces")]
+        pieces: PathBuf,
+    },
     /// Train decision head on labeled examples (supervised).
     TrainDecisions {
         /// Labeled training data file (format: text || urgent:1.0 || needs_human:0.0 || route:engineering || priority:high)
@@ -101,6 +110,7 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         Commands::Decide { pieces, state, state_file, questions } => {
             decide(pieces, state, state_file, questions)
         }
+        Commands::Eval { data, pieces } => eval(data, pieces),
     }
 }
 
@@ -237,6 +247,64 @@ fn decide(pieces: PathBuf, state: Option<String>, state_file: Option<PathBuf>, q
 
     let result = runtime.decide(&state, &questions);
     println!("{}", serde_json::to_string_pretty(&result)?);
+    Ok(())
+}
+
+fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>> {
+    let set = PieceSet::load_dir(&pieces)?;
+    let runtime = Runtime::from_pieces(&set)?;
+    let routes: Vec<String> = set
+        .get("head")
+        .and_then(|p| p.config.params.get("routes"))
+        .and_then(|v| v.as_array())
+        .map(|arr| arr.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect())
+        .unwrap_or_default();
+    if routes.is_empty() {
+        return Err("head piece has no trained routes; train decisions first".into());
+    }
+    let examples = Model::load_labeled_file(&data);
+    if examples.is_empty() {
+        return Err(format!("no labeled examples found in {:?}", data).into());
+    }
+    let levels = vec!["low".to_string(), "medium".to_string(), "high".to_string()];
+    let mut route_correct = 0usize;
+    let mut noul_correct = 0usize;
+    let mut priority_correct = 0usize;
+    for ex in &examples {
+        let state = State::text(ex.text.clone());
+        let questions = vec![
+            Question::noul("needs_human", "Does this need immediate human escalation?"),
+            Question::choice("route", "Which intent is this?", routes.clone()),
+            Question::score("priority", "How urgent is this?", levels.clone()),
+        ];
+        let result = runtime.decide(&state, &questions);
+        for answer in &result.answers {
+            match answer {
+                Answer::Noul { noul, .. } => {
+                    let pred = *noul >= 0.5;
+                    let target = ex.needs_human >= 0.5;
+                    if pred == target { noul_correct += 1; }
+                }
+                Answer::Choice { selected, .. } => {
+                    if selected == &ex.route { route_correct += 1; }
+                }
+                Answer::Score { probabilities, .. } => {
+                    if let Some((label, _)) = probabilities.iter().max_by(|a, b| a.1.total_cmp(&b.1)) {
+                        if label == &ex.priority { priority_correct += 1; }
+                    }
+                }
+                Answer::Thinking { .. } => {}
+            }
+        }
+    }
+    let n = examples.len() as f64;
+    let summary = serde_json::json!({
+        "examples": examples.len(),
+        "route_accuracy": route_correct as f64 / n,
+        "needs_human_accuracy": noul_correct as f64 / n,
+        "priority_accuracy": priority_correct as f64 / n,
+    });
+    println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }
 

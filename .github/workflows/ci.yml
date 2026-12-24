@@ -97,36 +97,32 @@ jobs:
             target
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Build pieces with MLM on real corpus subset
+      - name: Build pieces with MLM on intent corpus
         run: |
           set -x
-          # Mix decision-domain queries with general text so the tokenizer covers decision words.
           {
+            cut -d'|' -f1 data/intent_train.txt
             cut -d'|' -f1 data/labeled_training.txt
-            head -2000 data/clinc_labeled.txt | cut -d'|' -f1
-            tail -1350 data/clinc_labeled.txt | cut -d'|' -f1
-            head -2000 data/combined_training.txt
           } > /tmp/mlm_corpus.txt
           wc -l /tmp/mlm_corpus.txt
-          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 2048 --dim 64 --layers 2 --heads 4 --epochs 15
+          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 4096 --dim 64 --layers 2 --heads 4 --epochs 15
           ls -la /tmp/mindex_pieces/
-        timeout-minutes: 40
+        timeout-minutes: 45
 
-      - name: Train decision head on labeled data
+      - name: Train decision head on intent dataset
         run: |
           set -x
-          # Keep all hand-labeled examples and cap the large CLINC classes so no route dominates.
-          {
-            cat data/labeled_training.txt
-            awk '/route:other/{if(o++>=500) next} /route:account/{if(a++>=500) next} {print}' data/clinc_labeled.txt
-          } > /tmp/decision_data.txt
-          wc -l /tmp/decision_data.txt
-          cargo run --release --quiet -- train-decisions --data /tmp/decision_data.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 40 --batch-size 16 2>&1
+          wc -l data/intent_train.txt
+          cargo run --release --quiet -- train-decisions --data data/intent_train.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 50 --batch-size 32 2>&1
         timeout-minutes: 50
+
+      - name: Evaluate on held-out test split
+        run: |
+          cargo run --release --quiet -- eval --data data/intent_test.txt --pieces /tmp/mindex_trained | tee /tmp/eval.json
 
       - name: Inference smoke test
         run: |
-          cargo run --release --quiet -- decide --pieces /tmp/mindex_trained --state "production is down and the site is returning 500 errors for every user" | tee /tmp/smoke.json
+          cargo run --release --quiet -- decide --pieces /tmp/mindex_trained --state "my card was stolen and someone is using it" | tee /tmp/smoke.json
 
       - name: Upload trained model
         uses: actions/upload-artifact@v4
