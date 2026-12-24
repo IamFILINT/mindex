@@ -441,15 +441,27 @@ impl Model {
         losses
     }
 
-    /// Parse a labeled line: "text || needs_human:1.0 || priority:high || route:engineering"
+    /// Parse a labeled line with named fields in any order:
+    /// "text || needs_human:1.0 || priority:high || route:engineering"
     pub fn parse_labeled_line(line: &str) -> Option<LabeledExample> {
         let parts: Vec<&str> = line.split("||").map(|s| s.trim()).collect();
-        if parts.len() < 4 { return None; }
+        if parts.len() < 2 { return None; }
         let text = parts[0].to_string();
-        let needs_human: f32 = parts[1].split(':').nth(1)?.trim().parse().ok()?;
-        let priority = parts[2].split(':').nth(1)?.trim().to_string();
-        let route = parts[3].split(':').nth(1)?.trim().to_string();
-        Some(LabeledExample { text, needs_human, priority, route })
+        let mut needs_human: Option<f32> = None;
+        let mut priority: Option<String> = None;
+        let mut route: Option<String> = None;
+        for part in &parts[1..] {
+            if let Some((key, value)) = part.split_once(':') {
+                let value = value.trim();
+                match key.trim() {
+                    "needs_human" => needs_human = value.parse().ok(),
+                    "priority" => priority = Some(value.to_string()),
+                    "route" => route = Some(value.to_string()),
+                    _ => {}
+                }
+            }
+        }
+        Some(LabeledExample { text, needs_human: needs_human?, priority: priority?, route: route? })
     }
 
     pub fn load_labeled_file(path: &Path) -> Vec<LabeledExample> {

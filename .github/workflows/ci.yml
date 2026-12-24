@@ -102,7 +102,7 @@ jobs:
           set -x
           head -5000 data/combined_training.txt > /tmp/mlm_corpus.txt
           wc -l /tmp/mlm_corpus.txt
-          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 2048 --dim 64 --layers 2 --heads 4 --epochs 5
+          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 2048 --dim 64 --layers 2 --heads 4 --epochs 10
           ls -la /tmp/mindex_pieces/
         timeout-minutes: 40
 
@@ -115,7 +115,7 @@ jobs:
             awk '/route:other/{if(o++>=500) next} /route:account/{if(a++>=500) next} {print}' data/clinc_labeled.txt
           } > /tmp/decision_data.txt
           wc -l /tmp/decision_data.txt
-          cargo run --release --quiet -- train-decisions --data /tmp/decision_data.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.01 --epochs 5 --batch-size 16 2>&1
+          cargo run --release --quiet -- train-decisions --data /tmp/decision_data.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.02 --epochs 30 --batch-size 16 2>&1
         timeout-minutes: 50
 
       - name: Inference smoke test
