@@ -150,7 +150,7 @@ fn layernorm_bwd(dout: &[f32], x: &[f32], batch: usize, dim: usize, mean: &[f32]
         }
         for i in 0..dim {
             let xn = (xb[i] - m) * is;
-            let term1 = db_row[i] * weight[i] * is;
+            let term1 = db_row[i] * weight[i];
             let term2 = xn * sum_dy_xn / (dim as f32);
             let term3 = sum_dy / (dim as f32);
             dxb[i] = is * (term1 - term2 - term3);
@@ -347,6 +347,7 @@ pub fn train_mlm(model: &mut Model, corpus: &[String], trainer: &Trainer, rng: &
                 add_into(&mut flat, &g);
             }
             batch_loss /= batch.len() as f32;
+            if !batch_loss.is_finite() { continue; }
             loss_sum += batch_loss as f64;
             count += 1;
             // Average the gradients over the batch and clip the global norm.
@@ -446,7 +447,11 @@ fn mlm_single(model: &Model, ids: &[usize], mask_prob: f32, rng: &mut impl RngCo
             dl[c] = p - if c == t { 1.0 } else { 0.0 };
         }
     }
-    let loss = loss_sum / n_masked.max(1) as f32;
+    let nm = n_masked.max(1) as f32;
+    let loss = loss_sum / nm;
+    if n_masked > 0 {
+        for v in dlogits.iter_mut() { *v /= nm; }
+    }
 
     let total: usize = offs.iter().map(|(_, s)| *s).sum();
     let mut g = vec![0.0f32; total];
@@ -615,9 +620,11 @@ fn adam_apply(model: &mut Model, grads: &[f32], m: &mut [f32], v: &mut [f32], t:
             let gr = grads[idx]; idx += 1;
             mm[i] = b1 * mm[i] + (1.0 - b1) * gr;
             vv[i] = b2 * vv[i] + (1.0 - b2) * gr * gr;
+            if !gr.is_finite() { continue; }
             let mh = mm[i] / (1.0 - b1.powi(t as i32));
             let vh = vv[i] / (1.0 - b2.powi(t as i32));
-            g[i] -= lr_t * mh / (vh.sqrt() + eps);
+            let updated = g[i] - lr_t * mh / (vh.sqrt() + eps);
+            if updated.is_finite() { g[i] = updated; }
         }
     };
 
