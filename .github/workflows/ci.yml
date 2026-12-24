@@ -108,7 +108,7 @@ jobs:
             head -2000 data/combined_training.txt
           } > /tmp/mlm_corpus.txt
           wc -l /tmp/mlm_corpus.txt
-          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 2048 --dim 64 --layers 2 --heads 4 --epochs 5
+          cargo run --release --quiet -- train --data /tmp/mlm_corpus.txt --out /tmp/mindex_pieces --max-vocab 2048 --dim 64 --layers 2 --heads 4 --epochs 15
           ls -la /tmp/mindex_pieces/
         timeout-minutes: 40
 

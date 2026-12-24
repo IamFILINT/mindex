@@ -349,6 +349,14 @@ pub fn train_mlm(model: &mut Model, corpus: &[String], trainer: &Trainer, rng: &
             batch_loss /= batch.len() as f32;
             loss_sum += batch_loss as f64;
             count += 1;
+            // Average the gradients over the batch and clip the global norm.
+            let inv = 1.0 / batch.len() as f32;
+            for x in flat.iter_mut() { *x *= inv; }
+            let norm = flat.iter().map(|x| x * x).sum::<f32>().sqrt();
+            if !norm.is_finite() { continue; }
+            if norm > 1.0 {
+                for x in flat.iter_mut() { *x /= norm; }
+            }
             t += 1;
             adam_apply(model, &flat, &mut m, &mut v, t, trainer.lr, b1, b2, eps);
         }
