@@ -702,10 +702,12 @@ fn supervised_offsets(model: &Model) -> Vec<(usize, usize)> {
         push_range(&mut offs, &mut cur, l.ln2.weight.len() + l.ln2.bias.len());
     }
     push_range(&mut offs, &mut cur, model.head.choice_proj.weight.len() + model.head.choice_proj.bias.len());
+    push_range(&mut offs, &mut cur, model.head.noul_proj.weight.len() + model.head.noul_proj.bias.len());
+    push_range(&mut offs, &mut cur, model.head.score_proj.weight.len() + model.head.score_proj.bias.len());
     offs
 }
 
-fn supervised_single(model: &Model, ids: &[usize], target: usize, offs: &[(usize, usize)]) -> (f32, Vec<f32>) {
+fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f32, target_score: f32, offs: &[(usize, usize)]) -> (f32, Vec<f32>) {
     let dim = model.config.dim;
     let seq = ids.len();
     let num_heads = model.config.num_heads;
@@ -735,22 +737,44 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, offs: &[(usize
     for c in 0..nc { ex[c] = (logits[c] - mx).exp(); s += ex[c]; }
     let mut probs = vec![0.0f32; nc];
     for c in 0..nc { probs[c] = ex[c] / s; }
-    let loss = -(probs[target].max(1e-9)).ln();
+    let route_loss = -(probs[target].max(1e-9)).ln();
     let mut dlogits = probs;
     dlogits[target] -= 1.0;
-    if !loss.is_finite() || dlogits.iter().any(|x| !x.is_finite()) {
+
+    // Escalation (needs_human) head.
+    let noul_w = &model.head.noul_proj.weight.data[..dim];
+    let mut noul_logit = model.head.noul_proj.bias.data[0];
+    for d in 0..dim { noul_logit += pooled[d] * noul_w[d]; }
+    let noul_pred = 1.0 / (1.0 + (-noul_logit).exp());
+    let noul_loss = -(target_noul * noul_pred.max(1e-9).ln() + (1.0 - target_noul) * (1.0 - noul_pred).max(1e-9).ln());
+    let dnoul = noul_pred - target_noul;
+
+    // Priority score head: score = tanh(logit) + 1 in [0, 2].
+    let score_w = &model.head.score_proj.weight.data[..dim];
+    let mut score_logit = model.head.score_proj.bias.data[0];
+    for d in 0..dim { score_logit += pooled[d] * score_w[d]; }
+    let th = score_logit.tanh();
+    let score_pred = th + 1.0;
+    let score_loss = (score_pred - target_score).powi(2);
+    let dscore = 2.0 * (score_pred - target_score) * (1.0 - th * th);
+
+    let loss = route_loss + noul_loss + score_loss;
+    if !loss.is_finite() || dlogits.iter().any(|x| !x.is_finite()) || !dnoul.is_finite() || !dscore.is_finite() {
         return (0.0, vec![0.0; total]);
     }
 
     let mut g = vec![0.0f32; total];
+    let head_base = offs.len() - 3;
+    let choice_off = offs[head_base];
+    let noul_off = offs[head_base + 1];
+    let score_off = offs[head_base + 2];
 
     // choice head gradients
-    let (head_off, _) = *offs.last().unwrap();
     let w_len = model.head.choice_proj.weight.len();
     for c in 0..nc {
         let dl = dlogits[c];
-        for d in 0..dim { g[head_off + c * dim + d] += dl * pooled[d]; }
-        g[head_off + w_len + c] += dl;
+        for d in 0..dim { g[choice_off.0 + c * dim + d] += dl * pooled[d]; }
+        g[choice_off.0 + w_len + c] += dl;
     }
     let mut d_pooled = vec![0.0f32; dim];
     for c in 0..nc {
@@ -758,6 +782,20 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, offs: &[(usize
         let wc = &model.head.choice_proj.weight.data[c * dim..c * dim + dim];
         for d in 0..dim { d_pooled[d] += dl * wc[d]; }
     }
+    // noul head gradients
+    let noul_w_len = model.head.noul_proj.weight.len();
+    for d in 0..dim {
+        g[noul_off.0 + d] += dnoul * pooled[d];
+        d_pooled[d] += dnoul * noul_w[d];
+    }
+    g[noul_off.0 + noul_w_len] += dnoul;
+    // priority score head gradients
+    let score_w_len = model.head.score_proj.weight.len();
+    for d in 0..dim {
+        g[score_off.0 + d] += dscore * pooled[d];
+        d_pooled[d] += dscore * score_w[d];
+    }
+    g[score_off.0 + score_w_len] += dscore;
     let mut grad_h = vec![0.0f32; seq * dim];
     for i in 0..seq {
         for d in 0..dim { grad_h[i * dim + d] = d_pooled[d] * inv_seq; }
@@ -934,9 +972,21 @@ fn adam_apply_supervised(model: &mut Model, grads: &[f32], m: &mut [f32], v: &mu
     apply(&mut model.head.choice_proj.weight.data, &mut m[off..off + head_wl], &mut v[off..off + head_wl]);
     off += head_wl;
     apply(&mut model.head.choice_proj.bias.data, &mut m[off..off + head_bl], &mut v[off..off + head_bl]);
+    off += head_bl;
+    let noul_wl = model.head.noul_proj.weight.data.len();
+    let noul_bl = model.head.noul_proj.bias.data.len();
+    apply(&mut model.head.noul_proj.weight.data, &mut m[off..off + noul_wl], &mut v[off..off + noul_wl]);
+    off += noul_wl;
+    apply(&mut model.head.noul_proj.bias.data, &mut m[off..off + noul_bl], &mut v[off..off + noul_bl]);
+    off += noul_bl;
+    let score_wl = model.head.score_proj.weight.data.len();
+    let score_bl = model.head.score_proj.bias.data.len();
+    apply(&mut model.head.score_proj.weight.data, &mut m[off..off + score_wl], &mut v[off..off + score_wl]);
+    off += score_wl;
+    apply(&mut model.head.score_proj.bias.data, &mut m[off..off + score_bl], &mut v[off..off + score_bl]);
 }
 
-/// Fine-tune encoder and route choice head on labeled examples (full backprop).
+/// Fine-tune encoder and decision heads on labeled examples (full backprop).
 pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExample], lr: f32, epochs: usize, batch_size: usize, rng: &mut impl RngCore) -> SupervisedReport {
     use rand::seq::SliceRandom;
     let mut routes: Vec<String> = examples.iter().map(|e| e.route.clone()).collect();
@@ -944,11 +994,16 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
     routes.dedup();
     let route_to_idx: std::collections::HashMap<String, usize> = routes.iter().enumerate().map(|(i, r)| (r.clone(), i)).collect();
     model.ensure_choice_capacity(routes.len());
-    let seqs: Vec<(Vec<usize>, usize)> = examples.iter().filter_map(|e| {
+    let seqs: Vec<(Vec<usize>, usize, f32, f32)> = examples.iter().filter_map(|e| {
         let ids: Vec<usize> = model.tok.encode(&e.text).into_iter().take(model.config.max_seq).collect();
         if ids.len() < 2 { return None; }
         let target = *route_to_idx.get(&e.route)?;
-        Some((ids, target))
+        let priority_score = match e.priority.as_str() {
+            "low" => 0.0,
+            "high" => 2.0,
+            _ => 1.0,
+        };
+        Some((ids, target, e.needs_human.clamp(0.0, 1.0), priority_score))
     }).collect();
     if seqs.is_empty() {
         return SupervisedReport { epoch_losses: vec![], final_loss: f32::NAN };
@@ -970,8 +1025,8 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
             flat.iter_mut().for_each(|x| *x = 0.0);
             let mut batch_loss = 0.0f32;
             for &idx in batch {
-                let (ids, target) = &seqs[idx];
-                let (loss, g) = supervised_single(model, ids, *target, &offs);
+                let (ids, target, target_noul, target_score) = &seqs[idx];
+                let (loss, g) = supervised_single(model, ids, *target, *target_noul, *target_score, &offs);
                 batch_loss += loss;
                 add_into(&mut flat, &g);
             }
