@@ -25,7 +25,7 @@ DATA = ROOT / "data"
 EXT = DATA / "external"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / "generated"
 
-EXT_CAP_PER_ROUTE = 100
+EXT_CAP_PER_ROUTE = 200
 MLM_CAP_PER_DATASET = 6000
 
 
