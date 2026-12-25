@@ -73,6 +73,13 @@ src/           pure Rust implementation
 
 GitHub Actions installs stable Rust, builds in release mode, runs `cargo test`, and runs clippy on every push/PR.
 
+The manual `train-large` job trains the model only on CI:
+
+1. `scripts/prepare_external_data.py` builds the MLM corpus and merged route data from CLINC and `data/external/`.
+2. `train` runs MLM pretraining on the merged corpus (vocab 6144, dim 96, 2 layers, 4 heads).
+3. `train-decisions` runs supervised fine-tuning on the merged route set, then `eval` scores the CLINC test split and a mapped external held-out split.
+4. The trained model is uploaded as the `mindex-trained-model` artifact.
+
 ## License
 
 MIT

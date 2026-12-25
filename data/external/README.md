@@ -39,6 +39,17 @@ CLINC150 is already in the repo as `data/intent_train.txt`, `data/intent_val.txt
   Licenses: CLINC150 CC-BY-3.0; DSTC8-SGD CC-BY-SA-4.0; HINT3 ODbL-1.0; HWU64 CC-BY-4.0; MultiWOZ 2.2 MIT; Taskmaster2 CC-BY-SA-4.0.
   This folder overlaps with the standalone CLINC, HWU64, and HINT3 downloads. Remove duplicates before merging.
 
+## Use in training
+
+`scripts/prepare_external_data.py` reads these folders and writes files under `data/generated/` (gitignored):
+
+- `mlm_corpus.txt`: normalized and deduplicated text from CLINC plus up to 6,000 rows per external dataset, used for MLM pretraining.
+- `intent_train_merged.txt`: CLINC train+val plus mapped assistant rows from `massive_en`, `hwu64`, and `snips`. Up to 100 external rows per CLINC route are added. Rows without a clear CLINC match are skipped.
+- `intent_ext_eval.txt`: held-out mapped rows from MASSIVE/SNIPS validation+test and a 10% hash split of HWU64, used for route evaluation.
+
+Text is lowercased and stripped to lowercase letters, digits, and single spaces to match the CLINC format.
+The other datasets (`banking77`, `bitext_customer_support`, `hint3`, `bavard_nlu_meta`) are used only in the MLM corpus because their intent labels do not match the CLINC 150 routes.
+
 ## Datasets not downloaded
 
 - ATIS: the original data is LDC-licensed and is not free to redistribute.
