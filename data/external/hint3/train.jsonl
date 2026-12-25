@@ -1,0 +1,1398 @@
+{"text": "What time is your call centre operational during COVID?", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "is the call center still functioning during lockdown", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "what are the working hours of your call center during covid lockdown", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "does covid affext your call center time", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "is your call center working during covid?", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "when can i call the call center during coronvirus lockdown", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "what is the time when call center is working", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "Contact Call Center", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "what time are you guys open", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "I want to call your call centre", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "Toll Free Number", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "Customer care number", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "pls give me customer care no", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "want to contact your customer care number send me", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "Consumer care number", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "where do I call you", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "i want to get in touch", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "I want your number", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "i want your contact number where I can call you", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "your contact number", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "How do I Reach you guys", "intent": "CALL_CENTER", "domain": "curekart"}
+{"text": "I'd like to cancel my pending order", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "How can I cancel my pending order?", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "Kindly cancel my order", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "I want to cancel my placed order", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "Cancellation", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "I want to place cancellation", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "How can i cancel my order?", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "cancel", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "Cancel my order", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "Cancelling", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "I want to cancel a product", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "I want to cancel my order", "intent": "CANCEL_ORDER", "domain": "curekart"}
+{"text": "Chat with agent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I need customer support", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I want to chat with an agent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I need to talk to someone", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "You guys are fraud", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I want to speak with a human", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I want to raise a complaint", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Your delivery service is always slow I am done with CureKart", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "hello, is ther anyone available to assist", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "contact support", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Customer care number not available", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "call center unavailable", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "call center not reachable", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Call centre not picking up", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "No one is answering", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "pathetic service", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I want to complain", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "How to complaint", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "You are useless", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Poor service", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "poor customer support", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Waste of my time", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Bad Service", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Can i talk to a human", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Could I chat with a human please", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Live agent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "live person to talk", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I want to speak with a live agent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "real person available", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "human to answer", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "connect me to supervisor", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Give immediate resolution", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I need urgent assistance", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "need an immediate fix to my problem", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "This is urgent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "This is extremely urgent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "This is an emergency", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Talk", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Talk to agent", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "I want to talk to your executive", "intent": "CHAT_WITH_AGENT", "domain": "curekart"}
+{"text": "Tell me weight gaining", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Consult Start", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "suggest me beginner diet", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "can you make my ideal diet plan ?", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Get Diet & Fitness Advice", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet plan for runner", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Advice a diet chart", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Recommend me workout schedule diet and protein", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Hi i am looking for diet chart", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Hii I am looking for lean muscle body advice me diet chart", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Can u provide fitness advice ?", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Muscle diet", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Bodybuilding diet", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Weight Loss diet", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Workout plan", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet plan", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet and Fitness Advice for Bulk Muscle Gain", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet and Fitness Advice for Lean Muscle Gain", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet and Fitness Advice for Weight Gain", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet and Fitness Advice for Maintain Weight", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Diet and Fitness Advice for Weight Loss", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "I want a diet chart prepared for me", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Can you tell me what diet is perfect for me", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Generate Diet Analysis", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Generate Advice", "intent": "CONSULT_START", "domain": "curekart"}
+{"text": "Is there a delay in delivery becuase of the pandemic?", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "How long is parcel delayed because of COVID?", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Why is my delivery late", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Why is my parcel delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "why is parcel taking so long", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "My order is very late", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Delivery is showing very late", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "My Order is Delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Delay Order", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Why there is a delay", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Product delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "order delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "why my order is delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Why my parcel is delay", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Why it's getting delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "I am not received my order yet", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "Delay during Covid-19", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "my order was delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "it's been delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "why my order keep getting delayed", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "i have not received my order till today.", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "I have still not received my order", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "My order was supposed to arrive long ago. Can you please tell me when will it come?", "intent": "DELAY_IN_PARCEL", "domain": "curekart"}
+{"text": "What if I receive expired product", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "I have received an Expired product", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "Expiry Date", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "Product Expiry", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "Where can we find expiry information regarding product", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "Where can i check the expiry information of the product?", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "How do i find out the expiry date of a product", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "How to find the expiry date of a product", "intent": "EXPIRY_DATE", "domain": "curekart"}
+{"text": "Get Franchise", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "would like to associated as seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "i want to enroll my self as a seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "I would like to get dealership", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "i want to become the seller partner", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "I wanted to be a seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "Become a seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "SELLER", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "I want to became a seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "How do i become a seller on curekart?", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "i want to become a seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "can i become a seller", "intent": "FRANCHISE", "domain": "curekart"}
+{"text": "Track my order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "What is my shipment status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "What is the progress of my orders", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Can you tell me about my previous orders", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "What is my current order status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Can you tell me my current order status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "What is my order shipment progress?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Where do you live", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "The delivery date  says 5 more days, are there any hopes i will receive my order before that", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "I want to track my order, when will it arrive?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "I have been eager to receive my order how long it will take to deliver?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "how will I come to know where my order has reached so far because it is so difficult to track the delivery agent", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "My order status has not been updated on the website please tell where it is", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "hi can you track my order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Could you please help me tracking my order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Where is my order?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Where can I see order status? Whether it's shipped or not yet?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "please provide the status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Status of my order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "I need my order status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "tracking details", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "get order status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "order tracking", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "check the order status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Whats my order status", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "can i get the tracking id", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Whats the tracking number", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "I want to track my order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Track Order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "When will my order will be delivered", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "when will i recieve my order?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "When can I expect my delivery because of the pandemic?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Will I receive my order after covid19 lockdown?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "how will covid lockdown affect my order", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "It has not been delivered yet. So I want to know when it will be delivered", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "How much more time do I have to wait for my parcel", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Is it possible to get my order early", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "when can i expect my delivery", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "In how many days I will get delivery", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "my order has not reached", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "when will my order be delivered?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "when will i receive this product?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "can my order be delivered early", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "when i will get the product?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "When will it arrive", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "I had ordered before the covid breakout how much more time it will take to deliver?", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "my order is not delivered yet", "intent": "ORDER_STATUS", "domain": "curekart"}
+{"text": "Delivery out of India", "intent": "INTERNATIONAL_SHIPPING", "domain": "curekart"}
+{"text": "International Shipping", "intent": "INTERNATIONAL_SHIPPING", "domain": "curekart"}
+{"text": "Out of India", "intent": "INTERNATIONAL_SHIPPING", "domain": "curekart"}
+{"text": "Modes of payments", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "ways of paymets", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "Accepted modes of payments", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "What are the modes of payments you accept", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "Tell me the modes of payment", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "How can I pay Online", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "i can't make a prepaid payment", "intent": "MODES_OF_PAYMENTS", "domain": "curekart"}
+{"text": "Change delivery address?", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Delivery address is wrong it is to be changed", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "I want to change my delivery address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "i have to change my address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "i wanna change shipping address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Need to change shipping address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Edit shipping address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "I want to change my shipping address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "I want change my addresses", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "change of address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Regarding change of address of my order.", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "I need to change the address of my order", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "can i change the addres on the order", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Can you please change the address?", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Modify Address", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "Address Issue", "intent": "MODIFY_ADDRESS", "domain": "curekart"}
+{"text": "I have a query related to my order", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "Help required on order", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "details  needed for my order", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "Query for my order", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "I have an order related query", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "I want to know information related to my orders", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "Order query", "intent": "ORDER_QUERY", "domain": "curekart"}
+{"text": "Are you taking orders during COVID?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "i know its lockdown due to coronavirus but can i still place an order?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "I wanted to order some things, can I place an order on the website?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "are you taking up orders during the lockdown?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "please tell me if I can still place an order on the website during the lockdown", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "are you accepting prepaid orders during lockdown", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Can i place prepaid order", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Accept Orders Again", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Hi I want to order", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Can i buy during quarantine", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Can I order it ? While lockdown as well.", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Are you taking orders for delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Are you guys still accepting order?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Hi, is your service operating during curfew", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Want COD option", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "I want to order on products", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Can I order now ?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Can i order online right now?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "can I pay cash later", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Is COD available", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "is Cash on delivery possible", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Can I place Cash on delivery order", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Are you taking COD orders", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "COD option is not available", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Cash on delivery option is not showing", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Why it is not showing COD option", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "pay on delivery option on the portal", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "COD is not available?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "I want to book shipment on cash on delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "There is no option for cash on delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "How come there is  no COD on curekart", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "I want to pay COD", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "COD", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Buy through Cash on delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "There's no option for Cash on Delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Cash on Delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Wants to buy a supplement through cash on delivery", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Are you still delivering during this time?", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Do i need to make payment in cash", "intent": "ORDER_TAKING", "domain": "curekart"}
+{"text": "Original Products", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "do you have authentic products", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Is your product original", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "are your products genuine", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "can i get original product", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Show me your authenticity", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Fake product", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Authentication", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Authenticate", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Authentic", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "How I check product is original or fake", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "How to check products is original or not", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "how to verify its original or duplicate", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "My supplement is original or not", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "How to know if product is orignal", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Authenticated", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "What if I find it fake after receiving", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Product seems fake", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Product is fake", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "I got fake product", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "I would like to know the originality of the product", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "how can i check the authenticity of the product", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "Are your products 100% original?", "intent": "ORIGINAL_PRODUCT", "domain": "curekart"}
+{"text": "I want to know my refund status", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want to know about my replacements", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I havent received my refund it has been many days since the return", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want my item replaced because the item I have received has tampered with already", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Order Replacement for the products i received because I did not order what I have received", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Where is my refund?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Refund not received", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Check Refund Status", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "query related to refunds", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "query related to replacements", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I have sent my order for refund how much time will it take?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "How can I get a refund for the order I placed?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want my payment for refund back, when I will get it?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "The product I received was of bad quality, how do I replace it?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I need to replace the product I recieved", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I would just like to return my product since you have delivered something completely different from what I had initially ordered", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want my money back", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "some of the items I have ordered are missing how do I get a replacement?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want refund as soon as in my account", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "What's you refund policy", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "please refund my amount", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Refund money", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Refund", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Return the product", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Any return poliCy", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "order returned", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "My replacement order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "My Refund", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "i want to refund my product", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "i want to replace my bad quality product", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "as it is only showing return policy but nowhere option to return my order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I would like to return a part of my latest order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "It’s shows that u returned multiple order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I need to initiate return", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Replacement", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want replace my order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Replacement order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "i want replacement", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Not received my replacement order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Return product", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Return Policy", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Return", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "When will my parcel return?", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Information for return", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "i want to return one product", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I ordered by mistake", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "refund wrong item received", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Wrong  items shipped", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "ordered wrong item", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want to return my last order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want exchange the product", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "i want to return my order", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want to know about my refund or replacement", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "Refund & Replacement", "intent": "REFUNDS_RETURNS_REPLACEMENTS", "domain": "curekart"}
+{"text": "I want to know about my payments", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "Payments and Bills", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I have Payment & Bill Related Queries", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I want my invoice for my previous orders", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "My money got deducted but my order did not get placed, can you help me?", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I have an issue with my bill, can I get a duplicate copy?", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "my account got debited but my order did not get placed please give me a solution", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I see a transaction on my bank app, the money for the order has been deducted but there is no order visible on my profile", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I will require a duplicate bill for my previous orders since I have to show it as a proof", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "My order did not get placed but my money got deducted form my account.", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "Can you send me a duplicate bill for my order?", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I want a duplicate bill for my order, where can I find it?", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I have not received my bill, give me my bill", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "my bill has been not publised yet on the website, i want a bill for my order", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "you have not provided me my bill yet", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "give me my duplicate bill", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "show me my duplicate bill for my latest order", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "Give me a copy of my bill please", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "i want invoice", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I want invoice of my product", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "Money deducted but order not placed", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "my money has been deducted but it's not been place order", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "i have placed a order recently,money deducted but order not placed", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "My Money is deducted but the order is not placed", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "I have query related to payments and bill", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "Payments & bill", "intent": "PAYMENT_AND_BILL", "domain": "curekart"}
+{"text": "Portal not working", "intent": "PORTAL_ISSUE", "domain": "curekart"}
+{"text": "Option is not visible", "intent": "PORTAL_ISSUE", "domain": "curekart"}
+{"text": "Unable to see product in my cart", "intent": "PORTAL_ISSUE", "domain": "curekart"}
+{"text": "My Cart Is empty", "intent": "PORTAL_ISSUE", "domain": "curekart"}
+{"text": "Product Service", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "pincode serviceable", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "I wanted to know whether you are delivering in", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Are you shipping to my pincode", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Is it deliverable to my pin code", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Will you deliver to my pincode", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Are you delivering products at my pincode", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Can my product be delivered to my pincode", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Can you check my pincode delivery", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Can you check if my pincode is serviceable", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Is delivery available at my pincode", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "How many days will take to deliver", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Do you deliver at my pincode", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Get Product Service", "intent": "CHECK_PINCODE", "domain": "curekart"}
+{"text": "Recommend a product", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "What are all the products you have?", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I am confused about what to buy since there are too many options I and I really don't know what I should focus on right now", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I'm here to browse some products because my friend said heathkart has some superb varieties", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "give me all kinds of products you have", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "give me some other products regarding building a good health and body", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Select another goal", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Can you help me with building an athletic body so that I participate in sports competition", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Which products can you help me?", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I am aiming to get a lean body, can you help me?", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want help to reach my weight goal, can you suggest some products?", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "what products would you suggest to lose weight?", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I am trying to cut down on my weight", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I need some hair care products since I have been experiencing a lot for problems lately", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to transform my lifestyle to be more healthy", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I have been trying to maintain a healthy lifestyle as a new year goal, which products whould you recommend to me", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Can you suggest me some products?", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I need some product suggestion depending on my health goal", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "i'm beginner in gym", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Best mass gainer??", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want get muscle mass and lean mass", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Lose weight and gain lean muscles", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "i mean i want protein supplement", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "i want to gain musclemass", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Sir I want to fast gain weight.", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "which is the best one to use for body gainer", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Please suggest me what is the best medicine of immunity boosting", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want a muscular body", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "give products for protein", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "What is the best pre workout protein to boost heavy duty workout", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Wanted to get Protein powder", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "give me all the products required for bodybuilding", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Protein shakes for weight loss", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "plz suggest me a best mass mass gainer...", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to lose 10 kg in 1 month", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to gain more muscles", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to buy best mass gainer but I am confused", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "i want to a product for weight gain", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "i need supplements", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "i i want weight loss", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "For biceps and tricep muscle growth supplements", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "energy boost in body", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Can you please suggest me some products specified to help me gain weight", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Best whey protein", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Best whey for lean body", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "best supplement for biceps and triceps growth", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Best protein for lein body", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Best pre workout supplement", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Best multivitamins for bulking", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to purchase", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Height increasing nutrition", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to gain my weight", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to reduce my fat", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Need to buy", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want new product", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Weight gainer", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want home gym product", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to grow my height", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I need dumbbells", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want dumbells set", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Skin brightness", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Body fat loss", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Multivitamin", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Hairfall", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Calcium", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Fish oil", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Fat Loss", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Fat burner", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Dumbbell", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Creatine", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Bulk gainer", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "brain memory", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "body detox", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Biotin", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Glutathione", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Gainer", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Gym Equipment", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "isopure", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Height", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Hair Fall", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "L arginine", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Multi vitamin", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Omega 3", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Resistance band", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Slim tea", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Testosterone", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "True Basic", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Vitamin", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to get the product", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I want to buy", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "I wanna Buy", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "MB Gold Protein", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Syntha 6", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "BCAA", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "MB Supergainer", "intent": "RECOMMEND_PRODUCT", "domain": "curekart"}
+{"text": "Reedem referral", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "My friend refer me to CureKart", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Refer Amount", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Friend referral", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Refer & Earn", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Want to know about refer & Earn", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Refral code", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "My Referral code", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Need help with refferal", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "Referral", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "I have referral promo code", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "How to refer my referal code", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "How cani refer a friend for this app?", "intent": "REFER_EARN", "domain": "curekart"}
+{"text": "When will you resume delivery due to COVID?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "are you going to start delivery during this lockdown period as well?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "other websites like lagoon are delivering when will curekart start again to deliver?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "I have not received my parcel yet, when will to start the delivery again", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "I am not getting any update on my parcel because of corona", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Resume to Deliver", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If I order now do I get delivery", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Can you deliver it to my address", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Hi are you delivering now", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Since there is a lockdown and only essestial services are working will cureKart deliver me the items", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "as there is a lockdown everywhere, is CureKart still working?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "how is CureKart handling covid orders", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "I am not sure if covid is affecting your delivery", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "how is covid impacting your delivery", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Impact on Delivery", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "When can I get my product if I order today", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "When I'll be receiving the product?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Are you delivering in lock down?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If I order today when I will get it", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If I order today, when will I get the delivery?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Hello are you currently delivering?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Hi do you deliver in this situation?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If i place my order today, when will it be delivered?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "I want to order but are you delivering", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If i order today in how many days it will be delivered", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Is deliveries happening now?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If i i order today .how much time it will be delivered?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Can u deliver product during shut down?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If I will order one product today them when it will be reach", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "can you let me know exact delivery time", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "i need information related to delivery times", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Delivery time duration", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "what will be the delivery date", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "I want to know when i will get my order if i place my order today", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Are you people delivering products?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If I place order today how soon can I get order delivered?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "After prepaid when will it arrive?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "You can deliver order now in curfew", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Wts delivery time if i order today", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "is Cure Kart providing delivery during lockdown?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Is delivery available", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Is delivery affected by covid 19", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "If I order right now how long will it take to deliver", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "I want to order whey protein...can you please tell me expacted time of delivery", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "how to long will it take for delivery of producs", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "How much time for prepaid parcels", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Delivery period and date is not mentioned", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Delivery is available but it will take 15-18 days u mean to say", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Can I get the product these days if I prepay you", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "Are you guys delivering the products if i order?", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "are u providing delivery", "intent": "RESUME_DELIVERY", "domain": "curekart"}
+{"text": "It has any side effects or not", "intent": "SIDE_EFFECT", "domain": "curekart"}
+{"text": "Does it have side effects?", "intent": "SIDE_EFFECT", "domain": "curekart"}
+{"text": "is there any side effects", "intent": "SIDE_EFFECT", "domain": "curekart"}
+{"text": "Side Effect", "intent": "SIDE_EFFECT", "domain": "curekart"}
+{"text": "New to CureKart?", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "Where can I sign up", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "I am a new user", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "I am new to curekart", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "I am not a registered user of curekart", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "I don't have the registered phone number", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "Not a registered user", "intent": "SIGN_UP", "domain": "curekart"}
+{"text": "Show me the main menu", "intent": "START_OVER", "domain": "curekart"}
+{"text": "Start again", "intent": "START_OVER", "domain": "curekart"}
+{"text": "Start over", "intent": "START_OVER", "domain": "curekart"}
+{"text": "Restart the flow", "intent": "START_OVER", "domain": "curekart"}
+{"text": "Start over the flow", "intent": "START_OVER", "domain": "curekart"}
+{"text": "Can I visit your store", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Àre your shops operational", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Are stores still opening?", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Are your stores open", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Can i go to your shop", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Is your store open", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "CureKart stores are open?", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Can I purchase from shop", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Can I purchase directly from store", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Can i collect it from a store", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Are curekart store open", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Stores near me", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Store information", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Are your offline stores open?", "intent": "STORE_INFORMATION", "domain": "curekart"}
+{"text": "Re-assess my profile", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "I would want to take re-assessment", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Fill my goal", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Show me the form to add goal details", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "How can I add my goals", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "I want to add my goals", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Take reassessment", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Re-assessment", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Take Re-assessment", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Fill my body measures & Goal", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "I want to take Re-assessment", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Let's do Re-assessment", "intent": "USER_GOAL_FORM", "domain": "curekart"}
+{"text": "Is your head office working during lockdown?", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "is curekart office open during the lockdown?", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "I wanted to talk to contact your head office for some work but is it open?", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "I hope you are also working from home during this time", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "are you as well working from home like I am?", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "is your banglore office working right now?", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "how are you functioning", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "does the government lockdown affect curekart?", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "Office Information", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "are you working during covid", "intent": "WORK_FROM_HOME", "domain": "curekart"}
+{"text": "How can I increase my immunity", "intent": "IMMUNITY", "domain": "curekart"}
+{"text": "I want to increase my immunity power", "intent": "IMMUNITY", "domain": "curekart"}
+{"text": "Increase immunity power", "intent": "IMMUNITY", "domain": "curekart"}
+{"text": "Increase Immunity", "intent": "IMMUNITY", "domain": "curekart"}
+{"text": "Help me in increasing immunity", "intent": "IMMUNITY", "domain": "curekart"}
+{"text": "Double Up Immunity Power", "intent": "IMMUNITY", "domain": "curekart"}
+{"text": "I want to know about offers and referral programs", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What are offers and referral programs available", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Show me some offers and referrals program", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Offers and Referrals", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Do you have any referral offer", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What are active offers for me", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What are new offer this week for me", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "How I can refer and Earn", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Open offers", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Show me new offers", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Back to offers", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What are new offer this week for me", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Offers and referral program are active on the PowerPlay11", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What are the referral offers", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Referral offers", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "My friend was asking for referral code do I will get referral bonus", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Any promotions available", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Referral", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "How do I Refer and earn", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Refer and Earn Program", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What is the refer and earn program", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Show my referrals", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Do you have any referral offer for me", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "What are active offers for me", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Return on Referrals", "intent": "OFFERS_AND_REFERRALS", "domain": "powerplay11"}
+{"text": "Check Deposit Status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "My deposit statement", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "What are my deposit status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Track deposit status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Show my deposit status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Deposit Status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Recent deposit status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Show my deposit statement", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "I was bored, let me check my deposit transaction", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Transaction", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Transaction status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Show my deposit status", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Show my transaction", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Show me the status of deposit", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "My status was not updated can you show me the deposit status now", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "I don't remember some time ago once I signed up this app I have deposited some money but i didn't palyed it show how much money I have deposited", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "Deposit", "intent": "CHECK_DEPOSIT_STATUS", "domain": "powerplay11"}
+{"text": "How to join a Contest?", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "How can I join a Contest on PowerPlay11?", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "Contest join", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "Joining contest", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "Join contest", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "Contest joining", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "What are the ways to join contest", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "Join a contest", "intent": "JOIN_CONTEST", "domain": "powerplay11"}
+{"text": "Withdrawal Time", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "How much time it takes to withdraw my amount", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "I didn't get my withdrawal amount yet", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "Withdrawal approved but not received money", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "My withdrawal not received", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "Min time to withdraw", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "Withdrawal amount duration", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "When can I expect my withdrawal amount", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "Withdrawal amount not received", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "Where is my withdraw", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Withdrawals", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Minimum withdrawal limit", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "What is the steps to withdraw amount", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Withdrawal steps", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Limit of withdrawal", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "What are the steps to withdraw amount", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "What are the steps to withdraw money", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Maximum withdrawal limit", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Withdrawal limit", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "How to withdraw amount", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "How to withdraw money", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Minimum amount I can withdraw", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "How much winning can I withdraw", "intent": "WITHDRAWAL_INTRO", "domain": "powerplay11"}
+{"text": "Details for Bank Account Verification", "intent": "BANK_VERIFICATION_DETAILS", "domain": "powerplay11"}
+{"text": "What details I need to provide for bank account", "intent": "BANK_VERIFICATION_DETAILS", "domain": "powerplay11"}
+{"text": "Wrong amount refund", "intent": "REFUND_OF_WRONG_AMOUNT", "domain": "powerplay11"}
+{"text": "Amount added by mistake", "intent": "REFUND_OF_WRONG_AMOUNT", "domain": "powerplay11"}
+{"text": "I added amount by mistake", "intent": "REFUND_OF_WRONG_AMOUNT", "domain": "powerplay11"}
+{"text": "Wrong amount added refund please", "intent": "REFUND_OF_WRONG_AMOUNT", "domain": "powerplay11"}
+{"text": "I added wrong amount and want refund", "intent": "REFUND_OF_WRONG_AMOUNT", "domain": "powerplay11"}
+{"text": "Refund of Wrong Amount", "intent": "REFUND_OF_WRONG_AMOUNT", "domain": "powerplay11"}
+{"text": "Refund of Added Cash", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "Please refund money", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "Not refunded", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "Refund my cash", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "How I can get refund of my cash", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "Can I get the refund of my added cash", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "I want my cash back", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "Is my addded cash is refundable", "intent": "REFUND_OF_ADDED_CASH", "domain": "powerplay11"}
+{"text": "Chat With an Agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Nope", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "No, I couldn't find", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "No", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Couldn't", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Talk with an agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Need to chat with an agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Need to connect with an agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Connect to agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Talk to an agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Need to talk to an agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Connect with agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Agent to chat", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Didn't", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Can I talk to you", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My referral amount is incorrect", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I can't see my withdrawal", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My transaction is incorrect", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My transaction is wrong", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My deposit is incorrect", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My deposit is wrong", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I can't see my deposit", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I can't see my transaction", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My balance is wrong", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My bonus is wrong", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My winnings are wrong", "intent": "LESS_WINNINGS_AMOUNT", "domain": "powerplay11"}
+{"text": "My deposit is not visible", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My deposit is not there", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My sign up bonus is incorrect", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My bonus is incorrect", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My balance is incorrect", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My winnings are incorrect", "intent": "LESS_WINNINGS_AMOUNT", "domain": "powerplay11"}
+{"text": "I am still waiting for my deposit money to get reflected in my wallet", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "It seems the wallet still not updated", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "My wallet showing wrong balance", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I referred to one of my friend he got all necessary step done but then also it not showing in the referral", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I am facing issue connect to agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I ask a number of question to the bot but the query is not answered can you connect to Agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Why it is showing wrong balance", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "I do not need chat agent", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Did not receive my bonus", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Did not receive my sign up amount", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Didn't receive money with my referrals", "intent": "CHAT_WITH_AN_AGENT", "domain": "powerplay11"}
+{"text": "Did not receive my winnings", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Did not receive my amount", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Winnings", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Please give my winning money", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "I want money", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Winning amount", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Winning price", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Winning amount cant add", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "My winnings", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "When Are the Winnings Distributed on PowerPlay11", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Winnings amount not credited", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "When will I get the winning amount", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Why is my amount not credited", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "When will I receiev my winning amount", "intent": "WINNINGS", "domain": "powerplay11"}
+{"text": "Please transfer winnings fast", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "I havent received the winning amount", "intent": "WITHDRAWAL_TIME", "domain": "powerplay11"}
+{"text": "Instant Withdrawal", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Instant withdrawal is available", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "When Instant withdrawal available", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Instant withdrawal Not available", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "What is instant withdrawal", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Instant withdrawal needed", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Fast withdrawalIs there fast withdrawal", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Is there instant withdrawal", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Is instant withdrawal available", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Fast withdrawal available", "intent": "INSTANT_WITHDRAWAL", "domain": "powerplay11"}
+{"text": "Check withdrawal status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "I want to view my withdrawal status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Show my withdrawal status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "List all the withdrawal", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Withdrawal Status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Withdrawal statements", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Withdrawal statement", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "I have withdrawn some money four days back from the wallet how do I check the amount I have withdrawn", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Check Earlier withdrawal", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Withdrawn status for my account", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Status of withdrawal", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "I want to check my withdrawal status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Open withdrawal status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "My status was not updated can you show me the withdrawal status now", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "Since last year I did not played any game on this however I have 2000 balance in my account now it is showing 998 would you show me the withdrawal transactions", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "I was travelling I dont have cash I need to withdraw some money from app would you tell me withdrawal status", "intent": "WITHDRAWAL_STATUS", "domain": "powerplay11"}
+{"text": "PAN Card verification failed", "intent": "PAN_VERIFICATION_FAILED", "domain": "powerplay11"}
+{"text": "PAN verification failed", "intent": "PAN_VERIFICATION_FAILED", "domain": "powerplay11"}
+{"text": "Getting error while verifying PAN Card", "intent": "PAN_VERIFICATION_FAILED", "domain": "powerplay11"}
+{"text": "How Are Points Calculated on PowerPlay11", "intent": "HOW_POINTS_CALCULATED", "domain": "powerplay11"}
+{"text": "Change My Bank Account", "intent": "CHANGE_BANK_ACCOUNT", "domain": "powerplay11"}
+{"text": "How to change Bank account", "intent": "CHANGE_BANK_ACCOUNT", "domain": "powerplay11"}
+{"text": "Change My Profile or Team Details", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Update My Profile/Team Details", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Update My Profile", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Update my Team Details", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Change profile name", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "How to change profile name?", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Can I change my profile name", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Change My Team", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Can I Change my team name on PowerPlay11?", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "How can I change my team name", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Change team name", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Edit team name", "intent": "CHANGE_PROFILE_TEAM_DETAILS", "domain": "powerplay11"}
+{"text": "Modify mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Change phone number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Change mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Edit mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "My mobile no. change", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Help me to change mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Help me to edit my mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Help me with changing my mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "I want to change my number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "How can I Change my mobile number", "intent": "CHANGE_MOBILE_NUMBER", "domain": "powerplay11"}
+{"text": "Taxes on Winnings", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Are there any taxes associated with withdrawals", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Tax deduction", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "How much tax will be deducted", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "How much tax to pay", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Am I supposed to pay tax", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Tax on winning", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Do I need to pay tax for winning", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Liable tax", "intent": "TAXES_ON_WINNINGS", "domain": "powerplay11"}
+{"text": "Fake teams", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "You have your own team in the leagues", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Fake players", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Fraud", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Fake users", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Not genuine", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Cheating", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "You have your own teams in matches/leagues", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Why leagues get full in the last moment", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Office Own team", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Fraud team", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Why in last 2-3 minutes leagues get full", "intent": "FAKE_TEAMS", "domain": "powerplay11"}
+{"text": "Why I haven't received any email confirmation link", "intent": "NO_EMAIL_CONFIRMATION", "domain": "powerplay11"}
+{"text": "No Email Confirmation", "intent": "NO_EMAIL_CONFIRMATION", "domain": "powerplay11"}
+{"text": "Why I haven't received any email confirmation link", "intent": "NO_EMAIL_CONFIRMATION", "domain": "powerplay11"}
+{"text": "When will I receive email confirmation", "intent": "NO_EMAIL_CONFIRMATION", "domain": "powerplay11"}
+{"text": "No Email Confirmation", "intent": "NO_EMAIL_CONFIRMATION", "domain": "powerplay11"}
+{"text": "Didn't get email confirmation", "intent": "NO_EMAIL_CONFIRMATION", "domain": "powerplay11"}
+{"text": "Withdraw Cash Bonus", "intent": "WITHDRAW_CASH_BONUS", "domain": "powerplay11"}
+{"text": "Cash Bonus Expiry", "intent": "CASH_BONUS_EXPIRY", "domain": "powerplay11"}
+{"text": "Cash Bonus", "intent": "CASH_BONUS", "domain": "powerplay11"}
+{"text": "Types of Bonus", "intent": "TYPES_BONUS", "domain": "powerplay11"}
+{"text": "What is the difference between sign-up bonus and cash bonus", "intent": "TYPES_BONUS", "domain": "powerplay11"}
+{"text": "What is difference between Cash Bonus, signup bonus, surprise bonus, winnings", "intent": "TYPES_BONUS", "domain": "powerplay11"}
+{"text": "Daily Bonus", "intent": "TYPES_BONUS", "domain": "powerplay11"}
+{"text": "Surprise bonus", "intent": "TYPES_BONUS", "domain": "powerplay11"}
+{"text": "I want to know about bonus", "intent": "TYPES_BONUS", "domain": "powerplay11"}
+{"text": "What is the deadline for a match on PowerPlay11?", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Team Deadline for Match", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "What is Safe Play & Regular Play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Difference between safe play and regular play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Regular Play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "What is safe play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "How many playing mode", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Safe Play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Playing Mode", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Benefit of safe play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "What is the regular play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "match deadline", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "What is the deadline of Safe play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Safe mode editing", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "What is the deadline to edit team in safe play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Can I edit team in safe play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Edit safe play", "intent": "TEAM_DEADLINE", "domain": "powerplay11"}
+{"text": "Account Not Verified", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "How to Verify my Account?", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "Account Verification", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "How to Get Account Verified", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "I am unable to verify my account", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "Verify my account", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "Verify account", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "Need to Verify my account", "intent": "ACCOUNT_NOT_VERIFIED", "domain": "powerplay11"}
+{"text": "Why do I Need to Verify my Account", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "Why do I need to Verify", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "Is it important to verify my account", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "Why should I verify", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "What is the use of account verification", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "Do I need to verify my account", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "Why to Verify Account?", "intent": "WHY_VERIFY", "domain": "powerplay11"}
+{"text": "Contests", "intent": "TYPES_CONTESTS", "domain": "powerplay11"}
+{"text": "Types of Contests", "intent": "TYPES_CONTESTS", "domain": "powerplay11"}
+{"text": "How to Verify my email address", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Verify Email", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "How to verify email", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "How to verify email ID", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Verify my email address", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Email needs to be verified", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Verify email ID", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Email not verified", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Email verification", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Send email verification link", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Verify my email", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "I want to verify email", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Let me verify email", "intent": "VERIFY_EMAIL", "domain": "powerplay11"}
+{"text": "Verify PAN Card", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "How to verify my PAN Card?", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "Pan card verification", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "What's the process to verify PAN card", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "Verify my PAN card", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "How do I verify my PAN", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "Process for PAN card verification", "intent": "VERIFY_PAN", "domain": "powerplay11"}
+{"text": "How to verify my mobile number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "Verify Mobile Number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "How should I verify my mobile number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "Mobile number verification", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "How do I verify mobile number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "What is the process to verify my mobile", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "Want to verify mobile number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "What should I do to verify my mobile number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "Need to verify my mobile number", "intent": "VERIFY_MOBILE", "domain": "powerplay11"}
+{"text": "Account reset", "intent": "ACCOUNT_RESET", "domain": "powerplay11"}
+{"text": "PowerPlay11 account reset", "intent": "ACCOUNT_RESET", "domain": "powerplay11"}
+{"text": "How to reset account", "intent": "ACCOUNT_RESET", "domain": "powerplay11"}
+{"text": "Reset my account", "intent": "ACCOUNT_RESET", "domain": "powerplay11"}
+{"text": "What happens in case there is a tie", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "And if there is a tie", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "How to solve tie issue", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "Same score between two players", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "In case of tie, what happens", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "What if it is a tie?", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "What if we have a tie?", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "What if there's a tie?", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "If there is a tie between two users in quiz", "intent": "WHAT_IF_THERES_A_TIE", "domain": "powerplay11"}
+{"text": "Cannot See Joined Contests", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "Why can I not see my joined leagues", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "What is the meaning of C infront a league", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "What is the meaning of M infront a league", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "C icon", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "M icon", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "Contest Cancellation", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "My contest does not show", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "I joined a league but now it's not showing", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "League joined but not showing", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "Amount deducted but showing no league joined", "intent": "CANNOT_SEE_JOINED_CONTESTS", "domain": "powerplay11"}
+{"text": "Fairplay Violation", "intent": "FAIRPLAY_VIOLATIONS", "domain": "powerplay11"}
+{"text": "What is considered as FairPlay Violation on PowerPlay11?", "intent": "FAIRPLAY_VIOLATIONS", "domain": "powerplay11"}
+{"text": "Fairplay rules", "intent": "FAIRPLAY_VIOLATIONS", "domain": "powerplay11"}
+{"text": "Violation rules", "intent": "FAIRPLAY_VIOLATIONS", "domain": "powerplay11"}
+{"text": "How my play will be consider as fair", "intent": "FAIRPLAY_VIOLATIONS", "domain": "powerplay11"}
+{"text": "Fair play rules", "intent": "FAIRPLAY_VIOLATIONS", "domain": "powerplay11"}
+{"text": "Points not updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Points Delay", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Player points not updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Update points fast", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Points update", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Points for Match name not updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Points are not getting updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Match name points not updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Player name points not updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Please update match points", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "Match results still pending", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "When are the scores updated on PowerPlay11", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "When Are the Scores Updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "When will scores be updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "When will points get updated", "intent": "POINTS_NOT_UPDATED", "domain": "powerplay11"}
+{"text": "What if a game is completed with wrong scores?", "intent": "WRONG_SCORES", "domain": "powerplay11"}
+{"text": "Want to know how my Account Balance can get Deducted", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Account Balance Deducted", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "How is account balance deducted", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Account balance deducted from my wallet after joining the contest", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Account balance deducted flow", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Account Balance Deducted", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Amount  balance deducted but when", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Account Balance deducted would you describe the reason", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Why money is debited from my account?", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "When PowerPlay11 go for account balance deduction", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "What is cycle of account balance deduction", "intent": "ACCOUNT_BALANCE_DEDUCTED", "domain": "powerplay11"}
+{"text": "Signup Bonus", "intent": "SIGNUP_BONUS", "domain": "powerplay11"}
+{"text": "How to Play", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "How Can I Play on PowerPlay11", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "Teach me to play", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "I need help to play", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "Guidelines to play", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "I don't know how to play", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "Can you help me to play", "intent": "HOW_TO_PLAY", "domain": "powerplay11"}
+{"text": "How to delete PAN card", "intent": "DELETE_PAN_CARD", "domain": "powerplay11"}
+{"text": "I want to change my PAN", "intent": "DELETE_PAN_CARD", "domain": "powerplay11"}
+{"text": "Pan card remove", "intent": "DELETE_PAN_CARD", "domain": "powerplay11"}
+{"text": "remove PAN card", "intent": "DELETE_PAN_CARD", "domain": "powerplay11"}
+{"text": "Delete PAN card", "intent": "DELETE_PAN_CARD", "domain": "powerplay11"}
+{"text": "I want to delete my pan card", "intent": "DELETE_PAN_CARD", "domain": "powerplay11"}
+{"text": "Wallet Balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Show my wallet balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "How much amount are left in my wallet balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Is there is money in my wallet", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "I want to see my wallet balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Show my wallet balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "I was surfing with the PowerPlay11 website now I thought I should play it would you let me know my balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "I went england, I want to check my balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Money left in my wallet", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Check my wallet balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Show my balance", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Show my bonus", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Show my winnings", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Money in my wallet", "intent": "CHECK_WALLET_BALANCE", "domain": "powerplay11"}
+{"text": "Unutilized", "intent": "UNUTILIZED_MONEY", "domain": "powerplay11"}
+{"text": "Unutilized Amount", "intent": "UNUTILIZED_MONEY", "domain": "powerplay11"}
+{"text": "What is the new team format", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "How many bolwers I can select", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "What is the new team pattern", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "How many all-rounder I can select", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "I want to know about new team format", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "How many wicket keeper I can select", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "I want to know more about team pattern", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "How many all rounder I can select", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "How many battsman I can select", "intent": "NEW_TEAM_PATTERN", "domain": "powerplay11"}
+{"text": "Thanks a lot", "intent": "THANKS", "domain": "powerplay11"}
+{"text": "Tysm", "intent": "THANKS", "domain": "powerplay11"}
+{"text": "Thank", "intent": "THANKS", "domain": "powerplay11"}
+{"text": "Thanks", "intent": "THANKS", "domain": "powerplay11"}
+{"text": "Thanxs", "intent": "THANKS", "domain": "powerplay11"}
+{"text": "Thank you", "intent": "THANKS", "domain": "powerplay11"}
+{"text": "How can you help me", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "Help me", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "What can you do for me", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "Other Queries", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "Can you help me with something else", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "Help needed", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "Help required", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "What else can you help me with", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "I have other queries", "intent": "CAPABILITIES", "domain": "powerplay11"}
+{"text": "You are amazing", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "Appreciate it", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "Good job", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "I like your service", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "You are the best", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "Good service", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "Great service", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "Great job", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "Great App", "intent": "APPRECIATION", "domain": "powerplay11"}
+{"text": "What if amount is debited from account but not added on PowerPlay11?", "intent": "DEDUCTED_AMOUNT_NOT_RECEIVED", "domain": "powerplay11"}
+{"text": "Amount is not received on PowerPlay11 even though debited from account", "intent": "DEDUCTED_AMOUNT_NOT_RECEIVED", "domain": "powerplay11"}
+{"text": "Deducted Amount But Not Received", "intent": "DEDUCTED_AMOUNT_NOT_RECEIVED", "domain": "powerplay11"}
+{"text": "Money got debited from bank account but not added to the wallet?", "intent": "DEDUCTED_AMOUNT_NOT_RECEIVED", "domain": "powerplay11"}
+{"text": "My money was deducted from my account but not showing the amount added. What should I do?", "intent": "DEDUCTED_AMOUNT_NOT_RECEIVED", "domain": "powerplay11"}
+{"text": "Amount debited from my account but not added to my wallet", "intent": "DEDUCTED_AMOUNT_NOT_RECEIVED", "domain": "powerplay11"}
+{"text": "What if a match is abandoned?", "intent": "MATCH_ABANDONED", "domain": "powerplay11"}
+{"text": "If match get abandoned will I get refund", "intent": "MATCH_ABANDONED", "domain": "powerplay11"}
+{"text": "Match Abandoned", "intent": "MATCH_ABANDONED", "domain": "powerplay11"}
+{"text": "Are You Online", "intent": "PRESENCE", "domain": "powerplay11"}
+{"text": "Are you there", "intent": "PRESENCE", "domain": "powerplay11"}
+{"text": "Why is my winning amount less than mentioned in Prize list for my rank?", "intent": "LESS_WINNINGS_AMOUNT", "domain": "powerplay11"}
+{"text": "Why My Winning Amount is Low", "intent": "LESS_WINNINGS_AMOUNT", "domain": "powerplay11"}
+{"text": "How to download app", "intent": "DOWNLOAD_POWERPLAY11", "domain": "powerplay11"}
+{"text": "Download app", "intent": "DOWNLOAD_POWERPLAY11", "domain": "powerplay11"}
+{"text": "How to download PowerPlay11", "intent": "DOWNLOAD_POWERPLAY11", "domain": "powerplay11"}
+{"text": "You are horrible", "intent": "CRITICISM", "domain": "powerplay11"}
+{"text": "You are dumb", "intent": "CRITICISM", "domain": "powerplay11"}
+{"text": "You are stupid", "intent": "CRITICISM", "domain": "powerplay11"}
+{"text": "Bad Service", "intent": "CRITICISM", "domain": "powerplay11"}
+{"text": "Waste app", "intent": "CRITICISM", "domain": "powerplay11"}
+{"text": "Hey", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Hello", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Hi", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Yes Can you help", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Yes", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Good afternoon", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Good Morning", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Good night", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Good evening", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Good day", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Goodnight", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Goodafternoon", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Ya", "intent": "GREETINGS_DAY", "domain": "powerplay11"}
+{"text": "Can you share your number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Contact Details", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Contact me", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Call me back", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Support number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "I want to know your contact number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Help me with your contact number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "What is your contact number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Share contact number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Customer care number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Can I get your contact number", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "Call back", "intent": "CONTACT_NUMBER", "domain": "powerplay11"}
+{"text": "How to update the app", "intent": "UPDATE_APP", "domain": "powerplay11"}
+{"text": "Feedback", "intent": "FEEDBACK", "domain": "powerplay11"}
+{"text": "I want to give feedback", "intent": "FEEDBACK", "domain": "powerplay11"}
+{"text": "You guys provide EMI option?", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Do you offer Zero Percent EMI payment options?", "intent": "EMI", "domain": "sofmattress"}
+{"text": "0% EMI.", "intent": "EMI", "domain": "sofmattress"}
+{"text": "EMI", "intent": "EMI", "domain": "sofmattress"}
+{"text": "I want in installment", "intent": "EMI", "domain": "sofmattress"}
+{"text": "I want it on 0% interest", "intent": "EMI", "domain": "sofmattress"}
+{"text": "How to get in EMI", "intent": "EMI", "domain": "sofmattress"}
+{"text": "what about emi options", "intent": "EMI", "domain": "sofmattress"}
+{"text": "I need emi payment.", "intent": "EMI", "domain": "sofmattress"}
+{"text": "How to EMI", "intent": "EMI", "domain": "sofmattress"}
+{"text": "I want to buy on EMI", "intent": "EMI", "domain": "sofmattress"}
+{"text": "I want to buy this in installments", "intent": "EMI", "domain": "sofmattress"}
+{"text": "0% Emi", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Down payments", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Installments", "intent": "EMI", "domain": "sofmattress"}
+{"text": "How about Paisa finance", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Paisa finance service available", "intent": "EMI", "domain": "sofmattress"}
+{"text": "What is minimum down payment", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Paisa Finance is available", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Do you accept Paisa EMI card", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Can we buy through Paisa finance", "intent": "EMI", "domain": "sofmattress"}
+{"text": "EMI Option", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Paisa Finance", "intent": "EMI", "domain": "sofmattress"}
+{"text": "No cost EMI is available?", "intent": "EMI", "domain": "sofmattress"}
+{"text": "Is EMI available", "intent": "EMI", "domain": "sofmattress"}
+{"text": "COD option is availble?", "intent": "COD", "domain": "sofmattress"}
+{"text": "Do you offer COD to my pincode?", "intent": "COD", "domain": "sofmattress"}
+{"text": "Can I do COD?", "intent": "COD", "domain": "sofmattress"}
+{"text": "COD", "intent": "COD", "domain": "sofmattress"}
+{"text": "Is it possible to COD", "intent": "COD", "domain": "sofmattress"}
+{"text": "Cash on delivery is acceptable?", "intent": "COD", "domain": "sofmattress"}
+{"text": "Can pay later on delivery", "intent": "COD", "domain": "sofmattress"}
+{"text": "DO you have COD option", "intent": "COD", "domain": "sofmattress"}
+{"text": "Can it deliver by COD", "intent": "COD", "domain": "sofmattress"}
+{"text": "Is COD option available", "intent": "COD", "domain": "sofmattress"}
+{"text": "Can I get COD option?", "intent": "COD", "domain": "sofmattress"}
+{"text": "Cash on delivery is available", "intent": "COD", "domain": "sofmattress"}
+{"text": "Features of Ortho mattress", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "What are the key features of the SOF Ortho mattress", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "SOF ortho", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Ortho mattress", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Ortho features", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "ortho", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Tell me about SOF Ortho mattress", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Have a back problem", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "I have back pain issue", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Back Pain", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Is it orthopaedic", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Neck pain and back pain", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "back ache issue", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "I m looking mattress for slip disc problem", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Do we have anything for backache", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "I am cervical and Lombard section problem", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "Is there orthopedic mattress available", "intent": "ORTHO_FEATURES", "domain": "sofmattress"}
+{"text": "What are the key features of the SOF Ergo mattress", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "Features of Ergo mattress", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "SOF ergo", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "Ergo mattress", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "Ergo features", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "Ergo", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "Tell me about SOF Ergo mattress", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "What about ergo", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "What is responsive foam", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "SOF ergo features", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "Does this have ergonomic support?", "intent": "ERGO_FEATURES", "domain": "sofmattress"}
+{"text": "What is the difference between the Ergo & Ortho variants", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Difference between Ergo & Ortho Mattress", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Difference between the products", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Compare the 2 mattresses", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Product comparison", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Comparison", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Which mattress to buy?", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Is the mattress good for my back", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Mattress comparison", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "Compare ergo & ortho variants", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "I wanna know the difference", "intent": "COMPARISON", "domain": "sofmattress"}
+{"text": "What is the warranty period?", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Warranty", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Does mattress cover is included in warranty", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "How long is the warranty you offer on your mattresses and what does it cover", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Do you offer warranty", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Tell me about the product warranty", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Share warranty information", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Need to know the warranty details", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "Want to know about warranty", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "would interested in warranty details", "intent": "WARRANTY", "domain": "sofmattress"}
+{"text": "How does the 100 night trial work", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "What is the 100-night offer", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Trial details", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "How to enroll for trial", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "100 night trial", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Is the 100 night return trial applicable for custom size as well", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "100 night", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Trial offer on customisation", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "do you provide exchange", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Can I try a mattress first", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "I want to check offers", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "What is 100 Night trial offer", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Need 100 days trial", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "100 days trial", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Can I get free trial", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "100 Nights trial version", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "Can you give me 100 night trial", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "100 free Nights", "intent": "100_NIGHT_TRIAL_OFFER", "domain": "sofmattress"}
+{"text": "I want to change the size of the mattress.", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Need some help in changing size of the mattress", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "How can I order a custom sized mattress", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Custom size", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Customise size", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Customisation is possible?", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Will I get an option to Customise the size", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Can mattress size be customised?", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Mattress size change", "intent": "SIZE_CUSTOMIZATION", "domain": "sofmattress"}
+{"text": "Can you help with the size?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "How do I know what size to order?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "How do I know the size of my bed?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Inches", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Length", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Feet", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "6*3", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Help me with the size chart", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "What are the available sizes?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Can I please have the size chart?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Share the size structure", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "What are the sizes available?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Want to know the custom size chart", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Mattress size", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "What size to order?", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Show me all available sizes", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "What are the sizes", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "What are the available mattress sizes", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "King Size", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Inches", "intent": "WHAT_SIZE_TO_ORDER", "domain": "sofmattress"}
+{"text": "Get in Touch", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Want to talk to an live agent", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Please call me", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Do you have Live agent", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Want to get in touch", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Schedule a callback", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Arrange a call back", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "How to get in touch?", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Interested in buying", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "I want to buy this", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "How to buy?", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "How to order", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "I want to order", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Connect to an agent", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Get In Touch", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "I want a call back", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "I need a call back", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Please call me back", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Call me now", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "I want to buy", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Need a call from your representative", "intent": "LEAD_GEN", "domain": "sofmattress"}
+{"text": "Do you deliver to my pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Check pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Is delivery possible on this pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Will you be able to deliver here", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Can you make delivery on this pin code?", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Can you deliver on my pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Do you deliver to", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Can you please deliver on my pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Need a delivery on this pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Can I get delivery on this pincode", "intent": "CHECK_PINCODE", "domain": "sofmattress"}
+{"text": "Do you have any showrooms in Delhi state", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Do you have any distributors in Mumbai city", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Do you have any retailers in Pune city", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Where can I see the product before I buy", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "What is the price for size (x ft x y ft)? What is the price for size (x inches x y inches)?", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Distributors", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Distributors/Retailers/Showrooms", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Where is your showroom", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Do you have a showroom", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Can I visit SOF mattress showroom", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Where is your showroom", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Nearby Show room", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Do you have Showroom", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Need store", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Need Nearby Store", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Nearest shop", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Demo store", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Is there any offline stores", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Head office", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Shops nearby", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Where was this shop", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Offline stores", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Do you have store", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Where is the shop", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Is it available in shops", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "You have any branch", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Store in", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "We want dealer ship", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Any shop that I can visit", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Dealership", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Shop near by", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Need dealership", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Outlet", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Store near me", "intent": "DISTRIBUTORS", "domain": "sofmattress"}
+{"text": "Price of mattress", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Mattress cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Cost of mattress", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "How much does a SOF mattress cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Custom size cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "What does the mattress cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "I need price", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Price Range", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Mattress price", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Price of Mattress", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Want to know the price", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "How Much Cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Price", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Rate", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "MRP", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Low price", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "What will be the price", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Cost of Bed", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Cost of Mattress", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "Mattress cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "What is the cost", "intent": "MATTRESS_COST", "domain": "sofmattress"}
+{"text": "What are the product variants", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Product Variants", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Help me with different products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "What are the mattress variants", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "I want to check products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "What are the SOF mattress products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Show me products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Which product is best", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Which mattress is best", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "I want to buy a mattress", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "View products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Type of foam used", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Mattress variants", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Mattress Features", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "I am looking the mattress", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Type of mattress", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Show more mattress", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "What are the mattress features", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "What are your products", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "Tell me about SOF mattress features", "intent": "PRODUCT_VARIANTS", "domain": "sofmattress"}
+{"text": "How is SOF different from other mattress brands", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "Why SOF mattress", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "About SOF Mattress", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "What is SOF mattress", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "Tell me about SOF mattresses", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "Who are SOF mattress", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "What is SOF", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "How is SOF mattress different from", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "Tell me about SOF Mattress", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "Tell me about company", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "Who is SOF mattress", "intent": "ABOUT_SOF_MATTRESS", "domain": "sofmattress"}
+{"text": "It's been a month", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "Why so long?", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "I did not receive my order yet", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "Why so many days", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "It's delayed", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "Almost 1 month over", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "It's been 30 days my product haven't received", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "It's been so many days", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "It's already one month", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "Delivery is delayed", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "It's too late to get delivered", "intent": "DELAY_IN_DELIVERY", "domain": "sofmattress"}
+{"text": "Order Status", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "What is my order status?", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Order related", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Status of my order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "What about my order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "My order Number", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Where is my order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Order #", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Track order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "I want updates of my order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "I need my order status", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Status of my order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "State of this order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Order status", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Present status", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "What is the status?", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Current state of my order", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "What is the order status?", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Where is my product", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "When will the order be delivered to me?", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "When can we expect", "intent": "ORDER_STATUS", "domain": "sofmattress"}
+{"text": "Need my money back", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "I want refund", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Refund", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Not happy with the product please help me to return", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Help me with exchange process", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "How do I return it", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "I want to return my mattress", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Exchange", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Looking to exchange", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "How can I replace the mattress.", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "How do I return It", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Return", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Return my product", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "Replacement policy", "intent": "RETURN_EXCHANGE", "domain": "sofmattress"}
+{"text": "I want to cancel my order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "How can I cancel my order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Cancel order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Cancellation status", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "I want cancel my order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Cancel the order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Cancel my order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Need to cancel my order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Process of cancelling order", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Can I cancel my order here", "intent": "CANCEL_ORDER", "domain": "sofmattress"}
+{"text": "Can I get pillows?", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Do you sell pillows?", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Pillows", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "I want to buy pillows", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Are Pillows available", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Need pair of Pillows", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Can I buy pillows from here", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Do you have cushions", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Can I also have pillows", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Is pillows available", "intent": "PILLOWS", "domain": "sofmattress"}
+{"text": "Offers", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "What are the available offers", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Give me some discount", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Any discounts", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Discount", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "May I please know about the offers", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Available offers", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Is offer available", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Want to know the discount", "intent": "OFFERS", "domain": "sofmattress"}
+{"text": "Tell me about the latest offers", "intent": "OFFERS", "domain": "sofmattress"}

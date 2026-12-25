@@ -1,0 +1,2033 @@
+{"text": "turn the lights off please", "intent": "iot_hue_lightoff"}
+{"text": "dim the lights in the hall", "intent": "iot_hue_lightdim"}
+{"text": "make a room darker", "intent": "iot_hue_lightdim"}
+{"text": "clean the flat", "intent": "iot_cleaning"}
+{"text": "cleaning is good dust is so bad do now your magic clean my carpet", "intent": "iot_cleaning"}
+{"text": "give me the status on my available memory", "intent": "general_quirky"}
+{"text": "list most rated delivery options for chinese food", "intent": "takeaway_query"}
+{"text": "find my thai takeaways around grassmarket", "intent": "takeaway_query"}
+{"text": "i'd like to hear queen's barcelona", "intent": "play_music"}
+{"text": "play me barcelona by queen", "intent": "play_music"}
+{"text": "what's the band is playing now", "intent": "music_query"}
+{"text": "what's with my dinner order", "intent": "takeaway_query"}
+{"text": "what's the weeks forecast", "intent": "weather_query"}
+{"text": "play hurts like heaven", "intent": "play_music"}
+{"text": "put on cannibal queen", "intent": "play_music"}
+{"text": "play some david bowie", "intent": "play_music"}
+{"text": "loop this track", "intent": "music_settings"}
+{"text": "set the volume to low", "intent": "audio_volume_down"}
+{"text": "what's the day today", "intent": "datetime_query"}
+{"text": "which song is that", "intent": "music_query"}
+{"text": "i like to listen to jazz", "intent": "play_music"}
+{"text": "olly i like to listen to jazz", "intent": "play_music"}
+{"text": "hey hey", "intent": "general_greet"}
+{"text": "set alarm tomorrow at six am", "intent": "alarm_set"}
+{"text": "volume up", "intent": "audio_volume_up"}
+{"text": "is it raining outside", "intent": "weather_query"}
+{"text": "what time is it in las vegas", "intent": "datetime_query"}
+{"text": "what time is it in beijing", "intent": "datetime_query"}
+{"text": "set an alarm at six in the morning", "intent": "alarm_set"}
+{"text": "did i set an alarm to wake up in the morning", "intent": "alarm_query"}
+{"text": "what's happening in america", "intent": "news_query"}
+{"text": "olly death metal now", "intent": "play_music"}
+{"text": "what's the time in tokyo now", "intent": "datetime_query"}
+{"text": "tell me today's newspaper's headlines", "intent": "news_query"}
+{"text": "play chopin", "intent": "play_music"}
+{"text": "what day is memorial day this year", "intent": "datetime_query"}
+{"text": "it's too dark here", "intent": "iot_hue_lighton"}
+{"text": "is it going to rain tomorrow", "intent": "weather_query"}
+{"text": "softer", "intent": "audio_volume_down"}
+{"text": "what will be the temperature out there tomorrow", "intent": "weather_query"}
+{"text": "what is tomorrows weather predictions", "intent": "weather_query"}
+{"text": "what day of the week is the twenty second march", "intent": "datetime_query"}
+{"text": "is it monday today", "intent": "datetime_query"}
+{"text": "what's the weather like in new york city", "intent": "weather_query"}
+{"text": "is it sunny in gonbad now", "intent": "weather_query"}
+{"text": "let me know as soon as there is more news on brexit", "intent": "news_query"}
+{"text": "turn off the smart plug", "intent": "iot_wemo_off"}
+{"text": "play a song from my favorites", "intent": "play_music"}
+{"text": "i would like to listen to pop music please", "intent": "play_music"}
+{"text": "change my room lights so that i can get a good sleep", "intent": "iot_hue_lightchange"}
+{"text": "what's the weather like on friday", "intent": "weather_query"}
+{"text": "what day is it today", "intent": "datetime_query"}
+{"text": "should i wear a jacket today", "intent": "weather_query"}
+{"text": "disable shuffle", "intent": "music_settings"}
+{"text": "what's the date", "intent": "datetime_query"}
+{"text": "what things can't you do", "intent": "general_quirky"}
+{"text": "tell me the hour", "intent": "datetime_query"}
+{"text": "is it hot outside", "intent": "weather_query"}
+{"text": "do i have an alarm set", "intent": "alarm_query"}
+{"text": "by proper formula", "intent": "weather_query"}
+{"text": "mute for the next hour please", "intent": "audio_volume_mute"}
+{"text": "play my favorite song", "intent": "play_music"}
+{"text": "its very dangerous one", "intent": "weather_query"}
+{"text": "please tell me some international news", "intent": "news_query"}
+{"text": "set a wake up call for ten am", "intent": "alarm_set"}
+{"text": "make an alarm for three p. m.", "intent": "alarm_set"}
+{"text": "set an alarm for one p. m.", "intent": "alarm_set"}
+{"text": "play the song immediately", "intent": "play_music"}
+{"text": "email me the lyrics to this song", "intent": "music_query"}
+{"text": "get rid of my eight am alarm", "intent": "alarm_remove"}
+{"text": "will it be raining tomorrow", "intent": "weather_query"}
+{"text": "please i want to hear we will rock you from queen", "intent": "play_music"}
+{"text": "start alarm", "intent": "alarm_set"}
+{"text": "i want to wake up at six am tomorrow please", "intent": "alarm_set"}
+{"text": "olly play songs from my playlist", "intent": "play_music"}
+{"text": "what day of the week is thanksgiving", "intent": "datetime_query"}
+{"text": "please let me hear six hundred and sixty six the number of the beast", "intent": "play_music"}
+{"text": "can you find an animal joke for me", "intent": "general_joke"}
+{"text": "what is status of current weather", "intent": "weather_query"}
+{"text": "what is time now in california", "intent": "datetime_query"}
+{"text": "set time zone", "intent": "datetime_convert"}
+{"text": "turn on the t. v. socket when i arrive home", "intent": "iot_wemo_on"}
+{"text": "follow news about hilary email issue in future", "intent": "news_query"}
+{"text": "lower the volume", "intent": "audio_volume_down"}
+{"text": "i can't hear just increase the volume", "intent": "audio_volume_up"}
+{"text": "can you bright the lights please", "intent": "iot_hue_lightup"}
+{"text": "i want to hear chopin now", "intent": "play_music"}
+{"text": "who is leading the formula one race right now", "intent": "news_query"}
+{"text": "prepare coffee", "intent": "iot_coffee"}
+{"text": "read the headlines from new york times", "intent": "news_query"}
+{"text": "can i know the breaking news from c. n. n.", "intent": "news_query"}
+{"text": "could you please lower the tone", "intent": "audio_volume_down"}
+{"text": "play songs from the r. & b. and soul genre", "intent": "play_music"}
+{"text": "can you turn off wemo plug socket", "intent": "iot_wemo_off"}
+{"text": "what does the weather look like this week", "intent": "weather_query"}
+{"text": "what is the weather supposed to be like this week", "intent": "weather_query"}
+{"text": "tell me if an earthquake happens in the world", "intent": "news_query"}
+{"text": "play boogie in your butt by eddie murphy", "intent": "play_music"}
+{"text": "hey olly mute the speakers", "intent": "audio_volume_mute"}
+{"text": "lower all volume on speakers please", "intent": "audio_volume_down"}
+{"text": "make coffee now", "intent": "iot_coffee"}
+{"text": "ok google play some music", "intent": "play_music"}
+{"text": "what is the latest gossip of hollywood going on", "intent": "news_query"}
+{"text": "brighten lights", "intent": "iot_hue_lightup"}
+{"text": "alarm set eight am", "intent": "alarm_set"}
+{"text": "turn off the six am alarm for wednesday", "intent": "alarm_remove"}
+{"text": "turn off any morning alarms after friday", "intent": "alarm_remove"}
+{"text": "look up next week weather for me please", "intent": "weather_query"}
+{"text": "play music from my favorite artist", "intent": "play_music"}
+{"text": "please lower the lights a little bit", "intent": "iot_hue_lightdim"}
+{"text": "phones", "intent": "alarm_remove"}
+{"text": "if it's eight p. m. on the east coast what time is it in sacramento california", "intent": "datetime_convert"}
+{"text": "does pf changs accept take-out orders", "intent": "takeaway_query"}
+{"text": "can you tell me what time is it in new york", "intent": "datetime_query"}
+{"text": "current news c. n. n.", "intent": "news_query"}
+{"text": "take me to the huffington post website", "intent": "social_post"}
+{"text": "pull up the headlines please", "intent": "news_query"}
+{"text": "what are the headlines from the new york times", "intent": "news_query"}
+{"text": "find out if the olive garden will let me do takeaway", "intent": "takeaway_query"}
+{"text": "can i have today's date", "intent": "datetime_query"}
+{"text": "is my school alarm set", "intent": "alarm_query"}
+{"text": "how hot is it outside", "intent": "weather_query"}
+{"text": "at one p. m. today start the robot vacuum cleaner", "intent": "iot_cleaning"}
+{"text": "good assistants", "intent": "news_query"}
+{"text": "send me current news for the day", "intent": "news_query"}
+{"text": "play lady by kenny rogers now", "intent": "play_music"}
+{"text": "today date", "intent": "datetime_query"}
+{"text": "what are the lyrics to the song i will always love you by dolly parton", "intent": "music_query"}
+{"text": "never ever play me any country", "intent": "music_dislikeness"}
+{"text": "if it's ten p. m. in california what time is it in alabama", "intent": "datetime_convert"}
+{"text": "i need to hear notorious thugs by bone thugs now", "intent": "play_music"}
+{"text": "what is the weather condition today", "intent": "weather_query"}
+{"text": "will it rain", "intent": "weather_query"}
+{"text": "what is the current time in new york", "intent": "datetime_query"}
+{"text": "can you suggest me a healthy foods for dinner", "intent": "cooking_recipe"}
+{"text": "order a meal from a nice restaurant", "intent": "takeaway_order"}
+{"text": "convert new york time to london", "intent": "datetime_convert"}
+{"text": "olly make the living room blue", "intent": "iot_hue_lightchange"}
+{"text": "make the living room blue", "intent": "iot_hue_lightchange"}
+{"text": "please play leviathan", "intent": "play_music"}
+{"text": "what is the weather update for tuesday", "intent": "weather_query"}
+{"text": "what will be the weather update for monday noon", "intent": "weather_query"}
+{"text": "what will be day on fifteenth march", "intent": "datetime_query"}
+{"text": "i want the date of last monday of this month", "intent": "datetime_query"}
+{"text": "what is the time in india when the time in us is twelve p. m.", "intent": "datetime_convert"}
+{"text": "tell me what time it is", "intent": "datetime_query"}
+{"text": "find me the best knock knock joke on the internet", "intent": "general_joke"}
+{"text": "what will be the weather on monday this week", "intent": "weather_query"}
+{"text": "your recipe of steak was superb", "intent": "cooking_recipe"}
+{"text": "what's happening in the world today", "intent": "news_query"}
+{"text": "what day is it on fifth december", "intent": "datetime_query"}
+{"text": "hey", "intent": "general_greet"}
+{"text": "i want the news about academy awards", "intent": "news_query"}
+{"text": "tell me the current time in ottawa", "intent": "datetime_query"}
+{"text": "what is weather today", "intent": "weather_query"}
+{"text": "it is hot today is not it", "intent": "weather_query"}
+{"text": "it is very hot today is not it", "intent": "weather_query"}
+{"text": "one hundred thousand two hundred and seventeenth", "intent": "datetime_query"}
+{"text": "what will the weather be like this week", "intent": "weather_query"}
+{"text": "switch to night light setting", "intent": "iot_hue_lightchange"}
+{"text": "just increase the volume a little", "intent": "audio_volume_up"}
+{"text": "can i get an order delivered from romero's", "intent": "takeaway_query"}
+{"text": "order some takeaway food", "intent": "takeaway_order"}
+{"text": "find and queue all songs of kate perry and play all without shuffling", "intent": "play_music"}
+{"text": "make a playlist of all songs of eminem and play with shuffle", "intent": "play_music"}
+{"text": "is it going to snow this week", "intent": "weather_query"}
+{"text": "music on", "intent": "play_music"}
+{"text": "search for new jokes", "intent": "general_joke"}
+{"text": "i want to listen to soft rock", "intent": "play_music"}
+{"text": "i want to listen to up beat music", "intent": "play_music"}
+{"text": "play the billboard top ten", "intent": "play_music"}
+{"text": "can i have the ten day forecast for me area", "intent": "weather_query"}
+{"text": "get the weather forecast for this week please", "intent": "weather_query"}
+{"text": "play me something pop", "intent": "play_music"}
+{"text": "play music from the playlist", "intent": "play_music"}
+{"text": "can i have an espresso please", "intent": "iot_coffee"}
+{"text": "olly start the vacuum cleaner", "intent": "iot_cleaning"}
+{"text": "can you start the roomba", "intent": "iot_cleaning"}
+{"text": "send me alert on any new topic on politics", "intent": "news_query"}
+{"text": "rating", "intent": "music_likeness"}
+{"text": "am or p. m.", "intent": "alarm_query"}
+{"text": "what are the latest articles from yahoo news", "intent": "news_query"}
+{"text": "find me any news from so clean the last six hours", "intent": "news_query"}
+{"text": "nine hundred and ninety nine f. m. is currently playing what music", "intent": "music_query"}
+{"text": "increase the volume of the music to ninety", "intent": "audio_volume_up"}
+{"text": "is it a yes or a no that tomorrow's temperature will be hot", "intent": "weather_query"}
+{"text": "what is this week's weather forecast", "intent": "weather_query"}
+{"text": "who is the artist of the song playing now", "intent": "music_query"}
+{"text": "i don't like that song turn it off", "intent": "music_dislikeness"}
+{"text": "by ten to eleven am daily start my vacuum cleaner", "intent": "iot_cleaning"}
+{"text": "what will be the highest temperature in coming week", "intent": "weather_query"}
+{"text": "checkout today set alarm of ten am", "intent": "alarm_query"}
+{"text": "play enrique", "intent": "play_music"}
+{"text": "play michael jackson", "intent": "play_music"}
+{"text": "is it possible for you to provide the likes of my music", "intent": "music_query"}
+{"text": "what is the latest news from syria", "intent": "news_query"}
+{"text": "i need some more lights", "intent": "iot_hue_lightup"}
+{"text": "tell me current time", "intent": "datetime_query"}
+{"text": "my favorite singer is shakira", "intent": "music_likeness"}
+{"text": "what's going on in new york", "intent": "news_query"}
+{"text": "play my most listened songs", "intent": "play_music"}
+{"text": "go to youtube and play me the best wedding songs collection", "intent": "play_music"}
+{"text": "bring me the latest tech news", "intent": "news_query"}
+{"text": "add that song to my top ten favorites list", "intent": "music_likeness"}
+{"text": "that song was awesome can you repeat", "intent": "music_likeness"}
+{"text": "give me low lighting in the kitchen", "intent": "iot_hue_lightdim"}
+{"text": "save that song and my opinion", "intent": "music_likeness"}
+{"text": "update me with the election results", "intent": "news_query"}
+{"text": "what does the analysts say about the new immigration policies", "intent": "news_query"}
+{"text": "restaurant order status", "intent": "takeaway_query"}
+{"text": "alert me at five hours", "intent": "alarm_set"}
+{"text": "start my robot vacuum cleaner", "intent": "iot_cleaning"}
+{"text": "play music", "intent": "play_music"}
+{"text": "what is the current date time group", "intent": "datetime_query"}
+{"text": "start house cleanup", "intent": "iot_cleaning"}
+{"text": "switch off the light", "intent": "iot_hue_lightoff"}
+{"text": "funny joke", "intent": "general_joke"}
+{"text": "what song is currently playing", "intent": "music_query"}
+{"text": "save the information which is provided by aman on this song", "intent": "music_likeness"}
+{"text": "hey alexa turn on disco lights in my apartment and let the party begin", "intent": "iot_hue_lighton"}
+{"text": "please shut off", "intent": "audio_volume_mute"}
+{"text": "please play rap", "intent": "play_music"}
+{"text": "what will be this week weather condition", "intent": "weather_query"}
+{"text": "what a sunny day", "intent": "weather_query"}
+{"text": "is the meeting scheduled for tomorrow", "intent": "calendar_query"}
+{"text": "it is cloudy today", "intent": "weather_query"}
+{"text": "touch the mute button", "intent": "audio_volume_mute"}
+{"text": "play me a recent cover of cherry bomb", "intent": "play_music"}
+{"text": "let's hear some country and western not from the us", "intent": "play_music"}
+{"text": "check the current playing music title", "intent": "music_query"}
+{"text": "does peking garden deliver", "intent": "takeaway_query"}
+{"text": "play my last used playlist", "intent": "play_music"}
+{"text": "give me the time in london", "intent": "datetime_query"}
+{"text": "play pop", "intent": "play_music"}
+{"text": "set the mood please", "intent": "iot_hue_lightchange"}
+{"text": "turn lights blue", "intent": "iot_hue_lightchange"}
+{"text": "turn living room lights red", "intent": "iot_hue_lightchange"}
+{"text": "tell me the weather for new brighton pa olly", "intent": "weather_query"}
+{"text": "siri how is the weather outside", "intent": "weather_query"}
+{"text": "what day was it on my birth date", "intent": "datetime_query"}
+{"text": "what is the title of the song that is playing", "intent": "music_query"}
+{"text": "could you tell me what time it is", "intent": "datetime_query"}
+{"text": "weather on monday", "intent": "weather_query"}
+{"text": "weather on tuesday", "intent": "weather_query"}
+{"text": "repeat song", "intent": "music_settings"}
+{"text": "can you please tell me the current weather condition", "intent": "weather_query"}
+{"text": "can you please turn off the light of my bed room", "intent": "iot_hue_lightoff"}
+{"text": "hey share me some joke to make me happy", "intent": "general_joke"}
+{"text": "how many weeks are left for christmas", "intent": "datetime_query"}
+{"text": "do you have any news from news provides", "intent": "news_query"}
+{"text": "weather in homestead", "intent": "weather_query"}
+{"text": "please convert nine am c. s. t. to e. s. t. time", "intent": "datetime_convert"}
+{"text": "turn off the closet light", "intent": "iot_hue_lightoff"}
+{"text": "play a r. rahman music", "intent": "play_music"}
+{"text": "play my top rated pop songs please", "intent": "play_music"}
+{"text": "set color blue for all lights of my house", "intent": "iot_hue_lightchange"}
+{"text": "i am forever hip hop", "intent": "music_likeness"}
+{"text": "olly turn the lights down to seven", "intent": "iot_hue_lightdim"}
+{"text": "lights down to seven", "intent": "iot_hue_lightdim"}
+{"text": "minimize the light power", "intent": "iot_hue_lightdim"}
+{"text": "what will the weather be on the seventh", "intent": "weather_query"}
+{"text": "mute the speaker please", "intent": "audio_volume_mute"}
+{"text": "what is the name of the music playing now", "intent": "music_query"}
+{"text": "turn the volume up", "intent": "audio_volume_up"}
+{"text": "what song is this", "intent": "music_query"}
+{"text": "i want to hear love me", "intent": "play_music"}
+{"text": "shuffle the current album of songs", "intent": "music_settings"}
+{"text": "what news updates are there from news express", "intent": "news_query"}
+{"text": "what's new in news express", "intent": "news_query"}
+{"text": "what's happening in news express", "intent": "news_query"}
+{"text": "tell me what time is it", "intent": "datetime_query"}
+{"text": "let me know the time in india", "intent": "datetime_query"}
+{"text": "what alarms are upcoming", "intent": "alarm_query"}
+{"text": "olly turn off the lights", "intent": "iot_hue_lightoff"}
+{"text": "is there a way to get the latest breaking news on trump", "intent": "news_query"}
+{"text": "switch on the lights", "intent": "iot_hue_lighton"}
+{"text": "order take-out", "intent": "takeaway_order"}
+{"text": "will you dim all the lights", "intent": "iot_hue_lightdim"}
+{"text": "give me the news", "intent": "news_query"}
+{"text": "lights down", "intent": "iot_hue_lightdim"}
+{"text": "what is the weather of this week", "intent": "weather_query"}
+{"text": "tell me the weather for this week", "intent": "weather_query"}
+{"text": "hey olly how do i start the robot vacuum cleaner", "intent": "iot_cleaning"}
+{"text": "please help me turn on the robot vacuum cleaner", "intent": "iot_cleaning"}
+{"text": "i want to hear some modern rock", "intent": "play_music"}
+{"text": "what is the status on my latest order", "intent": "takeaway_query"}
+{"text": "what is it like outside", "intent": "weather_query"}
+{"text": "what day of the week is valentine's on", "intent": "datetime_query"}
+{"text": "tell me the weather in miami florida", "intent": "weather_query"}
+{"text": "i want some music how about playing my workout playlist", "intent": "play_music"}
+{"text": "set an alarm for tomorrow morning at eight", "intent": "alarm_set"}
+{"text": "please dim the lights in the bedroom", "intent": "iot_hue_lightdim"}
+{"text": "tell me the artist name", "intent": "music_query"}
+{"text": "what is the song name", "intent": "music_query"}
+{"text": "what's happening in world news today", "intent": "news_query"}
+{"text": "what is the latest international news", "intent": "news_query"}
+{"text": "i would like coffee now", "intent": "iot_coffee"}
+{"text": "turn off my bedside lamp please", "intent": "iot_hue_lightoff"}
+{"text": "please start vacuum", "intent": "iot_cleaning"}
+{"text": "start vacuum cleaner now", "intent": "iot_cleaning"}
+{"text": "mute all responses now", "intent": "audio_volume_mute"}
+{"text": "no speaking please", "intent": "audio_volume_mute"}
+{"text": "did we get any update from the new provider", "intent": "news_query"}
+{"text": "what is new about blank", "intent": "news_query"}
+{"text": "play adele", "intent": "play_music"}
+{"text": "what is the weather forecast for seattle", "intent": "weather_query"}
+{"text": "will it snow next week", "intent": "weather_query"}
+{"text": "what is the seattle city council doing about homelessness", "intent": "news_query"}
+{"text": "get news from b. b. c. news", "intent": "news_query"}
+{"text": "how many alarms do i have set for morning hours between six and nine am", "intent": "alarm_query"}
+{"text": "open playlist", "intent": "play_music"}
+{"text": "confirm the order", "intent": "takeaway_order"}
+{"text": "make a cup of coffee for me", "intent": "iot_coffee"}
+{"text": "i want to listen to rock", "intent": "play_music"}
+{"text": "ok google play rock music", "intent": "play_music"}
+{"text": "power off the current", "intent": "iot_hue_lightoff"}
+{"text": "set an alarm for five thirty", "intent": "alarm_set"}
+{"text": "can i get delivery from this restaurant", "intent": "takeaway_query"}
+{"text": "does my favorite restaurant do delivery", "intent": "takeaway_query"}
+{"text": "do they offer takeaway", "intent": "takeaway_query"}
+{"text": "start up the coffee machine", "intent": "iot_coffee"}
+{"text": "what's the news in politics", "intent": "news_query"}
+{"text": "show me the time", "intent": "datetime_query"}
+{"text": "play music from the jazz genre", "intent": "play_music"}
+{"text": "what is the date of next saturday", "intent": "datetime_query"}
+{"text": "did the yankees win last night", "intent": "news_query"}
+{"text": "mute sound from speakers", "intent": "audio_volume_mute"}
+{"text": "brighten lights in living room", "intent": "iot_hue_lightup"}
+{"text": "brew some coffee", "intent": "iot_coffee"}
+{"text": "change light colors from blue to white", "intent": "iot_hue_lightchange"}
+{"text": "make the lights in the house red", "intent": "iot_hue_lightchange"}
+{"text": "what day does april sixteenth fall on", "intent": "datetime_query"}
+{"text": "please have vacuum go for one hour", "intent": "iot_cleaning"}
+{"text": "tell me the date today", "intent": "datetime_query"}
+{"text": "set the living room lights to red", "intent": "iot_hue_lightchange"}
+{"text": "how's the restaurant's delivery going", "intent": "takeaway_query"}
+{"text": "listen to this song", "intent": "music_query"}
+{"text": "domino's has takeaway right", "intent": "takeaway_query"}
+{"text": "change light color to blue", "intent": "iot_hue_lightchange"}
+{"text": "tell me my alarms", "intent": "alarm_query"}
+{"text": "please remove any alarms that i have set", "intent": "alarm_remove"}
+{"text": "please pull up the article on dog sitting in the morning news", "intent": "news_query"}
+{"text": "what is the weather here", "intent": "weather_query"}
+{"text": "order general t'so eggroll to go", "intent": "takeaway_order"}
+{"text": "are there any new videos on the youtube for new york times", "intent": "news_query"}
+{"text": "next play atmosphere", "intent": "play_music"}
+{"text": "play my country playlist", "intent": "play_music"}
+{"text": "play my second playlist", "intent": "play_music"}
+{"text": "what's today's date", "intent": "datetime_query"}
+{"text": "alexa turn off the fan in the master bedroom", "intent": "iot_wemo_off"}
+{"text": "alexa please save the current song to favorites", "intent": "music_likeness"}
+{"text": "i love hip hop", "intent": "music_likeness"}
+{"text": "please play my favorite song by bruno mars", "intent": "play_music"}
+{"text": "please start the coffee", "intent": "iot_coffee"}
+{"text": "lower lights", "intent": "iot_hue_lightdim"}
+{"text": "nighttime mode", "intent": "iot_hue_lightdim"}
+{"text": "trending tech news", "intent": "news_query"}
+{"text": "recent tech headlines", "intent": "news_query"}
+{"text": "play next song", "intent": "play_music"}
+{"text": "what year was the song created", "intent": "music_query"}
+{"text": "find my food", "intent": "takeaway_query"}
+{"text": "olly accumulation of snow predictions in buffalo", "intent": "weather_query"}
+{"text": "olly trending hot news topics", "intent": "news_query"}
+{"text": "next alarm", "intent": "alarm_query"}
+{"text": "i am really craving for chinese food right now please let me order take out", "intent": "takeaway_order"}
+{"text": "what is new in politics today can you filter out trump news though", "intent": "news_query"}
+{"text": "i need two pizzas stat", "intent": "takeaway_order"}
+{"text": "turn on a song", "intent": "play_music"}
+{"text": "turn off lighting", "intent": "iot_hue_lightoff"}
+{"text": "is it sunny what south the temperature", "intent": "weather_query"}
+{"text": "play me some music", "intent": "play_music"}
+{"text": "what places can i order take-out from near by", "intent": "takeaway_order"}
+{"text": "lower your volume please", "intent": "audio_volume_down"}
+{"text": "what time is my wake up alarm set for", "intent": "alarm_query"}
+{"text": "do i have any alarms for tomorrow morning", "intent": "alarm_query"}
+{"text": "remove my early alarms", "intent": "alarm_remove"}
+{"text": "play classical chamber music playlist", "intent": "play_music"}
+{"text": "make that song play next up", "intent": "play_music"}
+{"text": "what is the name of the lead singer in this band", "intent": "music_query"}
+{"text": "power off on", "intent": "iot_wemo_off"}
+{"text": "siri play my pop playlist", "intent": "play_music"}
+{"text": "tell me if there's any new news on that topic", "intent": "news_query"}
+{"text": "i like jazz you should know", "intent": "music_likeness"}
+{"text": "please check my playlist", "intent": "music_likeness"}
+{"text": "can you set the alarm for one hundred and thirty", "intent": "alarm_set"}
+{"text": "cancel alarm for tomorrow", "intent": "alarm_remove"}
+{"text": "what is the current central time", "intent": "datetime_query"}
+{"text": "remove alarms set for tomorrow", "intent": "alarm_remove"}
+{"text": "olly lower the lights please", "intent": "iot_hue_lightdim"}
+{"text": "will it rain tomorrow in miami", "intent": "weather_query"}
+{"text": "what time is it in dooa", "intent": "datetime_query"}
+{"text": "what is the time difference between eastern and pacific", "intent": "datetime_convert"}
+{"text": "does the nearby chinese restaurant do delivery", "intent": "takeaway_query"}
+{"text": "what is the weather in los angeles", "intent": "weather_query"}
+{"text": "ok google what's the weather like", "intent": "weather_query"}
+{"text": "decrease lighting", "intent": "iot_hue_lightdim"}
+{"text": "please turn on my wemo plug socket", "intent": "iot_wemo_on"}
+{"text": "what will the weather be next week", "intent": "weather_query"}
+{"text": "how to repeat the song", "intent": "music_query"}
+{"text": "what music is it", "intent": "music_query"}
+{"text": "increase lights please", "intent": "iot_hue_lightup"}
+{"text": "play romantic playlist", "intent": "play_music"}
+{"text": "what day of the week does the twenty second fall on this month", "intent": "datetime_query"}
+{"text": "go to sleep", "intent": "audio_volume_mute"}
+{"text": "i would like a wake up alarm at seven am tomorrow", "intent": "alarm_set"}
+{"text": "please turn on all the outdoor lights", "intent": "iot_hue_lighton"}
+{"text": "increase volume please", "intent": "audio_volume_up"}
+{"text": "get current news on government shutdown", "intent": "news_query"}
+{"text": "play music by the beatles", "intent": "play_music"}
+{"text": "night time", "intent": "general_quirky"}
+{"text": "get me takeaway food", "intent": "takeaway_order"}
+{"text": "play something romantic", "intent": "play_music"}
+{"text": "will it be nice at the beach on friday", "intent": "weather_query"}
+{"text": "play afi's fourth album", "intent": "play_music"}
+{"text": "please make me a coffee", "intent": "iot_coffee"}
+{"text": "which day will be rainy in this week", "intent": "weather_query"}
+{"text": "how is the weather in this week", "intent": "weather_query"}
+{"text": "set up an alarm clock at one p. m.", "intent": "alarm_set"}
+{"text": "what's the latest news about us election", "intent": "news_query"}
+{"text": "please make a coffee for me", "intent": "iot_coffee"}
+{"text": "is today a sunny day", "intent": "weather_query"}
+{"text": "what is the weather in sydney now", "intent": "weather_query"}
+{"text": "i want to listen to my playlist will you play it now", "intent": "play_music"}
+{"text": "olly put on be warned by tech nine", "intent": "play_music"}
+{"text": "how hot is it in miami", "intent": "weather_query"}
+{"text": "what's the current time in orlando floor", "intent": "datetime_query"}
+{"text": "what's the current time in orlando floor", "intent": "datetime_query"}
+{"text": "will it be too cold for a dress on sunday", "intent": "weather_query"}
+{"text": "can i hear some britney spears", "intent": "play_music"}
+{"text": "this is too bright", "intent": "iot_hue_lightdim"}
+{"text": "order two large pizzas and pieces of hot wings from dominoes", "intent": "takeaway_order"}
+{"text": "what is the date and time for today", "intent": "datetime_query"}
+{"text": "play my current playlist from top", "intent": "play_music"}
+{"text": "play my most favorite country song", "intent": "play_music"}
+{"text": "what is the time in zimbabwe right now", "intent": "datetime_query"}
+{"text": "olly what is the time in zimbabwe right now", "intent": "datetime_query"}
+{"text": "please play aretha franklin's call me next", "intent": "play_music"}
+{"text": "let me know the time", "intent": "datetime_query"}
+{"text": "what is the latest news on sprint", "intent": "news_query"}
+{"text": "after this play me rebel yell", "intent": "play_music"}
+{"text": "i want to hear some jazz", "intent": "play_music"}
+{"text": "show me one week weather of mumbai", "intent": "weather_query"}
+{"text": "please turn off the smart plug socket", "intent": "iot_wemo_off"}
+{"text": "turn on the wemo plug socket", "intent": "iot_wemo_on"}
+{"text": "slow the volume speaker", "intent": "audio_volume_down"}
+{"text": "turn on the roomba", "intent": "iot_cleaning"}
+{"text": "order me chinese food", "intent": "takeaway_order"}
+{"text": "what person produced the song that is on the radio", "intent": "music_query"}
+{"text": "what are the scores for the two ucl games going on right now", "intent": "news_query"}
+{"text": "what is the headline from chicago tribune", "intent": "news_query"}
+{"text": "what is the weather looking like for the rest of the week", "intent": "weather_query"}
+{"text": "is there going to be any flip flop weather soon", "intent": "weather_query"}
+{"text": "what is the weather like now", "intent": "weather_query"}
+{"text": "please increase the light", "intent": "iot_hue_lightup"}
+{"text": "will there be any snow next week", "intent": "weather_query"}
+{"text": "please delete the wednesday evening alarm", "intent": "alarm_remove"}
+{"text": "how much snow has maine received as of today", "intent": "weather_query"}
+{"text": "save this songs genre for me", "intent": "music_likeness"}
+{"text": "i'd like you to remember that i like this song", "intent": "music_likeness"}
+{"text": "after this song play thriller", "intent": "play_music"}
+{"text": "alert me in three hours", "intent": "alarm_set"}
+{"text": "indie", "intent": "play_music"}
+{"text": "what's the weather right now", "intent": "weather_query"}
+{"text": "tell me what's happening in european politics", "intent": "news_query"}
+{"text": "i want to know who is at the top of the english premier league at the moment", "intent": "news_query"}
+{"text": "alexa what is the news in my area", "intent": "news_query"}
+{"text": "time to hear me some blake shelton", "intent": "play_music"}
+{"text": "turn on repeat", "intent": "music_settings"}
+{"text": "get the cleaning on", "intent": "iot_cleaning"}
+{"text": "what's the best day next week to go out for pizza", "intent": "datetime_query"}
+{"text": "what type of weather can i expect today", "intent": "weather_query"}
+{"text": "what is the time in new york", "intent": "datetime_query"}
+{"text": "please put on an alarm for eight am", "intent": "alarm_set"}
+{"text": "add a lot of james taylor joni mitchell and cat stevens to the playlist", "intent": "play_music"}
+{"text": "can you play me some dance music", "intent": "play_music"}
+{"text": "play songs from playlist", "intent": "play_music"}
+{"text": "what alarms do i have set right now", "intent": "alarm_query"}
+{"text": "what will be the temperature today for miami florida", "intent": "weather_query"}
+{"text": "load spotify", "intent": "play_music"}
+{"text": "hey olly tell me a joke", "intent": "general_joke"}
+{"text": "i want to order some chinese food tonight what's delivering to me", "intent": "takeaway_order"}
+{"text": "hey siri chance the current light settings", "intent": "iot_hue_lightchange"}
+{"text": "i've heard this riff before what song stole this riff it's exactly the same", "intent": "music_query"}
+{"text": "remove the alarm set for four hundred am", "intent": "alarm_remove"}
+{"text": "will it be over ninety degrees tomorrow", "intent": "weather_query"}
+{"text": "play my favorite song of last year", "intent": "play_music"}
+{"text": "please do not respond", "intent": "audio_volume_mute"}
+{"text": "can you turn off my desk lamp", "intent": "iot_hue_lightoff"}
+{"text": "desk lamp one off", "intent": "iot_hue_lightoff"}
+{"text": "light up", "intent": "iot_hue_lightup"}
+{"text": "am i going to need to bring an umbrella to work today", "intent": "weather_query"}
+{"text": "can i wear shorts out while shopping today", "intent": "weather_query"}
+{"text": "play music by queen", "intent": "play_music"}
+{"text": "play the newest album by jay z.", "intent": "play_music"}
+{"text": "set an alarm for ten o'clock tomorrow morning", "intent": "alarm_set"}
+{"text": "wake me up at ten", "intent": "alarm_set"}
+{"text": "play dynamite by a. c. d. c.", "intent": "play_music"}
+{"text": "show me delivery near me", "intent": "takeaway_order"}
+{"text": "open the internet", "intent": "takeaway_order"}
+{"text": "let me hear some music", "intent": "play_music"}
+{"text": "i want to hear great music", "intent": "play_music"}
+{"text": "raise the lamp's light", "intent": "iot_hue_lightup"}
+{"text": "please turn the volume to the loudest setting", "intent": "audio_volume_up"}
+{"text": "mute the audio", "intent": "audio_volume_mute"}
+{"text": "stop the audio", "intent": "audio_volume_mute"}
+{"text": "will it rain at all this week", "intent": "weather_query"}
+{"text": "dim all interior lights", "intent": "iot_hue_lightdim"}
+{"text": "will i be able to get away with shorts today", "intent": "weather_query"}
+{"text": "should i dress in layers today", "intent": "weather_query"}
+{"text": "turn my lights to some random color", "intent": "iot_hue_lightchange"}
+{"text": "give me the newest new york times", "intent": "news_query"}
+{"text": "mute the settings", "intent": "audio_volume_mute"}
+{"text": "is it supposed to snow this week", "intent": "weather_query"}
+{"text": "change the color of the lights", "intent": "iot_hue_lightchange"}
+{"text": "day on twenty second april", "intent": "datetime_query"}
+{"text": "how soon can we expect rain", "intent": "weather_query"}
+{"text": "the weather predictions you gave me are for the wrong city i want to know the temperature where i am at", "intent": "weather_query"}
+{"text": "order a double bacon cheeseburger with bacon an white american cheese", "intent": "takeaway_order"}
+{"text": "play from smashing pumpkins", "intent": "play_music"}
+{"text": "update on april the giraffe", "intent": "news_query"}
+{"text": "what is the weather near me this week", "intent": "weather_query"}
+{"text": "turn up the lights in here please", "intent": "iot_hue_lightup"}
+{"text": "please turn up the speaker volume", "intent": "audio_volume_up"}
+{"text": "is the time different in moscow", "intent": "datetime_query"}
+{"text": "tell me which catering packages are available", "intent": "takeaway_query"}
+{"text": "will the sky be overcast", "intent": "weather_query"}
+{"text": "check to see if pizza hut has my order on the way", "intent": "takeaway_query"}
+{"text": "start new smart socket", "intent": "iot_wemo_on"}
+{"text": "dim the lights to level two", "intent": "iot_hue_lightdim"}
+{"text": "what is this week's weather forecast", "intent": "weather_query"}
+{"text": "please turn bedroom lights off", "intent": "iot_hue_lightoff"}
+{"text": "when is taco bell going to arrive", "intent": "takeaway_query"}
+{"text": "what is the name of this musical group", "intent": "music_query"}
+{"text": "when is trumps next press conference", "intent": "news_query"}
+{"text": "what are the current stock prices for google", "intent": "qa_stock"}
+{"text": "is my golf game going to get rained out", "intent": "weather_query"}
+{"text": "what's the weather in chicago", "intent": "weather_query"}
+{"text": "set an alarm for five am", "intent": "alarm_set"}
+{"text": "please set an alarm for ten p. m.", "intent": "alarm_set"}
+{"text": "what is the weather like tomorrow", "intent": "weather_query"}
+{"text": "is it going to be nice tomorrow", "intent": "weather_query"}
+{"text": "what is the forecast in me area today", "intent": "weather_query"}
+{"text": "list my different alarm", "intent": "alarm_query"}
+{"text": "turn on notification for all news on the stock market", "intent": "qa_stock"}
+{"text": "notify me of the latest news on the stock market", "intent": "qa_stock"}
+{"text": "open my music", "intent": "play_music"}
+{"text": "tell me what the latest news is", "intent": "news_query"}
+{"text": "i want a nerd joke", "intent": "general_joke"}
+{"text": "should i wear shorts today", "intent": "weather_query"}
+{"text": "can you tell me a nice joke", "intent": "general_joke"}
+{"text": "repeat the last song again", "intent": "music_settings"}
+{"text": "what day of the week is june twenty seventh on this year", "intent": "datetime_query"}
+{"text": "will i need to be warm", "intent": "weather_query"}
+{"text": "what is it today", "intent": "datetime_query"}
+{"text": "shut off the lights in the bedroom", "intent": "iot_hue_lightoff"}
+{"text": "convert time zone", "intent": "datetime_convert"}
+{"text": "what time is it in another city", "intent": "datetime_query"}
+{"text": "when is sunset", "intent": "qa_factoid"}
+{"text": "ten day forecast", "intent": "weather_query"}
+{"text": "can the lights be changed to green", "intent": "iot_hue_lightchange"}
+{"text": "show me new york times news", "intent": "news_query"}
+{"text": "is there any news", "intent": "news_query"}
+{"text": "play uptown girl by billy joel", "intent": "play_music"}
+{"text": "set an alarm for five minutes from now", "intent": "alarm_set"}
+{"text": "please set my alarm", "intent": "alarm_set"}
+{"text": "call pf chang's to order me egg foo young", "intent": "takeaway_order"}
+{"text": "what is the current temperature", "intent": "weather_query"}
+{"text": "tune in some music", "intent": "play_music"}
+{"text": "do you know about this lyrics", "intent": "music_query"}
+{"text": "who sung this", "intent": "music_query"}
+{"text": "open some cools jokes", "intent": "general_joke"}
+{"text": "tell me joke", "intent": "general_joke"}
+{"text": "switch the lights to off", "intent": "iot_hue_lightoff"}
+{"text": "give me updates on the hurricane news", "intent": "news_query"}
+{"text": "send me the stock market updates for today", "intent": "qa_stock"}
+{"text": "what were the winning powerball numbers last night", "intent": "news_query"}
+{"text": "remove finlee's bedtime alarm", "intent": "alarm_remove"}
+{"text": "please speak quieter to me", "intent": "audio_volume_down"}
+{"text": "what is the time for the eastern time zone", "intent": "datetime_query"}
+{"text": "please tell me the latest news about the election scenario in our state", "intent": "news_query"}
+{"text": "i like r. & b.", "intent": "music_likeness"}
+{"text": "show us red", "intent": "iot_hue_lightchange"}
+{"text": "is the twenty third of april a saturday", "intent": "datetime_query"}
+{"text": "what is the week today", "intent": "datetime_query"}
+{"text": "what is home town weather", "intent": "weather_query"}
+{"text": "run music from this playlist", "intent": "play_music"}
+{"text": "tell me when there is new news from my local news", "intent": "news_query"}
+{"text": "change the opacity of the color", "intent": "iot_hue_lightchange"}
+{"text": "replace color from light to dark", "intent": "iot_hue_lightchange"}
+{"text": "turn wemo on", "intent": "iot_wemo_on"}
+{"text": "set an alarm for six am", "intent": "alarm_set"}
+{"text": "it's dark in here", "intent": "iot_hue_lighton"}
+{"text": "olly cancel alarms", "intent": "alarm_remove"}
+{"text": "siri cancel yoga alarms", "intent": "alarm_remove"}
+{"text": "olly turn the volume up", "intent": "audio_volume_up"}
+{"text": "google shuffle playlist", "intent": "music_settings"}
+{"text": "play thinking out loud next", "intent": "play_music"}
+{"text": "what will be the weather day after", "intent": "weather_query"}
+{"text": "d. e. a. guam prescription drug abuse on the rise", "intent": "news_query"}
+{"text": "could you please tell me what is the weather predication for this week", "intent": "weather_query"}
+{"text": "would you set the coffee maker running", "intent": "iot_coffee"}
+{"text": "it's too bright in here can you turn a light off", "intent": "iot_hue_lightoff"}
+{"text": "what will the weather be like for this week", "intent": "weather_query"}
+{"text": "please add this song to my playlist favorites", "intent": "music_likeness"}
+{"text": "please play this song again", "intent": "play_music"}
+{"text": "is it still going to be windy on thursday", "intent": "weather_query"}
+{"text": "tell a joke", "intent": "general_joke"}
+{"text": "olly give me the news on donald trump", "intent": "news_query"}
+{"text": "olly is there any current news on the presidential election", "intent": "news_query"}
+{"text": "how is weather likely to be in my area today", "intent": "weather_query"}
+{"text": "kindly switch off the light in the drawing hall", "intent": "iot_hue_lightoff"}
+{"text": "get me the most recent news", "intent": "news_query"}
+{"text": "how many runs did cheteshwar pujara scored yesterday", "intent": "news_query"}
+{"text": "play my gym playlist", "intent": "play_music"}
+{"text": "please turn the lights off in the bathroom", "intent": "iot_hue_lightoff"}
+{"text": "olly do i need to wear gloves today", "intent": "weather_query"}
+{"text": "is umbrella necessary for my outing", "intent": "weather_query"}
+{"text": "start play recently added playlist", "intent": "play_music"}
+{"text": "show current news from b. b. c.", "intent": "news_query"}
+{"text": "show b. b. c. news live", "intent": "news_query"}
+{"text": "what's it like outside", "intent": "weather_query"}
+{"text": "what is the weather like in miami florida today", "intent": "weather_query"}
+{"text": "provide me the alarm times you have set", "intent": "alarm_query"}
+{"text": "can you give me local news on wayne county sheriffs", "intent": "news_query"}
+{"text": "play from my play list", "intent": "play_music"}
+{"text": "switch to eastern time zone", "intent": "datetime_convert"}
+{"text": "when does twenty fourth come in the next week", "intent": "datetime_query"}
+{"text": "what's new on itunes", "intent": "music_query"}
+{"text": "please show me weather on twenty seventh march two thousand seventeen", "intent": "weather_query"}
+{"text": "how is the news in ireland", "intent": "news_query"}
+{"text": "what is the song playing", "intent": "music_query"}
+{"text": "turn the sound up", "intent": "audio_volume_up"}
+{"text": "get the roomba to clean the kitchen", "intent": "iot_cleaning"}
+{"text": "please give me detail of o. zaalima song", "intent": "music_query"}
+{"text": "get rid of the five p. m. alarm", "intent": "alarm_remove"}
+{"text": "run indian folk song", "intent": "play_music"}
+{"text": "i need jacket after ten am or not", "intent": "weather_query"}
+{"text": "i want to read yahoo news", "intent": "news_query"}
+{"text": "should i bring gloves with me tonight", "intent": "weather_query"}
+{"text": "do i need a jacket today", "intent": "weather_query"}
+{"text": "olly brighten the lights", "intent": "iot_hue_lightup"}
+{"text": "change the color of lights", "intent": "iot_hue_lightchange"}
+{"text": "olly activate a different light color", "intent": "iot_hue_lightchange"}
+{"text": "activate a different light color", "intent": "iot_hue_lightchange"}
+{"text": "what is the latest poll on the public view of president trump", "intent": "news_query"}
+{"text": "favorite this music", "intent": "music_likeness"}
+{"text": "turn the room light off", "intent": "iot_hue_lightoff"}
+{"text": "what day is the twenty second of may", "intent": "datetime_query"}
+{"text": "set mute until said otherwise", "intent": "audio_volume_mute"}
+{"text": "please repeat the current song is being played", "intent": "music_settings"}
+{"text": "please let me know the morning alarm time for weekdays", "intent": "alarm_query"}
+{"text": "thanks to ally for the photos", "intent": "general_quirky"}
+{"text": "play some old school rap", "intent": "play_music"}
+{"text": "read me the news for the day", "intent": "news_query"}
+{"text": "did ben and jen get back together", "intent": "news_query"}
+{"text": "set alarm on twenty fifth may at five p. m.", "intent": "alarm_set"}
+{"text": "please turn on my music", "intent": "play_music"}
+{"text": "assistant shuffle entire library", "intent": "play_music"}
+{"text": "closest chipotle", "intent": "takeaway_order"}
+{"text": "shuffle and play blue playlist", "intent": "play_music"}
+{"text": "report alarm settings", "intent": "alarm_query"}
+{"text": "temperature now", "intent": "weather_query"}
+{"text": "shuffle and play all songs by gavenda artist", "intent": "play_music"}
+{"text": "will i need sunblock this weekend", "intent": "weather_query"}
+{"text": "should i pick up some defrosting salt at the store", "intent": "weather_query"}
+{"text": "turn wemo plug socket on", "intent": "iot_wemo_on"}
+{"text": "toggle wemo plug socket on", "intent": "iot_wemo_on"}
+{"text": "just let me know the current date today", "intent": "datetime_query"}
+{"text": "the weather updated to the using seconds per bit weatherit either updates forecasts from intellicast or weathercom both rather poor for my site", "intent": "weather_query"}
+{"text": "tap start and then select settings", "intent": "alarm_query"}
+{"text": "what time is it in tokyo japan", "intent": "datetime_query"}
+{"text": "play party songs", "intent": "play_music"}
+{"text": "ricky matin", "intent": "play_music"}
+{"text": "start house cleaning", "intent": "iot_cleaning"}
+{"text": "should i wear a jacket to work", "intent": "weather_query"}
+{"text": "can you speak louder", "intent": "audio_volume_up"}
+{"text": "every light of room increase its intensity", "intent": "iot_hue_lightup"}
+{"text": "please play me the madonna song again", "intent": "play_music"}
+{"text": "orevena voice recorder let me the system page is where to save songs", "intent": "play_music"}
+{"text": "climate", "intent": "weather_query"}
+{"text": "what day does my birthday fall on next year", "intent": "datetime_query"}
+{"text": "what day of the week is twelfth", "intent": "datetime_query"}
+{"text": "audio on", "intent": "audio_volume_up"}
+{"text": "play artist", "intent": "play_music"}
+{"text": "does restaurant royale deliver takeaway", "intent": "takeaway_query"}
+{"text": "will there be fog after sunset", "intent": "weather_query"}
+{"text": "its cold outside", "intent": "weather_query"}
+{"text": "alarm clock", "intent": "datetime_query"}
+{"text": "set an alarm for five o'clock this evening labeled taxi", "intent": "alarm_set"}
+{"text": "weather in home town", "intent": "weather_query"}
+{"text": "play fourth song of the same album after this song", "intent": "play_music"}
+{"text": "alexa put classic rock on", "intent": "play_music"}
+{"text": "activate robot vacuum", "intent": "iot_cleaning"}
+{"text": "is this the hottest day in mangalore", "intent": "weather_query"}
+{"text": "tell me about the alarm timings", "intent": "alarm_query"}
+{"text": "meaning of a particular word", "intent": "general_quirky"}
+{"text": "to listen music", "intent": "play_music"}
+{"text": "i am need of an evening rain coat", "intent": "weather_query"}
+{"text": "international trade and business market", "intent": "news_query"}
+{"text": "can you please be muted for a while", "intent": "audio_volume_mute"}
+{"text": "i want to order food", "intent": "takeaway_order"}
+{"text": "at what time have you set alarm for me", "intent": "alarm_query"}
+{"text": "i would like some coffee now", "intent": "iot_coffee"}
+{"text": "prepare my morning coffee", "intent": "iot_coffee"}
+{"text": "it's coffee time", "intent": "iot_coffee"}
+{"text": "is my order at domino's ready", "intent": "takeaway_query"}
+{"text": "when can i pick up my chinese food", "intent": "takeaway_query"}
+{"text": "open clock", "intent": "alarm_set"}
+{"text": "next play selected song", "intent": "play_music"}
+{"text": "alexa increase the brightness of the light it is hard to see down here", "intent": "iot_hue_lightup"}
+{"text": "is my order ready for pick up now", "intent": "takeaway_query"}
+{"text": "alarm", "intent": "alarm_set"}
+{"text": "do i need to take an umbrella with me this afternoon", "intent": "weather_query"}
+{"text": "play song by daddy yankee", "intent": "play_music"}
+{"text": "hey is it going to rain today in brooklyn new york", "intent": "weather_query"}
+{"text": "hey olly how is the weather in long island new york", "intent": "weather_query"}
+{"text": "play michael buble save the last dance", "intent": "play_music"}
+{"text": "hey olly order two wings with french fries from the chinese food store", "intent": "takeaway_order"}
+{"text": "hey olly order a pizza pie with extra cheese", "intent": "takeaway_order"}
+{"text": "hey olly what time is it in orlando florida", "intent": "datetime_query"}
+{"text": "play anything in my recent playlist", "intent": "play_music"}
+{"text": "olly play anything in my recent playlist", "intent": "play_music"}
+{"text": "give me information on the song that's playing", "intent": "music_query"}
+{"text": "be funny for me", "intent": "general_joke"}
+{"text": "olly should i wear my gloves or not", "intent": "weather_query"}
+{"text": "tell me the weather for the following month", "intent": "weather_query"}
+{"text": "turn on the vacuum", "intent": "iot_cleaning"}
+{"text": "should i wear layers sometime today", "intent": "weather_query"}
+{"text": "check on this week's weather report", "intent": "weather_query"}
+{"text": "show me the one week forecast", "intent": "weather_query"}
+{"text": "can i get delivery from here", "intent": "takeaway_query"}
+{"text": "tube was super busy today", "intent": "general_quirky"}
+{"text": "tell me about my day", "intent": "general_quirky"}
+{"text": "dolores do you notice something odd about your world", "intent": "general_quirky"}
+{"text": "do you want to hear what have happened today", "intent": "general_quirky"}
+{"text": "how you know me", "intent": "general_quirky"}
+{"text": "it would be great to dinner in this new opened restaurant downtown", "intent": "general_quirky"}
+{"text": "olly how's it hangin", "intent": "general_quirky"}
+{"text": "today i got rewards olly", "intent": "general_quirky"}
+{"text": "i had a lot of meetings today", "intent": "general_quirky"}
+{"text": "where are you from", "intent": "general_quirky"}
+{"text": "the weather is sunny today", "intent": "general_quirky"}
+{"text": "hey google i hit a million dollar lottery jackpot", "intent": "general_quirky"}
+{"text": "tell me important news today", "intent": "news_query"}
+{"text": "how is the day today", "intent": "general_quirky"}
+{"text": "wakey wakey eggs and bakey", "intent": "general_quirky"}
+{"text": "what's been going on", "intent": "general_quirky"}
+{"text": "anything interesting in the news today", "intent": "news_query"}
+{"text": "i got invited to the pub on saturday", "intent": "general_quirky"}
+{"text": "tell me a good alcoholic drink", "intent": "general_quirky"}
+{"text": "tell me something about america", "intent": "general_quirky"}
+{"text": "sports", "intent": "general_quirky"}
+{"text": "hey what are some good movies coming out soon", "intent": "general_quirky"}
+{"text": "what do you do with my personal data", "intent": "general_quirky"}
+{"text": "when i want it to take down notes", "intent": "general_quirky"}
+{"text": "my weekly plan", "intent": "calendar_query"}
+{"text": "trivia", "intent": "general_quirky"}
+{"text": "wikipedia topics", "intent": "general_quirky"}
+{"text": "what's up", "intent": "general_quirky"}
+{"text": "breeds of dog that are most hypoallergenic", "intent": "general_quirky"}
+{"text": "olly i got into a wreck today", "intent": "general_quirky"}
+{"text": "i went to walmart today", "intent": "general_quirky"}
+{"text": "sarcastic jokes", "intent": "general_joke"}
+{"text": "entertainment news", "intent": "news_query"}
+{"text": "mobile", "intent": "general_quirky"}
+{"text": "i got drenched in the rain", "intent": "general_quirky"}
+{"text": "fashion", "intent": "general_quirky"}
+{"text": "schedule", "intent": "calendar_query"}
+{"text": "get me answers", "intent": "general_quirky"}
+{"text": "today needs to be marked as my cheat day", "intent": "calendar_set"}
+{"text": "today was a tiring day", "intent": "general_quirky"}
+{"text": "do you like my girlfriend", "intent": "general_quirky"}
+{"text": "tell me about rihana", "intent": "general_quirky"}
+{"text": "what's happening in ny", "intent": "recommendation_events"}
+{"text": "what i did at this time", "intent": "general_quirky"}
+{"text": "how was your day", "intent": "general_quirky"}
+{"text": "the cosmos", "intent": "general_quirky"}
+{"text": "heating levels at what times in the apt", "intent": "general_quirky"}
+{"text": "jokes", "intent": "general_joke"}
+{"text": "cooking", "intent": "cooking_query"}
+{"text": "forecast rates", "intent": "general_quirky"}
+{"text": "cars", "intent": "general_quirky"}
+{"text": "very hectic", "intent": "general_quirky"}
+{"text": "recent advice concerning google seo", "intent": "general_quirky"}
+{"text": "joke of the day", "intent": "general_joke"}
+{"text": "ingredients needed at grocery store", "intent": "general_quirky"}
+{"text": "how's it going", "intent": "general_quirky"}
+{"text": "if you could talk about three things what would they be", "intent": "general_quirky"}
+{"text": "space research", "intent": "general_quirky"}
+{"text": "books", "intent": "general_quirky"}
+{"text": "gossiping about celebrities", "intent": "general_quirky"}
+{"text": "olly what's my agenda for the remainder of the week", "intent": "calendar_query"}
+{"text": "clear my day from meetings", "intent": "calendar_remove"}
+{"text": "please put to my calendar daily stand-up to ten am", "intent": "calendar_set"}
+{"text": "when is my next meeting", "intent": "calendar_query"}
+{"text": "cancel my five p. m. daily call", "intent": "calendar_remove"}
+{"text": "book a meeting with chelsea", "intent": "calendar_set"}
+{"text": "when is it", "intent": "general_quirky"}
+{"text": "do i have any events today", "intent": "calendar_query"}
+{"text": "do i have anything booked for tomorrow", "intent": "calendar_query"}
+{"text": "tell me about my events", "intent": "calendar_query"}
+{"text": "remove all the events on my calendar", "intent": "calendar_remove"}
+{"text": "olly remind me about the picnic at regent park", "intent": "calendar_set"}
+{"text": "olly i want to go to the outdoor movie screening this weekend remind me", "intent": "calendar_set"}
+{"text": "have you added a meeting with tom tomorrow at nine p. m.", "intent": "calendar_query"}
+{"text": "delete all events for the next five days", "intent": "calendar_remove"}
+{"text": "do i have any meetings tomorrow at nine p. m.", "intent": "calendar_query"}
+{"text": "set up the following event in the calendar with the following people", "intent": "calendar_set"}
+{"text": "can you erase the past event i visited", "intent": "calendar_remove"}
+{"text": "do i have any upcoming events in my calendar", "intent": "calendar_query"}
+{"text": "when is the next appointment on my calendar", "intent": "calendar_query"}
+{"text": "delete the birthday party tomorrow at two p. m.", "intent": "calendar_remove"}
+{"text": "can you delete all events from my calendar", "intent": "calendar_remove"}
+{"text": "it's very tough one", "intent": "general_quirky"}
+{"text": "i need a reminder every single day at nine am", "intent": "calendar_set"}
+{"text": "who should i expect to be at the meeting today", "intent": "calendar_query"}
+{"text": "put monday meeting on calendar every monday", "intent": "calendar_set"}
+{"text": "set a notification for sixth march that there is a society meeting at eleven am", "intent": "calendar_set"}
+{"text": "is there any program for tomorrow evening", "intent": "calendar_query"}
+{"text": "delete all events and information", "intent": "calendar_remove"}
+{"text": "remove all the events and schedules", "intent": "calendar_remove"}
+{"text": "what is my event schedule tomorrow", "intent": "calendar_query"}
+{"text": "remind me about tomorrow meeting at ten am", "intent": "calendar_set"}
+{"text": "how many meetings do i have this week", "intent": "calendar_query"}
+{"text": "wipe calendar clean", "intent": "calendar_remove"}
+{"text": "please remind me one hour before the meeting i have tomorrow morning", "intent": "calendar_set"}
+{"text": "what is my afternoon schedule tomorrow", "intent": "calendar_query"}
+{"text": "upcoming events", "intent": "calendar_query"}
+{"text": "latest events", "intent": "calendar_query"}
+{"text": "set an appointment for allen on tomorrow", "intent": "calendar_set"}
+{"text": "are there any upcoming events on my calendar", "intent": "calendar_query"}
+{"text": "set a reminder for vacation next month", "intent": "calendar_set"}
+{"text": "clear calendar for this month", "intent": "calendar_remove"}
+{"text": "set an alarm for two hours from now please", "intent": "alarm_set"}
+{"text": "do i have anything going on this saturday between two and four p. m.", "intent": "calendar_query"}
+{"text": "please delete all of my calendar events for the rest of the day", "intent": "calendar_remove"}
+{"text": "what events are in my calendar for today", "intent": "calendar_query"}
+{"text": "what are my calendar event", "intent": "calendar_query"}
+{"text": "do i have any reminders today", "intent": "calendar_query"}
+{"text": "remove today's meeting at evening", "intent": "calendar_remove"}
+{"text": "let me know the morning of my doctor appointment on the twelfth", "intent": "calendar_set"}
+{"text": "make a calendar entry for brunch on saturday morning with chris kimberly and aaronson", "intent": "calendar_set"}
+{"text": "remember me to meet reveca today at six p. m.", "intent": "calendar_set"}
+{"text": "when is that meeting with my boss next week", "intent": "calendar_query"}
+{"text": "delete the wedding on the tenth from my calendar", "intent": "calendar_remove"}
+{"text": "what to do next on events", "intent": "calendar_query"}
+{"text": "i have an appointment tomorrow remind me", "intent": "calendar_set"}
+{"text": "four p. m.", "intent": "calendar_set"}
+{"text": "olly i'll be seeing my therapist every thursday at two p. m.", "intent": "calendar_set"}
+{"text": "cancel", "intent": "calendar_remove"}
+{"text": "i want to go to sally's birthday on saturday at ten p. m.", "intent": "calendar_set"}
+{"text": "what do i have going on next week", "intent": "calendar_query"}
+{"text": "tell me the date of inauguration of my friend sams business", "intent": "calendar_query"}
+{"text": "please mark my calendar for a holiday in cuba on april two", "intent": "calendar_set"}
+{"text": "remind to at eight p. m. to take my medicine", "intent": "calendar_set"}
+{"text": "when will the match start", "intent": "calendar_query"}
+{"text": "what do i have scheduled for tomorrow i need to cancel", "intent": "calendar_remove"}
+{"text": "set reminder for meeting at three p. m. tomorrow", "intent": "calendar_set"}
+{"text": "remind me to pick up the laundry next monday", "intent": "calendar_set"}
+{"text": "set a reminder that i have to visit my father tomorrow", "intent": "calendar_set"}
+{"text": "add to the calendar a reunion event for this afternoon", "intent": "calendar_set"}
+{"text": "what is my first appointment today", "intent": "calendar_query"}
+{"text": "what's on my schedule for today", "intent": "calendar_query"}
+{"text": "remind me to meet joe for lunch tomorrow", "intent": "calendar_set"}
+{"text": "can you set the location to my sisters house for this event", "intent": "calendar_set"}
+{"text": "do remove next event from the calendar", "intent": "calendar_remove"}
+{"text": "add bola birthday of twelveth july to my calendar", "intent": "calendar_set"}
+{"text": "in the calendar put that we are having dinner with frank at eight p. m. on the ninth of august", "intent": "calendar_set"}
+{"text": "what are the list of events in my calendar in march", "intent": "calendar_query"}
+{"text": "when is the wedding scheduled", "intent": "calendar_query"}
+{"text": "what meetings are available in march", "intent": "calendar_query"}
+{"text": "please check third event of twenty second of march twenty seventeen", "intent": "calendar_query"}
+{"text": "add valentine's day with her tomorrow", "intent": "calendar_set"}
+{"text": "add birthday with mom for next month", "intent": "calendar_set"}
+{"text": "create a meeting with friend", "intent": "calendar_set"}
+{"text": "attend party before the meeting", "intent": "calendar_set"}
+{"text": "please create an event with only these people", "intent": "calendar_set"}
+{"text": "remember to pick me up by twelve noon from the airport i have a three p. m. meeting", "intent": "calendar_set"}
+{"text": "set meeting with jack on ten march", "intent": "calendar_set"}
+{"text": "remember to fix a meeting between me and the players tomorrow evening by seven", "intent": "calendar_set"}
+{"text": "what are my current alerts", "intent": "calendar_query"}
+{"text": "remind me for tomorrow interview", "intent": "calendar_set"}
+{"text": "up coming events", "intent": "calendar_query"}
+{"text": "set event on recurring", "intent": "calendar_set"}
+{"text": "schedule a meeting on tuesday", "intent": "calendar_set"}
+{"text": "what we got in that meeting which held yesterday", "intent": "calendar_query"}
+{"text": "please add my next meeting", "intent": "calendar_set"}
+{"text": "set reminder for tomorrow for this item", "intent": "calendar_set"}
+{"text": "call person a for meeting", "intent": "calendar_set"}
+{"text": "when is the bill cycle", "intent": "calendar_query"}
+{"text": "set a timer for five minutes for cookies", "intent": "calendar_set"}
+{"text": "when does the hockey game start on friday", "intent": "calendar_query"}
+{"text": "please delete all my calendar events", "intent": "calendar_remove"}
+{"text": "remind me to make a pizza tomorrow morning", "intent": "calendar_set"}
+{"text": "set twelve noon prayer for every friday", "intent": "calendar_set"}
+{"text": "do i have any pending reminder", "intent": "calendar_query"}
+{"text": "don't forget to remind me of my brother's birthday on april twenty", "intent": "calendar_set"}
+{"text": "i want to add a lunch date with mike jim and bob", "intent": "calendar_set"}
+{"text": "remind me the upcoming meeting at four am today", "intent": "calendar_set"}
+{"text": "list out the upcoming meeting", "intent": "calendar_set"}
+{"text": "find and delete all of my weekend events with evan parker", "intent": "calendar_remove"}
+{"text": "note this event to my calendar", "intent": "calendar_set"}
+{"text": "do i have any reminders pending", "intent": "calendar_query"}
+{"text": "be sure to remind me of this", "intent": "calendar_set"}
+{"text": "hey olly please set a reminder for tomorrow morning ten am meeting", "intent": "calendar_set"}
+{"text": "please tell me the pending reminders", "intent": "calendar_query"}
+{"text": "tell me about the meeting i have this week", "intent": "calendar_query"}
+{"text": "i have a birthday on monday set the event", "intent": "calendar_set"}
+{"text": "i have a flight to take on the fifteenth", "intent": "calendar_set"}
+{"text": "set a event for the evening", "intent": "calendar_set"}
+{"text": "set bob's birthday for every june third", "intent": "calendar_set"}
+{"text": "remind me to go to the store every friday", "intent": "calendar_set"}
+{"text": "delete grocery shopping from my saturday schedule", "intent": "calendar_remove"}
+{"text": "remove all data from my calendar", "intent": "calendar_remove"}
+{"text": "what do i have to do on monday", "intent": "calendar_query"}
+{"text": "repeat an event in my calendar", "intent": "calendar_set"}
+{"text": "are there ways to go ahead and clear my calendar for the month", "intent": "calendar_remove"}
+{"text": "add my practice at king's park on feb four at two p. m.", "intent": "calendar_set"}
+{"text": "please remind me about swatishs birthday", "intent": "calendar_set"}
+{"text": "what does today's schedule look like", "intent": "calendar_query"}
+{"text": "add a note to attend", "intent": "calendar_set"}
+{"text": "make a repeating reminder for my work tasks every day at eight am", "intent": "calendar_set"}
+{"text": "clear my schedule", "intent": "calendar_remove"}
+{"text": "do i have anywhere to be between eight am and five p. m. today", "intent": "calendar_query"}
+{"text": "what reminders are coming up this week", "intent": "calendar_query"}
+{"text": "add event baseball practice five p. m. tonight", "intent": "calendar_set"}
+{"text": "what does my morning look like tomorrow", "intent": "calendar_query"}
+{"text": "who will be attending the meeting this friday", "intent": "calendar_query"}
+{"text": "what happened between the second and the fifteenth", "intent": "news_query"}
+{"text": "tell me all the events between today and the twenty first", "intent": "calendar_query"}
+{"text": "please give me an update on the election every thirty minutes", "intent": "calendar_set"}
+{"text": "do i have any appointments today", "intent": "calendar_query"}
+{"text": "open calendar remove all events", "intent": "calendar_remove"}
+{"text": "remind me about my biology test at fsu on friday", "intent": "calendar_set"}
+{"text": "what is on november twenty", "intent": "calendar_query"}
+{"text": "what is the schedule of the next maggie rogers concert", "intent": "calendar_query"}
+{"text": "what do i need to know about the show", "intent": "calendar_query"}
+{"text": "who and why is on at the theater tonight", "intent": "recommendation_events"}
+{"text": "are there any reminders set for today", "intent": "calendar_query"}
+{"text": "please remove the parent teacher conference scheduled on march seven", "intent": "calendar_remove"}
+{"text": "do i have a meeting for today in my calendar", "intent": "calendar_query"}
+{"text": "please set a reminder for me to go to work in ten minutes", "intent": "calendar_set"}
+{"text": "how many meetings do i have next week", "intent": "calendar_query"}
+{"text": "on february fourteenth make dinner reservations at the restaurant", "intent": "calendar_set"}
+{"text": "what is happening this weekend", "intent": "calendar_query"}
+{"text": "is this week trash pickup week", "intent": "calendar_query"}
+{"text": "what time does the dinner party start tonight", "intent": "calendar_query"}
+{"text": "when is my next reminder", "intent": "calendar_query"}
+{"text": "tell me all known details about the tournament on march twenty two", "intent": "calendar_query"}
+{"text": "schedule lunch at tomo in arcata california tomorrow at noon", "intent": "calendar_set"}
+{"text": "do i have a date friday", "intent": "calendar_query"}
+{"text": "send me a reminder to pick up my dog from the groomer at one p. m.", "intent": "calendar_set"}
+{"text": "when is my meeting", "intent": "calendar_set"}
+{"text": "olly email my appointments to reschedule", "intent": "email_sendemail"}
+{"text": "alter lunch event to repeat every friday", "intent": "calendar_set"}
+{"text": "meeting update my calendar to reflect meeting", "intent": "calendar_set"}
+{"text": "when are the trains running tomorrow", "intent": "calendar_query"}
+{"text": "set a remainder at three p. m. to pick jo", "intent": "calendar_set"}
+{"text": "cancel my meeting on the fourteenth", "intent": "calendar_remove"}
+{"text": "give me information about the concert on tuesday night", "intent": "calendar_query"}
+{"text": "i need to be reminded that there is a meeting for paul's retirement set reminder for tuesday at three p. m.", "intent": "calendar_set"}
+{"text": "what is happening at that event", "intent": "recommendation_events"}
+{"text": "what do i have going on this morning between ten twelve", "intent": "calendar_query"}
+{"text": "what time is the evening meeting i have with john", "intent": "calendar_query"}
+{"text": "set a reminder i need to wake up at five am every morning", "intent": "alarm_set"}
+{"text": "more about the concert in street pete", "intent": "calendar_query"}
+{"text": "olly remind me about tomorrow's meeting tonight", "intent": "calendar_set"}
+{"text": "notification of meeting on wednesday", "intent": "calendar_set"}
+{"text": "add my upcoming meeting to my calendar", "intent": "calendar_set"}
+{"text": "completely clear my calendar please", "intent": "calendar_remove"}
+{"text": "please delete the meeting i have with john tonight", "intent": "calendar_remove"}
+{"text": "set a reminder for wednesdays at two p. m.", "intent": "calendar_set"}
+{"text": "is it true that susan's birthday is on march first", "intent": "calendar_query"}
+{"text": "did you add tomorrow's meeting to my calendar", "intent": "calendar_query"}
+{"text": "add lunch meetings at noon every day this week", "intent": "calendar_set"}
+{"text": "set a reminder for the meeting friday at three p. m.", "intent": "calendar_set"}
+{"text": "remove everything from the calendar", "intent": "calendar_remove"}
+{"text": "hey siri make sure my calendar is completely clear tomorrow", "intent": "calendar_remove"}
+{"text": "new notification for meeting in two hours", "intent": "calendar_set"}
+{"text": "remind me about calendar", "intent": "calendar_set"}
+{"text": "are there any pending appointments this morning", "intent": "calendar_query"}
+{"text": "is this week a payday week", "intent": "calendar_query"}
+{"text": "cancel all appointments in my calendar", "intent": "calendar_remove"}
+{"text": "what reminders do i have set", "intent": "calendar_query"}
+{"text": "what's the news for six hundred and forty five am today", "intent": "calendar_query"}
+{"text": "remove my event at one p. m. in my calendar", "intent": "calendar_remove"}
+{"text": "olly remind me i need to be at the library a week from today at five", "intent": "calendar_set"}
+{"text": "set a reminder for next saturday go to the library at five o'clock", "intent": "calendar_set"}
+{"text": "remind me about the upcoming national holiday", "intent": "calendar_set"}
+{"text": "remove my calendar event at one p. m. today", "intent": "calendar_remove"}
+{"text": "set a reminder for my meeting at five p. m.", "intent": "calendar_set"}
+{"text": "please add an appointment at nine am wednesday at doctor greens office", "intent": "calendar_set"}
+{"text": "what were the highlights from this evening's soccer match", "intent": "calendar_query"}
+{"text": "tell me what is on my schedule for today", "intent": "calendar_query"}
+{"text": "when is bruno mars coming to sacramento", "intent": "calendar_query"}
+{"text": "i want to add something to my calendar", "intent": "calendar_set"}
+{"text": "clear event from calendar and refresh", "intent": "calendar_remove"}
+{"text": "what events do i have coming up", "intent": "calendar_query"}
+{"text": "delete the next event on the calendar", "intent": "calendar_remove"}
+{"text": "please cancel the next event on the calendar", "intent": "calendar_remove"}
+{"text": "what meetings do i have between eight ten today", "intent": "calendar_query"}
+{"text": "remind me tomorrow at two p. m.", "intent": "calendar_set"}
+{"text": "schedule an event in my calendar for the pool party at jack's place this saturday", "intent": "calendar_set"}
+{"text": "what is the address for the event scheduled on the first of january", "intent": "calendar_query"}
+{"text": "i want to meet with sara tomorrow", "intent": "calendar_set"}
+{"text": "cancel my meeting with lisa on tuesday and reschedule it for thursday", "intent": "calendar_set"}
+{"text": "remove thursday's lunch from my calendar", "intent": "calendar_remove"}
+{"text": "set and event for the fifteenth of every month to remind me to pay my internet bill", "intent": "calendar_set"}
+{"text": "add the following date and time to my calendar", "intent": "calendar_set"}
+{"text": "when is the event", "intent": "calendar_query"}
+{"text": "add an event starting at three p. m. in goshen new york on may fifth for dan's graduation", "intent": "calendar_set"}
+{"text": "in the last year how many hours have i been in meetings", "intent": "calendar_query"}
+{"text": "delete meeting", "intent": "calendar_remove"}
+{"text": "i have a meeting with al on march twenty first at ten", "intent": "calendar_set"}
+{"text": "i needed to prepare for a meeting", "intent": "calendar_query"}
+{"text": "show my upcoming events", "intent": "calendar_query"}
+{"text": "delete from the calendar the next event", "intent": "calendar_remove"}
+{"text": "does my calendar say i'm free on april one two thousand and seventeen", "intent": "calendar_query"}
+{"text": "set a weekly appointment reminder", "intent": "calendar_set"}
+{"text": "flag two day after this day as my holiday", "intent": "calendar_set"}
+{"text": "tuesday meeting noon", "intent": "calendar_set"}
+{"text": "do i have anything scheduled for march seventh", "intent": "calendar_query"}
+{"text": "olly schedule my doctors appointment on friday at two p. m.", "intent": "calendar_set"}
+{"text": "can you please add my dinner reservations to my calendar", "intent": "calendar_set"}
+{"text": "set calendar info for albert's marriage", "intent": "calendar_set"}
+{"text": "do i have any calendar events today", "intent": "calendar_query"}
+{"text": "searching on holidays in my location", "intent": "recommendation_events"}
+{"text": "searching for recent happenings on the particular dates", "intent": "recommendation_events"}
+{"text": "do i have any reminders on my list", "intent": "calendar_query"}
+{"text": "please remind me of", "intent": "calendar_set"}
+{"text": "please set alarm for", "intent": "alarm_set"}
+{"text": "do i need to be reminded of any meetings on monday", "intent": "calendar_set"}
+{"text": "is calendar event false", "intent": "calendar_query"}
+{"text": "remove all my meetings for the rest of the week", "intent": "calendar_remove"}
+{"text": "add to calendar may two is mary's birthday repeat every year", "intent": "calendar_set"}
+{"text": "i want you to remind me to take my rain coat because it may rain", "intent": "calendar_set"}
+{"text": "please tell me to take my umbrella because it will be very hot today", "intent": "calendar_set"}
+{"text": "what is my schedule for june fourteenth two thousand and seventeen", "intent": "calendar_query"}
+{"text": "please delete all reminder of sunday", "intent": "calendar_remove"}
+{"text": "remember dinner on thursday at bistro italia", "intent": "calendar_set"}
+{"text": "set reminder", "intent": "calendar_set"}
+{"text": "calendar event with these people", "intent": "calendar_set"}
+{"text": "clear my schedule for today", "intent": "calendar_remove"}
+{"text": "details", "intent": "calendar_query"}
+{"text": "tell about latest events", "intent": "calendar_query"}
+{"text": "when are the meetings", "intent": "calendar_query"}
+{"text": "when is the party scheduled", "intent": "calendar_query"}
+{"text": "notify me with all events in the next one week", "intent": "calendar_set"}
+{"text": "john marriage anniversary", "intent": "calendar_set"}
+{"text": "when are holiday in current month", "intent": "calendar_query"}
+{"text": "let me know of the meeting on tuesday", "intent": "calendar_set"}
+{"text": "i want you to remind me about the evening program", "intent": "calendar_set"}
+{"text": "delete eric's b. day from the calendar", "intent": "calendar_remove"}
+{"text": "ok google schedule a meeting with the v. p. of the department on the twenty first of march two thousand and seventeen", "intent": "calendar_set"}
+{"text": "i need a meeting with the c. f. o. on thursday", "intent": "calendar_set"}
+{"text": "remove birthday event from my calendar", "intent": "calendar_remove"}
+{"text": "remind me on fifth april there is a meeting with boss", "intent": "calendar_set"}
+{"text": "create a reminder for visa application on this thursday", "intent": "calendar_set"}
+{"text": "make blank on july three calendar", "intent": "calendar_remove"}
+{"text": "set an alarm for four p. m. tuesday", "intent": "alarm_set"}
+{"text": "make an event reminder for monas wedding on tuesday", "intent": "calendar_set"}
+{"text": "put a repeating event on the calendar", "intent": "calendar_set"}
+{"text": "am i busy this weekend", "intent": "calendar_query"}
+{"text": "olly do i have an appointment next week", "intent": "calendar_query"}
+{"text": "delete day after event", "intent": "calendar_remove"}
+{"text": "remind the required events to be reset", "intent": "calendar_set"}
+{"text": "add my sister visiting to my family calendar", "intent": "calendar_set"}
+{"text": "where is the convention center located", "intent": "qa_factoid"}
+{"text": "any meeting on friday", "intent": "calendar_query"}
+{"text": "remind me that i have an appointment twelve o'clock on saturday", "intent": "calendar_set"}
+{"text": "olly do i have any calendar events this month", "intent": "calendar_query"}
+{"text": "olly make a calendar entry for next saturday at ten am please", "intent": "calendar_set"}
+{"text": "remind me of the meeting on the twenty second of january", "intent": "calendar_set"}
+{"text": "remind me about the meeting in one hour", "intent": "calendar_set"}
+{"text": "remind me in one hour about my meeting", "intent": "calendar_set"}
+{"text": "play some radio", "intent": "play_radio"}
+{"text": "showcase the radio", "intent": "play_radio"}
+{"text": "open pandora play rock station", "intent": "play_radio"}
+{"text": "open iheartradio rov the rock", "intent": "play_radio"}
+{"text": "tune a radio channel for good jokes", "intent": "play_radio"}
+{"text": "start radio", "intent": "play_radio"}
+{"text": "shoutcast dot com", "intent": "play_radio"}
+{"text": "put the radio on", "intent": "play_radio"}
+{"text": "please tune the radio channel", "intent": "play_radio"}
+{"text": "i wish to listen that radio channel", "intent": "play_radio"}
+{"text": "switch on radio", "intent": "play_radio"}
+{"text": "can you start f. m. eight hundred and ninety radio channel", "intent": "play_radio"}
+{"text": "play tunes", "intent": "play_radio"}
+{"text": "turn it to frequency nine hundred and ninety seven", "intent": "play_radio"}
+{"text": "turn on channel nine hundred and fifty one", "intent": "play_radio"}
+{"text": "please play the radio", "intent": "play_radio"}
+{"text": "radio on", "intent": "play_radio"}
+{"text": "go to my favorite radio channel", "intent": "play_radio"}
+{"text": "play a song that will make me smile", "intent": "play_music"}
+{"text": "play nine hundred and seventy one", "intent": "play_radio"}
+{"text": "play b. b. c. radio four please", "intent": "play_radio"}
+{"text": "play b. b. c. radio one", "intent": "play_radio"}
+{"text": "please open my f. m. radio and play nine hundred and eighty seven", "intent": "play_radio"}
+{"text": "olly i want to hear a station that plays r. & b.", "intent": "play_radio"}
+{"text": "play the football game on the radio", "intent": "play_radio"}
+{"text": "how many of my sports podcasts have new episodes i have not listened to yet", "intent": "play_radio"}
+{"text": "open pandora and play top hits", "intent": "play_radio"}
+{"text": "please play popular music on pandora", "intent": "play_radio"}
+{"text": "play famosa radio for me", "intent": "play_radio"}
+{"text": "get me some radio music from kamp f. m.", "intent": "play_radio"}
+{"text": "please play top country", "intent": "play_music"}
+{"text": "play music programs in radio", "intent": "play_radio"}
+{"text": "play the current playlist", "intent": "play_music"}
+{"text": "find joel osteen's broadcast on sirius", "intent": "play_radio"}
+{"text": "play the station one hundred and two point four the buzz", "intent": "play_radio"}
+{"text": "play news in f. m.", "intent": "play_radio"}
+{"text": "play the neal brennan episode of wait wait don't tell me", "intent": "play_radio"}
+{"text": "play ninety three point five f. m.", "intent": "play_radio"}
+{"text": "play a news radio station", "intent": "play_radio"}
+{"text": "ok google can you start ryan seacrest", "intent": "play_radio"}
+{"text": "play my favorite station at nine p. m.", "intent": "play_radio"}
+{"text": "pdr am radio", "intent": "play_radio"}
+{"text": "play the programs in this required pad's", "intent": "play_radio"}
+{"text": "what stations are playing good music this morning", "intent": "play_radio"}
+{"text": "tune into ninety nine point five f. m.", "intent": "play_radio"}
+{"text": "play a country station", "intent": "play_radio"}
+{"text": "turn to billy bob show", "intent": "play_radio"}
+{"text": "play b. b. c. radio four", "intent": "play_radio"}
+{"text": "play this program", "intent": "play_radio"}
+{"text": "can you play my favorite audio book of harry potter", "intent": "play_audiobook"}
+{"text": "can you put on the chuck palhunik audio book", "intent": "play_audiobook"}
+{"text": "start chapter seven of alma", "intent": "play_audiobook"}
+{"text": "resume audio book history of rome", "intent": "play_audiobook"}
+{"text": "can you pause the audio", "intent": "play_audiobook"}
+{"text": "continue playing my audiobook", "intent": "play_audiobook"}
+{"text": "pause the audiobook", "intent": "play_audiobook"}
+{"text": "open the davinci code where i left off", "intent": "play_audiobook"}
+{"text": "start play johns audiobook", "intent": "play_audiobook"}
+{"text": "play recently added audiobook", "intent": "play_audiobook"}
+{"text": "play audio", "intent": "play_audiobook"}
+{"text": "resume my audiobook where we paused last", "intent": "play_audiobook"}
+{"text": "resume last played audiobook", "intent": "play_audiobook"}
+{"text": "please play recently paused audio", "intent": "play_audiobook"}
+{"text": "resume my audiobook from the beginning of the last chapter i started", "intent": "play_audiobook"}
+{"text": "play the circle", "intent": "play_audiobook"}
+{"text": "lets have a break for five minutes", "intent": "play_audiobook"}
+{"text": "start reading book", "intent": "play_audiobook"}
+{"text": "resume the last kingdom for me", "intent": "play_audiobook"}
+{"text": "open harrypotter audiobook and play from last played", "intent": "play_audiobook"}
+{"text": "look for this playback in audiobook and play for me", "intent": "play_audiobook"}
+{"text": "please resume this playback in audiobook", "intent": "play_audiobook"}
+{"text": "listen to the martian from downpour", "intent": "play_audiobook"}
+{"text": "start reading fifty shades of grey from chapter four", "intent": "play_audiobook"}
+{"text": "resume a song from the audiobook by michael jackson", "intent": "play_audiobook"}
+{"text": "play audiobook snow white", "intent": "play_audiobook"}
+{"text": "can you continue audiobook the circle", "intent": "play_audiobook"}
+{"text": "audio book play jai ho", "intent": "play_audiobook"}
+{"text": "resume the reading of the french lesson", "intent": "play_audiobook"}
+{"text": "please play back some important points summary", "intent": "play_audiobook"}
+{"text": "start reading that alan partridge book", "intent": "play_audiobook"}
+{"text": "continue with my audiobook please", "intent": "play_audiobook"}
+{"text": "continue playing my book of vitamins", "intent": "play_audiobook"}
+{"text": "olly resume the two towers", "intent": "play_audiobook"}
+{"text": "play from this point from this audiobook", "intent": "play_audiobook"}
+{"text": "tell me how to make garlic bread", "intent": "cooking_recipe"}
+{"text": "how much time to cook pasta", "intent": "cooking_recipe"}
+{"text": "what can i cook with broccoli and chicken", "intent": "cooking_recipe"}
+{"text": "instruct me to cook", "intent": "cooking_recipe"}
+{"text": "how can i cook pasta", "intent": "cooking_recipe"}
+{"text": "what ingredient can be used to replace white wine", "intent": "cooking_recipe"}
+{"text": "could you please display the videos for cooking italian food", "intent": "cooking_recipe"}
+{"text": "olly how do i make lobster bisque", "intent": "cooking_recipe"}
+{"text": "how is pav bhaji cooked", "intent": "cooking_recipe"}
+{"text": "what the sexiest food to cook on a date", "intent": "cooking_recipe"}
+{"text": "for how much time should i oven pizza to make it perfect crispy", "intent": "cooking_recipe"}
+{"text": "how do you cook black eye pea", "intent": "cooking_recipe"}
+{"text": "give me recipes", "intent": "cooking_recipe"}
+{"text": "use google to show me how to cook", "intent": "cooking_recipe"}
+{"text": "give me best cooking ideas", "intent": "cooking_recipe"}
+{"text": "show me the recipe for cookies", "intent": "cooking_recipe"}
+{"text": "how do i make cookies", "intent": "cooking_recipe"}
+{"text": "how many cups are in a quart", "intent": "cooking_recipe"}
+{"text": "how do i bake a potato", "intent": "cooking_recipe"}
+{"text": "look for a pizza recipe", "intent": "cooking_recipe"}
+{"text": "how do i make meatloaf", "intent": "cooking_recipe"}
+{"text": "find me a recipe for chicken noodle soup", "intent": "cooking_recipe"}
+{"text": "search for gluten free menus", "intent": "cooking_recipe"}
+{"text": "show me how to cook a recipe", "intent": "cooking_recipe"}
+{"text": "how long do i chill an icebox pie", "intent": "cooking_recipe"}
+{"text": "how do you cook a four cheese omelet", "intent": "cooking_recipe"}
+{"text": "get recipe for making a hotdog", "intent": "cooking_recipe"}
+{"text": "crockpot recipe for chicken alfredo", "intent": "cooking_recipe"}
+{"text": "can you pull up a recipe for spaghetti", "intent": "cooking_recipe"}
+{"text": "bring up a recipe for turkey meatballs", "intent": "cooking_recipe"}
+{"text": "recipes", "intent": "cooking_recipe"}
+{"text": "how long do i roast chicken breasts", "intent": "cooking_recipe"}
+{"text": "recipe for crabmeat", "intent": "cooking_recipe"}
+{"text": "i need some ideas for dinner that are mexican", "intent": "cooking_recipe"}
+{"text": "no more comments", "intent": "cooking_recipe"}
+{"text": "what is the cooking time for boiled eggs", "intent": "cooking_recipe"}
+{"text": "find easy recipe for almond milk", "intent": "cooking_recipe"}
+{"text": "find recipe chicken casserole", "intent": "cooking_recipe"}
+{"text": "look up meal recipe", "intent": "cooking_recipe"}
+{"text": "alexa play chess with me", "intent": "play_game"}
+{"text": "i feel like playing chess can you play that", "intent": "play_game"}
+{"text": "how about a nice game of chess", "intent": "play_game"}
+{"text": "play solitaire", "intent": "play_game"}
+{"text": "play a race game", "intent": "play_game"}
+{"text": "lets play pinball", "intent": "play_game"}
+{"text": "start play spider", "intent": "play_game"}
+{"text": "want to play a game with me", "intent": "play_game"}
+{"text": "i want you to play my soccer game from fifth level", "intent": "play_game"}
+{"text": "want to play a game of trivia", "intent": "play_game"}
+{"text": "find game", "intent": "play_game"}
+{"text": "play snake with me", "intent": "play_game"}
+{"text": "lets solve the puzzle", "intent": "play_game"}
+{"text": "open papa pear saga", "intent": "play_game"}
+{"text": "let's play checkers", "intent": "play_game"}
+{"text": "play games", "intent": "play_game"}
+{"text": "can you take a role of enemy in the game of coc", "intent": "play_game"}
+{"text": "play chess with me please", "intent": "play_game"}
+{"text": "can you do name that tune", "intent": "play_game"}
+{"text": "could you play poker with me", "intent": "play_game"}
+{"text": "let us play millionaires", "intent": "play_game"}
+{"text": "lets play tic tac toe", "intent": "play_game"}
+{"text": "list the items on my shopping list olly", "intent": "lists_query"}
+{"text": "i'd like to cancel the trip to vegas next week", "intent": "lists_remove"}
+{"text": "what is on my shopping list today", "intent": "lists_query"}
+{"text": "cross out bread from shopping list", "intent": "lists_remove"}
+{"text": "add vodka to my party shopping list", "intent": "lists_query"}
+{"text": "remove a list of things to buy", "intent": "lists_remove"}
+{"text": "can you create a new list", "intent": "lists_createoradd"}
+{"text": "remove a list of food items purchased last week", "intent": "lists_remove"}
+{"text": "it's depend pon the seen", "intent": "lists_remove"}
+{"text": "clear list", "intent": "lists_remove"}
+{"text": "make list", "intent": "lists_createoradd"}
+{"text": "which grocery stores have i mad a list with", "intent": "lists_query"}
+{"text": "what are my lists", "intent": "lists_query"}
+{"text": "what lists are available", "intent": "lists_query"}
+{"text": "find list and remove apple", "intent": "lists_remove"}
+{"text": "erase my old english songs list", "intent": "lists_remove"}
+{"text": "please remove a list", "intent": "lists_remove"}
+{"text": "add this item to the list", "intent": "lists_createoradd"}
+{"text": "what were the last five lists i made", "intent": "lists_query"}
+{"text": "send me the last list uploaded", "intent": "lists_query"}
+{"text": "make a list of numbers for me", "intent": "lists_createoradd"}
+{"text": "create a new list for me please", "intent": "lists_createoradd"}
+{"text": "what's on my to do list for today", "intent": "lists_query"}
+{"text": "what am i doing today", "intent": "general_quirky"}
+{"text": "check item five on my to do list", "intent": "lists_query"}
+{"text": "please show my list", "intent": "lists_query"}
+{"text": "remove the excel file from the list", "intent": "lists_remove"}
+{"text": "tell me a play list", "intent": "music_query"}
+{"text": "how many food items on the list", "intent": "lists_query"}
+{"text": "the list should not contain all food items with the prefix dry", "intent": "lists_remove"}
+{"text": "by tomorrow create a new list", "intent": "lists_createoradd"}
+{"text": "make a new list", "intent": "lists_createoradd"}
+{"text": "put pencil on a new grocery list", "intent": "lists_createoradd"}
+{"text": "please remove this item from the list", "intent": "lists_remove"}
+{"text": "add grocery to list", "intent": "lists_createoradd"}
+{"text": "read the list", "intent": "lists_query"}
+{"text": "bing up my list", "intent": "lists_query"}
+{"text": "tell me what lists i have", "intent": "lists_query"}
+{"text": "remove item three", "intent": "lists_remove"}
+{"text": "what does the list contain", "intent": "lists_query"}
+{"text": "please add this item to the list", "intent": "lists_createoradd"}
+{"text": "display available lists", "intent": "lists_query"}
+{"text": "can you please tell me what i have on my list", "intent": "lists_query"}
+{"text": "remove pepper from my grocery list", "intent": "lists_remove"}
+{"text": "add something to my list", "intent": "lists_createoradd"}
+{"text": "remove that item from my list", "intent": "lists_remove"}
+{"text": "google translate", "intent": "lists_query"}
+{"text": "read back what i put on my to do list for this week", "intent": "lists_query"}
+{"text": "read shopping list items", "intent": "lists_query"}
+{"text": "add cereal to my shopping list", "intent": "lists_createoradd"}
+{"text": "are eggs on my shopping list", "intent": "lists_query"}
+{"text": "do i have a list of contacts for the party i'm planning", "intent": "lists_query"}
+{"text": "delete my to do list", "intent": "lists_remove"}
+{"text": "remove item from list", "intent": "lists_remove"}
+{"text": "please add milk to the grocery list", "intent": "lists_createoradd"}
+{"text": "will you please show me my lists", "intent": "lists_query"}
+{"text": "open lists remove list", "intent": "lists_remove"}
+{"text": "olly what's next on my list", "intent": "lists_query"}
+{"text": "take milk off my grocery list", "intent": "lists_remove"}
+{"text": "please tell me what lists i have made", "intent": "lists_query"}
+{"text": "rearrange that off the list", "intent": "lists_remove"}
+{"text": "drop it from list", "intent": "lists_remove"}
+{"text": "olly what else do i have on the list", "intent": "lists_query"}
+{"text": "add buy groceries to my to do list for today", "intent": "lists_createoradd"}
+{"text": "please tell me how can i remove the item", "intent": "lists_remove"}
+{"text": "can i check my lists", "intent": "lists_query"}
+{"text": "did i make a shopping list", "intent": "lists_query"}
+{"text": "remove item from my list", "intent": "lists_remove"}
+{"text": "create a new list of", "intent": "lists_createoradd"}
+{"text": "tell me the list about", "intent": "lists_query"}
+{"text": "please remove the first list", "intent": "lists_remove"}
+{"text": "remove meeting for wednesday morning", "intent": "calendar_remove"}
+{"text": "create a new list of my pending bills", "intent": "lists_createoradd"}
+{"text": "read my list to me", "intent": "lists_query"}
+{"text": "give me my list", "intent": "lists_query"}
+{"text": "make a list for work", "intent": "lists_createoradd"}
+{"text": "please delete list titled kickball", "intent": "lists_remove"}
+{"text": "i don't want this list any more", "intent": "lists_remove"}
+{"text": "do i have anything on my to do list", "intent": "lists_query"}
+{"text": "what lists are currently available right now", "intent": "lists_query"}
+{"text": "delete the last line", "intent": "lists_remove"}
+{"text": "create a new list for school supplies", "intent": "lists_createoradd"}
+{"text": "delete call newspaper from my vacation list", "intent": "lists_remove"}
+{"text": "read out my shopping list for today", "intent": "lists_query"}
+{"text": "what is on the list for today", "intent": "lists_query"}
+{"text": "include an item to a list", "intent": "lists_createoradd"}
+{"text": "take grocery buying off of the list", "intent": "lists_remove"}
+{"text": "we're out of paint so take bathroom painting off the list", "intent": "lists_remove"}
+{"text": "remind me to order more soap", "intent": "lists_createoradd"}
+{"text": "open my list", "intent": "lists_query"}
+{"text": "remove last played song", "intent": "lists_remove"}
+{"text": "please add tom to my contact list", "intent": "email_addcontact"}
+{"text": "can you read me my lists", "intent": "lists_query"}
+{"text": "hey what are my lists", "intent": "lists_query"}
+{"text": "hey olly what are my lists", "intent": "lists_query"}
+{"text": "can you tell me what the items on my grocery list are", "intent": "lists_query"}
+{"text": "what is that on the list", "intent": "lists_query"}
+{"text": "tell me what's on my list", "intent": "lists_query"}
+{"text": "remove a list", "intent": "lists_remove"}
+{"text": "cancel the milk from the shopping list", "intent": "lists_remove"}
+{"text": "add milk to my grocery list", "intent": "lists_createoradd"}
+{"text": "remove the santana music list", "intent": "lists_remove"}
+{"text": "what is on this specific list", "intent": "lists_query"}
+{"text": "can i see my work lists", "intent": "lists_query"}
+{"text": "add this to a list", "intent": "lists_createoradd"}
+{"text": "please remove my to do list from today", "intent": "lists_remove"}
+{"text": "i don't want eggs", "intent": "lists_remove"}
+{"text": "list the available's", "intent": "lists_query"}
+{"text": "create a list of monthly groceries to be bought", "intent": "lists_createoradd"}
+{"text": "my work schedule", "intent": "calendar_query"}
+{"text": "my health planning", "intent": "lists_query"}
+{"text": "add pastries to the christmas list", "intent": "lists_createoradd"}
+{"text": "remove the list of things to do", "intent": "lists_remove"}
+{"text": "delete the old playlist and create new", "intent": "lists_createoradd"}
+{"text": "check list", "intent": "lists_query"}
+{"text": "how many items are on my to do list", "intent": "lists_query"}
+{"text": "check my list", "intent": "lists_query"}
+{"text": "can you forward an episode in the podcast", "intent": "play_podcasts"}
+{"text": "play next episode", "intent": "play_podcasts"}
+{"text": "locate my podcast", "intent": "play_podcasts"}
+{"text": "proceed to the next episode", "intent": "play_podcasts"}
+{"text": "play newest reason podcast", "intent": "play_podcasts"}
+{"text": "move to the next episode", "intent": "play_podcasts"}
+{"text": "play the seventh episode of the morning after", "intent": "play_podcasts"}
+{"text": "find and make a playlist of all the latest dancing tracks", "intent": "play_music"}
+{"text": "arrange and play all songs of eminem", "intent": "play_music"}
+{"text": "plays the podcast from the beginning", "intent": "play_podcasts"}
+{"text": "hey play that podcast i stopped last night", "intent": "play_podcasts"}
+{"text": "skip to next podcast", "intent": "play_podcasts"}
+{"text": "replay the following podcast", "intent": "play_podcasts"}
+{"text": "skip to the next podcast", "intent": "play_podcasts"}
+{"text": "i want to listen to m. c.'s podcast", "intent": "play_podcasts"}
+{"text": "favorite", "intent": "play_podcasts"}
+{"text": "go forward please", "intent": "play_podcasts"}
+{"text": "find podcast and play it", "intent": "play_podcasts"}
+{"text": "can you play my music file", "intent": "play_music"}
+{"text": "skip to the next episode", "intent": "play_podcasts"}
+{"text": "end this podcast start anew", "intent": "play_podcasts"}
+{"text": "listen to duncan trussel's latest podcast", "intent": "play_podcasts"}
+{"text": "play the last next episode", "intent": "play_podcasts"}
+{"text": "start podcast m. l. b. daily", "intent": "play_podcasts"}
+{"text": "show me the top rated podcasts", "intent": "play_podcasts"}
+{"text": "play episode of stuff you should know in queue", "intent": "play_podcasts"}
+{"text": "play classic songs", "intent": "play_music"}
+{"text": "play good mythical morning podcast", "intent": "play_podcasts"}
+{"text": "back one episode", "intent": "play_podcasts"}
+{"text": "rewind button", "intent": "play_podcasts"}
+{"text": "show me the last episode", "intent": "play_podcasts"}
+{"text": "olly play heavyweight podcast", "intent": "play_podcasts"}
+{"text": "play the podcast of barack obama saved in device", "intent": "play_podcasts"}
+{"text": "network podcast", "intent": "play_podcasts"}
+{"text": "much more clearer and subject oriented", "intent": "play_podcasts"}
+{"text": "short and simple", "intent": "play_podcasts"}
+{"text": "play the most current episode of levin", "intent": "play_podcasts"}
+{"text": "i want to hear this podcast", "intent": "play_podcasts"}
+{"text": "what new movies are played in cinemas this week", "intent": "recommendation_movies"}
+{"text": "are there dog shows going on near new york city", "intent": "recommendation_events"}
+{"text": "where is the nearest pub in the city", "intent": "recommendation_locations"}
+{"text": "what concerts are due nearby", "intent": "recommendation_events"}
+{"text": "what movies are being shown at the regal cinema", "intent": "recommendation_movies"}
+{"text": "what exhibits or shows are scheduled at the metropolitan theater", "intent": "recommendation_events"}
+{"text": "what events are happening near me", "intent": "recommendation_events"}
+{"text": "where should i go for mexican food in my area", "intent": "recommendation_locations"}
+{"text": "i need some sushi what's closest", "intent": "recommendation_locations"}
+{"text": "search for nearby chinese restaurants", "intent": "recommendation_locations"}
+{"text": "where is the food festival tonight", "intent": "recommendation_events"}
+{"text": "i'm looking for some dress shows can you find clothing stores within one mile", "intent": "recommendation_locations"}
+{"text": "where is the closest restaurant", "intent": "recommendation_locations"}
+{"text": "olly pinpoint me the location of the shop", "intent": "recommendation_locations"}
+{"text": "what new movies available today", "intent": "recommendation_movies"}
+{"text": "show me some food court nearest to my location", "intent": "recommendation_locations"}
+{"text": "any good bike shops in oxford", "intent": "recommendation_locations"}
+{"text": "best bar in local area", "intent": "recommendation_locations"}
+{"text": "tell me all local events", "intent": "recommendation_events"}
+{"text": "near by grocery", "intent": "recommendation_locations"}
+{"text": "which rom com movie can i watch in theaters around new york", "intent": "recommendation_movies"}
+{"text": "make a to do list while visiting the yellow stone national park", "intent": "recommendation_events"}
+{"text": "which things should i do when i visit the yellowstone national park", "intent": "recommendation_events"}
+{"text": "what's going on around me", "intent": "recommendation_events"}
+{"text": "theaters near to me", "intent": "recommendation_movies"}
+{"text": "which book fair events are taking place next week in washington d. c.", "intent": "recommendation_events"}
+{"text": "what is the nearest theater that plays the new vin diesel movie", "intent": "recommendation_movies"}
+{"text": "what events are going on in new york city", "intent": "recommendation_events"}
+{"text": "logan", "intent": "recommendation_movies"}
+{"text": "who sells the cheapest netbooks in south austin", "intent": "recommendation_locations"}
+{"text": "what's the best clothes store here", "intent": "recommendation_locations"}
+{"text": "find a shop that sells beer", "intent": "recommendation_locations"}
+{"text": "what movies are playing at theaters near me", "intent": "recommendation_movies"}
+{"text": "what are movies that are playing near me with high reviews", "intent": "recommendation_movies"}
+{"text": "movies with good rotten tomato ratings", "intent": "recommendation_movies"}
+{"text": "what activities are taking place in my area", "intent": "recommendation_events"}
+{"text": "which flags ride is the best", "intent": "recommendation_events"}
+{"text": "what's worth watching", "intent": "recommendation_movies"}
+{"text": "tell me about activities in my area this weekend", "intent": "recommendation_events"}
+{"text": "what's going on in la", "intent": "recommendation_events"}
+{"text": "what kind of shops are near my locality", "intent": "recommendation_locations"}
+{"text": "can you recommend a cheap restaurant in this area", "intent": "recommendation_locations"}
+{"text": "olly what are some restaurants near me", "intent": "recommendation_locations"}
+{"text": "where can i find the nearest irish pub in my area", "intent": "recommendation_locations"}
+{"text": "olly what bars are around me", "intent": "recommendation_locations"}
+{"text": "show me all the events happening in milan", "intent": "recommendation_events"}
+{"text": "tell me what's going on in my city", "intent": "recommendation_events"}
+{"text": "what is going on in la today", "intent": "recommendation_events"}
+{"text": "how many grocery stores are located in my neighborhood", "intent": "recommendation_locations"}
+{"text": "ask a restaurant in my area", "intent": "recommendation_locations"}
+{"text": "i'm starving what's good to eat in cincinnati", "intent": "recommendation_locations"}
+{"text": "olly where can i got to grab some drinks in west chester", "intent": "recommendation_locations"}
+{"text": "today's local events", "intent": "recommendation_events"}
+{"text": "list all the nearby shops", "intent": "recommendation_locations"}
+{"text": "can you recommend any pub in milligrams road", "intent": "recommendation_locations"}
+{"text": "what's going on around the neighborhood", "intent": "recommendation_events"}
+{"text": "i need a place that will deliver pizza to me in benton are", "intent": "recommendation_locations"}
+{"text": "is there any chinese places in benton are", "intent": "recommendation_locations"}
+{"text": "please search for events in my location", "intent": "recommendation_events"}
+{"text": "hey olly i want to get trains to manchester on wednesday", "intent": "transport_ticket"}
+{"text": "when's the next train to cornwall", "intent": "transport_query"}
+{"text": "what's the best way to france", "intent": "transport_query"}
+{"text": "i am going to chinatown in half an hour book an uber for me", "intent": "transport_taxi"}
+{"text": "olly book a ticket to paris on eurostar at five p. m. this friday", "intent": "transport_ticket"}
+{"text": "book my chair class a. c. train ticket from manhattan to new york", "intent": "transport_ticket"}
+{"text": "how is the traffic situation in houston street", "intent": "transport_traffic"}
+{"text": "call me an uber for right now", "intent": "transport_taxi"}
+{"text": "is there more traffic in canal street", "intent": "transport_traffic"}
+{"text": "how much traffic is there right now in bowery street", "intent": "transport_traffic"}
+{"text": "send an uber to me right now", "intent": "transport_taxi"}
+{"text": "where is the train station", "intent": "transport_query"}
+{"text": "could you please have uber be at my house in fifteen minutes", "intent": "transport_taxi"}
+{"text": "i need a taxi to take me to the airport please", "intent": "transport_taxi"}
+{"text": "book me a plane ticket", "intent": "transport_ticket"}
+{"text": "look for a taxi to go home", "intent": "transport_taxi"}
+{"text": "book uber from my home", "intent": "transport_taxi"}
+{"text": "can you please let me know the next four scheduled trains to chicago", "intent": "transport_query"}
+{"text": "how is the traffic in milligrams road", "intent": "transport_traffic"}
+{"text": "how is traffic", "intent": "transport_traffic"}
+{"text": "get me an amtrak ticket to boston for next thursday the later the better", "intent": "transport_query"}
+{"text": "what is the schedule time of punjab mail to reach gwalior", "intent": "transport_query"}
+{"text": "when is the next train to b. street", "intent": "transport_query"}
+{"text": "lets get a taxi", "intent": "transport_taxi"}
+{"text": "direct me towards nearest railway station", "intent": "transport_query"}
+{"text": "train time from brooklyn to queens", "intent": "transport_query"}
+{"text": "search for two tickets on tuesday's train to paris", "intent": "transport_ticket"}
+{"text": "what is the condition of traffic from work to home", "intent": "transport_traffic"}
+{"text": "tell me the traffic condition from here to home", "intent": "transport_traffic"}
+{"text": "reserve a taxi", "intent": "transport_taxi"}
+{"text": "coach and fare", "intent": "transport_ticket"}
+{"text": "in delhi traffic level too high", "intent": "transport_traffic"}
+{"text": "book a taxi to the airport for tomorrow morning", "intent": "transport_taxi"}
+{"text": "i would like to know the traffic condition", "intent": "transport_traffic"}
+{"text": "book my nearest available taxi", "intent": "transport_taxi"}
+{"text": "how do i get to brighton", "intent": "transport_query"}
+{"text": "get me an uber", "intent": "transport_taxi"}
+{"text": "book a taxi", "intent": "transport_taxi"}
+{"text": "repurchase last train ticket to phillyx", "intent": "transport_ticket"}
+{"text": "buy me today train ticket to city leeds", "intent": "transport_ticket"}
+{"text": "directions to nearest apple store", "intent": "transport_query"}
+{"text": "give me the idea of current traffic condition", "intent": "transport_traffic"}
+{"text": "what are the train times to travel from new york city to poughkeepsie", "intent": "transport_query"}
+{"text": "how do i get to poughkeepsie from new york city", "intent": "transport_query"}
+{"text": "how is the traffic from home to work", "intent": "transport_traffic"}
+{"text": "catch a ride", "intent": "transport_taxi"}
+{"text": "what are the train times on the twenty third to clarksville", "intent": "transport_query"}
+{"text": "purchase train ticket", "intent": "transport_ticket"}
+{"text": "need a taxi tomorrow at eight in the morning", "intent": "transport_taxi"}
+{"text": "book ticket to depart in the morning", "intent": "transport_ticket"}
+{"text": "find an uber driver available for tonight after ten p. m.", "intent": "transport_taxi"}
+{"text": "what time does the train leave for chicago", "intent": "transport_query"}
+{"text": "can you book me a train ticket to boston for next tuesday", "intent": "transport_ticket"}
+{"text": "what time does the train leave philadelphia", "intent": "transport_query"}
+{"text": "when is the next septa train to philadelphia", "intent": "transport_query"}
+{"text": "get me the number for local taxi service", "intent": "transport_taxi"}
+{"text": "give me directions for the place", "intent": "transport_query"}
+{"text": "directions to disney world", "intent": "transport_query"}
+{"text": "i need to get to location call a cab", "intent": "transport_taxi"}
+{"text": "i'd like a listing of all train ticket prices for this location please", "intent": "transport_query"}
+{"text": "i need to go to lyon book a train ticket", "intent": "transport_ticket"}
+{"text": "what are the train times from san francisco to new york", "intent": "transport_query"}
+{"text": "olly please purchase me a train ticket to atlanta", "intent": "transport_ticket"}
+{"text": "how much for a train ticket", "intent": "transport_query"}
+{"text": "please send me info on how to go about purchasing a train ticket to new york", "intent": "transport_query"}
+{"text": "can you give me train times for ann arbor", "intent": "transport_query"}
+{"text": "book me a train ticket to chicago for tomorrow morning before ten", "intent": "transport_ticket"}
+{"text": "i want to go to bank of america give me directions", "intent": "transport_query"}
+{"text": "please order one train ticket to los angeles", "intent": "transport_ticket"}
+{"text": "i need a taxi at eight tomorrow morning to take me to work", "intent": "transport_taxi"}
+{"text": "current traffic", "intent": "transport_traffic"}
+{"text": "what are the train times for", "intent": "transport_query"}
+{"text": "could you please check the traffic to our home", "intent": "transport_traffic"}
+{"text": "is traffic heavy", "intent": "transport_traffic"}
+{"text": "buy me a ticket to take the train to atlanta", "intent": "transport_ticket"}
+{"text": "how much traffic does atlanta georgia usually have", "intent": "transport_traffic"}
+{"text": "book train ticket for this time", "intent": "transport_ticket"}
+{"text": "set up uber", "intent": "transport_taxi"}
+{"text": "find me a ride to the mall of america please", "intent": "transport_taxi"}
+{"text": "call a taxi to pick me up right now", "intent": "transport_taxi"}
+{"text": "are there any traffic issues", "intent": "transport_traffic"}
+{"text": "what is the route to the closest mcdonalds", "intent": "transport_query"}
+{"text": "what street do i take to get to downtown", "intent": "transport_query"}
+{"text": "i need to buy a train ticket", "intent": "transport_ticket"}
+{"text": "book a train ticket to", "intent": "transport_ticket"}
+{"text": "how much is a train ticket to san fransisco", "intent": "transport_query"}
+{"text": "request a taxi from udrive service", "intent": "transport_taxi"}
+{"text": "what is the traffic this morning", "intent": "transport_traffic"}
+{"text": "what is the traffic now", "intent": "transport_traffic"}
+{"text": "how is the traffic near me", "intent": "transport_traffic"}
+{"text": "what is current traffic in ohio", "intent": "transport_traffic"}
+{"text": "list all train time to ny", "intent": "transport_query"}
+{"text": "show all train and time to ny", "intent": "transport_query"}
+{"text": "get me a train ticket to chicago today", "intent": "transport_ticket"}
+{"text": "what is the quickest way to grand central", "intent": "transport_query"}
+{"text": "open irctc application and go to book ticket", "intent": "transport_ticket"}
+{"text": "book for me a train ticket to washingdon d. c.", "intent": "transport_ticket"}
+{"text": "book a taxi for pickup at my current location in one hour's time", "intent": "transport_taxi"}
+{"text": "which route has less traffic today", "intent": "transport_traffic"}
+{"text": "book my train ticket to new york", "intent": "transport_ticket"}
+{"text": "get me a taxi to take me to the airport on friday at five thirty am", "intent": "transport_taxi"}
+{"text": "get me a ride on the commuter train from nj to ny", "intent": "transport_ticket"}
+{"text": "could you list out the list of trains heading to chester the day after", "intent": "transport_query"}
+{"text": "is the road in some particular area wide or narrow", "intent": "transport_traffic"}
+{"text": "reserve a seat for me on the train march twentieth", "intent": "transport_ticket"}
+{"text": "please let me know the time of train northern rail", "intent": "transport_query"}
+{"text": "please book the next taxi", "intent": "transport_taxi"}
+{"text": "open the uber app and get me a car please", "intent": "transport_taxi"}
+{"text": "hey what time can i catch the nearest train to me", "intent": "transport_query"}
+{"text": "find a definition", "intent": "qa_definition"}
+{"text": "who is president of poland", "intent": "qa_factoid"}
+{"text": "what currency does croatia use", "intent": "qa_currency"}
+{"text": "how tall is a giraffe", "intent": "qa_factoid"}
+{"text": "in what scenario would you use word inconvenience", "intent": "qa_definition"}
+{"text": "calculate the resistance of this resistor", "intent": "qa_factoid"}
+{"text": "google", "intent": "qa_maths"}
+{"text": "browsing centers", "intent": "qa_maths"}
+{"text": "tell me the brief definition of evacuation", "intent": "qa_definition"}
+{"text": "do you think time travel is possible", "intent": "general_quirky"}
+{"text": "what age is britney spears", "intent": "qa_factoid"}
+{"text": "email friend", "intent": "email_sendemail"}
+{"text": "explain to me about what different countries are represented in the book of revelation", "intent": "general_quirky"}
+{"text": "what is three times seven", "intent": "qa_maths"}
+{"text": "what should i cook tonight", "intent": "general_quirky"}
+{"text": "tell me what happens when we die", "intent": "general_quirky"}
+{"text": "what state is david lynch from", "intent": "qa_factoid"}
+{"text": "set up a date for just you and me", "intent": "general_quirky"}
+{"text": "what is the square root of forty two", "intent": "qa_maths"}
+{"text": "tell me why bill bur is a better comedian than iliza schleshinger", "intent": "qa_factoid"}
+{"text": "tell me tom hanks middle name", "intent": "qa_factoid"}
+{"text": "how to spell the word giraffe", "intent": "qa_definition"}
+{"text": "can you able to say the word demonetisation", "intent": "qa_definition"}
+{"text": "which was longest buildings in the world", "intent": "qa_factoid"}
+{"text": "do you hear songs of arrahman music", "intent": "music_query"}
+{"text": "schedule a meeting with my colleague", "intent": "calendar_set"}
+{"text": "actor who acts a role", "intent": "qa_definition"}
+{"text": "please give me information next movie of aamir khan", "intent": "qa_factoid"}
+{"text": "none", "intent": "qa_factoid"}
+{"text": "can you lie", "intent": "general_quirky"}
+{"text": "what is hurricane", "intent": "qa_definition"}
+{"text": "google the word", "intent": "qa_definition"}
+{"text": "calculate distance from boston to new york", "intent": "qa_factoid"}
+{"text": "solve the calculation", "intent": "qa_maths"}
+{"text": "what is the population of los angeles", "intent": "qa_factoid"}
+{"text": "what is your mother language", "intent": "general_quirky"}
+{"text": "how old is jennifer lopez", "intent": "qa_factoid"}
+{"text": "sum up all the things for me i could do to make myself happier", "intent": "general_quirky"}
+{"text": "if there were ten easy steps to make myself rich what would they be", "intent": "general_quirky"}
+{"text": "largest animal", "intent": "qa_factoid"}
+{"text": "tallest building", "intent": "qa_factoid"}
+{"text": "where is justin bieber's home base", "intent": "qa_factoid"}
+{"text": "what is my location", "intent": "general_quirky"}
+{"text": "with all of the information you can gather on the internet could you please provide me with the best probable explanation of who killed president kennedy", "intent": "qa_factoid"}
+{"text": "i would like my to write original romantic messages for my wife", "intent": "general_quirky"}
+{"text": "tell me the story of ramanujan and his mathematical journey", "intent": "qa_factoid"}
+{"text": "the following question asks you to analyze teacher goals and actions intended", "intent": "qa_factoid"}
+{"text": "who are the greatest hip hop artists", "intent": "qa_factoid"}
+{"text": "what does hypocrisy mean", "intent": "qa_definition"}
+{"text": "what does the word hypocrisy mean", "intent": "qa_definition"}
+{"text": "answer this question what's the first boss in super mario brothers", "intent": "general_quirky"}
+{"text": "use in a sentence", "intent": "qa_definition"}
+{"text": "what is the answer to two plus two", "intent": "qa_maths"}
+{"text": "define swerving", "intent": "qa_definition"}
+{"text": "when defining words give thesaurus and use in a sentence to make it clearer", "intent": "general_quirky"}
+{"text": "who are the top five all time n. h. l. goal scorers", "intent": "general_quirky"}
+{"text": "when was benjamin franklin born", "intent": "qa_factoid"}
+{"text": "who is the governor of new york", "intent": "qa_factoid"}
+{"text": "what is the definition of pda", "intent": "qa_definition"}
+{"text": "what is trump's approval rating", "intent": "qa_factoid"}
+{"text": "can you tell me how to get the answer to this", "intent": "general_quirky"}
+{"text": "solve math issue", "intent": "qa_maths"}
+{"text": "is there life on other planets", "intent": "general_quirky"}
+{"text": "what is your favorite color", "intent": "general_quirky"}
+{"text": "what do you think of the three laws of robotics", "intent": "general_quirky"}
+{"text": "tell me the lucky color of today", "intent": "general_quirky"}
+{"text": "read a poem for me", "intent": "general_quirky"}
+{"text": "is there a correlation between the weather in beijing and nasdaq prices over the last week", "intent": "general_quirky"}
+{"text": "is tom cruise an only child", "intent": "qa_factoid"}
+{"text": "please search for this word", "intent": "qa_definition"}
+{"text": "why is the sky blue", "intent": "qa_factoid"}
+{"text": "what is twenty four times twenty four", "intent": "qa_maths"}
+{"text": "how long is an earth day", "intent": "qa_factoid"}
+{"text": "i hope we could have lunch together", "intent": "general_quirky"}
+{"text": "who was in the beatles", "intent": "qa_factoid"}
+{"text": "will the world come to an end when", "intent": "general_quirky"}
+{"text": "what does tense mean", "intent": "qa_definition"}
+{"text": "where is my girl friend right now", "intent": "general_quirky"}
+{"text": "look up the definition to ambulance", "intent": "qa_definition"}
+{"text": "are jello shots calorie free", "intent": "qa_factoid"}
+{"text": "can you tell me the cheapest place to get ground beef", "intent": "recommendation_locations"}
+{"text": "what does potato mean", "intent": "qa_definition"}
+{"text": "tell me an interesting fact about this", "intent": "general_quirky"}
+{"text": "when is the next touring", "intent": "general_quirky"}
+{"text": "what is the exchange rate between the dollar and the euro currently", "intent": "qa_currency"}
+{"text": "define framework", "intent": "qa_definition"}
+{"text": "describe a potato", "intent": "qa_definition"}
+{"text": "how many times has adel gone diamond", "intent": "qa_factoid"}
+{"text": "tell me the most strange thing happening in the world today", "intent": "general_quirky"}
+{"text": "tell me time it is", "intent": "datetime_query"}
+{"text": "how do you define textual", "intent": "qa_definition"}
+{"text": "i want to take a trip to switzerland for free can you take me there", "intent": "general_quirky"}
+{"text": "what is the yen us dollar exchange rate", "intent": "qa_currency"}
+{"text": "how many miles in five kilometers", "intent": "qa_maths"}
+{"text": "how old is angelina jolie", "intent": "qa_factoid"}
+{"text": "where is stockton california", "intent": "qa_factoid"}
+{"text": "what is barack obama doing right now", "intent": "qa_factoid"}
+{"text": "what is a cell tower", "intent": "qa_definition"}
+{"text": "what is s. d. in francs", "intent": "qa_currency"}
+{"text": "how many miles is new york city from los angeles", "intent": "qa_factoid"}
+{"text": "what is the exchange rate of u. s. d. to cad", "intent": "qa_currency"}
+{"text": "what do you know about the statue of liberty", "intent": "qa_definition"}
+{"text": "what's the exchange rates between u. s. a. and china", "intent": "qa_currency"}
+{"text": "find me info on", "intent": "qa_definition"}
+{"text": "what's the average elevation of the united states", "intent": "qa_factoid"}
+{"text": "what is the exchange rate between us and france", "intent": "qa_currency"}
+{"text": "how many people live in san francisco", "intent": "qa_factoid"}
+{"text": "siri what is one american dollar in japanese yen", "intent": "qa_currency"}
+{"text": "what year was bill pullman born", "intent": "qa_factoid"}
+{"text": "tell me about morel mushrooms", "intent": "qa_definition"}
+{"text": "stock prices at walmart", "intent": "qa_stock"}
+{"text": "which religion is most true", "intent": "general_quirky"}
+{"text": "how many miles is it between illinois and louisiana", "intent": "qa_factoid"}
+{"text": "how old is tom hanks", "intent": "qa_factoid"}
+{"text": "has sally fields ever won an academy award", "intent": "qa_factoid"}
+{"text": "tell me the exchange rate for the yen", "intent": "qa_currency"}
+{"text": "how much is us dollar against rupee", "intent": "qa_currency"}
+{"text": "please show me the exchange rate between the dollar and the yen", "intent": "qa_currency"}
+{"text": "what is the definition of a home run", "intent": "qa_definition"}
+{"text": "how old is barack obaba", "intent": "qa_factoid"}
+{"text": "i need to keep two toddlers busy tell me what to do", "intent": "general_quirky"}
+{"text": "can you give me the exchange rate for dollar in rupees", "intent": "qa_factoid"}
+{"text": "tell me about the solar powered garden stakes", "intent": "qa_definition"}
+{"text": "what is the biggest city in new hampshire", "intent": "qa_factoid"}
+{"text": "what's a description of a virtual reality headset", "intent": "qa_definition"}
+{"text": "do i have any new tinder matches", "intent": "calendar_query"}
+{"text": "what does a banana look like", "intent": "qa_definition"}
+{"text": "who is donald trump", "intent": "qa_factoid"}
+{"text": "where is denmark", "intent": "qa_factoid"}
+{"text": "what is a fjord", "intent": "qa_factoid"}
+{"text": "when was dolly parton born", "intent": "qa_factoid"}
+{"text": "what does tweet mean", "intent": "qa_definition"}
+{"text": "where is north dakota", "intent": "qa_factoid"}
+{"text": "what does triumph mean", "intent": "qa_definition"}
+{"text": "what us state is farthest north", "intent": "qa_factoid"}
+{"text": "where is stonehenge", "intent": "qa_factoid"}
+{"text": "i need the stock price for amazon", "intent": "qa_stock"}
+{"text": "what is the rate of inr", "intent": "qa_currency"}
+{"text": "what is burmuda tiangle", "intent": "qa_factoid"}
+{"text": "what is the exchange rate for philippine pesos", "intent": "qa_currency"}
+{"text": "what is the current stock rate of facebook", "intent": "qa_stock"}
+{"text": "show bio of rihana", "intent": "qa_factoid"}
+{"text": "euro to u. s. d.", "intent": "qa_currency"}
+{"text": "could you please give me the birthday of mahatma gandhiji", "intent": "qa_factoid"}
+{"text": "what type of pant is a culotte", "intent": "qa_factoid"}
+{"text": "try out in wikipedia", "intent": "qa_definition"}
+{"text": "olly is a dollar worth more or less in brazil", "intent": "qa_currency"}
+{"text": "what does the shirt look like", "intent": "qa_definition"}
+{"text": "ask my adviser", "intent": "qa_stock"}
+{"text": "what's the dow jones at today", "intent": "qa_stock"}
+{"text": "please tell me when i can become rich if i invested in dow stocks today and what will be the return after five years", "intent": "qa_stock"}
+{"text": "what year was elvis born", "intent": "qa_factoid"}
+{"text": "find the exact location of the places", "intent": "recommendation_locations"}
+{"text": "how many inches make one feet", "intent": "qa_maths"}
+{"text": "how much is the euro versus the canadian dollar", "intent": "qa_currency"}
+{"text": "list top five movies of emma watson", "intent": "qa_factoid"}
+{"text": "what's the exchange rate between the us dollar and the euro", "intent": "qa_currency"}
+{"text": "what is six minus four", "intent": "qa_maths"}
+{"text": "tell me one euro equals dollars", "intent": "qa_currency"}
+{"text": "how big is england", "intent": "qa_factoid"}
+{"text": "tell me about new york", "intent": "qa_factoid"}
+{"text": "show various plants in earth", "intent": "qa_factoid"}
+{"text": "how is coca-cola stock doing today", "intent": "qa_stock"}
+{"text": "who is the wife of obama", "intent": "qa_factoid"}
+{"text": "today's closing price for google", "intent": "qa_stock"}
+{"text": "mention the stock price of hdfc", "intent": "qa_stock"}
+{"text": "what does hypothesis mean", "intent": "qa_definition"}
+{"text": "when did the statue of liberty made", "intent": "qa_factoid"}
+{"text": "at what age michael phelps got married", "intent": "qa_factoid"}
+{"text": "who is arnold schwarzenegger", "intent": "qa_factoid"}
+{"text": "what is the definition of inchoate", "intent": "qa_definition"}
+{"text": "how tall is the empire state building", "intent": "qa_factoid"}
+{"text": "what is the exchange rate between u. s. d. and inr", "intent": "qa_currency"}
+{"text": "describe the current state of politics", "intent": "qa_factoid"}
+{"text": "when was justin bieber born", "intent": "qa_factoid"}
+{"text": "define yourself in one word", "intent": "general_quirky"}
+{"text": "where is the nearest italian restaurant", "intent": "recommendation_locations"}
+{"text": "can you tell me what haggis looks like", "intent": "qa_definition"}
+{"text": "is pink recording a new album", "intent": "qa_factoid"}
+{"text": "definition for object name", "intent": "qa_definition"}
+{"text": "how would the volkswagen golf car look like", "intent": "qa_definition"}
+{"text": "features of ipad air", "intent": "general_quirky"}
+{"text": "tell me distance between sun and moon", "intent": "qa_factoid"}
+{"text": "find world meaning in dictionary", "intent": "qa_definition"}
+{"text": "which is the best smartphone in two thousand and seventeen", "intent": "qa_factoid"}
+{"text": "exchange rate i will get with foreign currency", "intent": "qa_currency"}
+{"text": "get me details of this person", "intent": "general_quirky"}
+{"text": "please tell few details about this person", "intent": "general_quirky"}
+{"text": "what is the most concern issue in u. s. a. today and what can be done to deal with it effectively", "intent": "general_quirky"}
+{"text": "who was the twenty fifth president of the united states of america", "intent": "qa_factoid"}
+{"text": "tell me how to go bali without airplane with lowest cost option time doesn't matter i have two hundred days travel time and only dollars to spend", "intent": "general_quirky"}
+{"text": "give me the description of a laptop circuit", "intent": "qa_definition"}
+{"text": "when does iphone stock usually drop", "intent": "qa_stock"}
+{"text": "explain", "intent": "qa_definition"}
+{"text": "explain to me how gravity works", "intent": "qa_factoid"}
+{"text": "when did beyonce and jay z. get married", "intent": "qa_factoid"}
+{"text": "exchange rates between dollar and euro", "intent": "qa_currency"}
+{"text": "can you tell me what hypertrophy means", "intent": "qa_definition"}
+{"text": "stock company name", "intent": "qa_stock"}
+{"text": "i would like it if my robot could do my work for me", "intent": "general_quirky"}
+{"text": "give me the description of laptop circuit", "intent": "qa_definition"}
+{"text": "define xy", "intent": "qa_definition"}
+{"text": "give me the opening stock price of apple", "intent": "qa_stock"}
+{"text": "where can i get organic wheat", "intent": "recommendation_locations"}
+{"text": "stock please", "intent": "qa_stock"}
+{"text": "change dollar to rupees rates", "intent": "qa_currency"}
+{"text": "dollar rupees exchange rate", "intent": "qa_currency"}
+{"text": "what is the factor that let modi win the election", "intent": "general_quirky"}
+{"text": "earthquake prediction", "intent": "general_quirky"}
+{"text": "ok google what's the easiest and quickest way to cook a turkey", "intent": "cooking_query"}
+{"text": "what kind of implement is a broiler and how do i use it", "intent": "general_quirky"}
+{"text": "define broiler for me", "intent": "qa_definition"}
+{"text": "where is statue of liberty", "intent": "qa_factoid"}
+{"text": "describe to me what a ball looks like", "intent": "qa_definition"}
+{"text": "alexa give me everything you know about bob dean", "intent": "qa_factoid"}
+{"text": "tell me amd stock prices", "intent": "qa_stock"}
+{"text": "what are amd stock prices", "intent": "qa_stock"}
+{"text": "what is the stock value of google", "intent": "qa_stock"}
+{"text": "you were bring an new schemes", "intent": "general_quirky"}
+{"text": "convert one pound to us dollar", "intent": "qa_currency"}
+{"text": "high stock price", "intent": "qa_stock"}
+{"text": "how many mega pixel is listed in the description of the canon", "intent": "qa_factoid"}
+{"text": "how did paris hilton become famous", "intent": "qa_factoid"}
+{"text": "what is the answer to two times three", "intent": "qa_maths"}
+{"text": "how much is twelve divided by four", "intent": "qa_maths"}
+{"text": "what is julia roberts natural hair color", "intent": "qa_factoid"}
+{"text": "if i have five u. s. d. how much is that in aud", "intent": "qa_currency"}
+{"text": "define the moon for me", "intent": "qa_definition"}
+{"text": "how many rivers are there in the world", "intent": "qa_factoid"}
+{"text": "find me some celebrities that are capricorns", "intent": "qa_factoid"}
+{"text": "if it is a consumer good then what is the customer feedback", "intent": "general_quirky"}
+{"text": "how much is indian rupee going against u. s. dollar", "intent": "qa_currency"}
+{"text": "could you describe that object please", "intent": "qa_definition"}
+{"text": "which was the first satellite to be launched by nasa", "intent": "qa_factoid"}
+{"text": "please describe an elephant to me", "intent": "qa_definition"}
+{"text": "what's the us dollar rate today", "intent": "qa_currency"}
+{"text": "how long has princess kate been pregnant", "intent": "qa_factoid"}
+{"text": "what's the stock price for tesco", "intent": "qa_stock"}
+{"text": "i would like it to easily keep an inventory and tell me when i'm running low on something", "intent": "general_quirky"}
+{"text": "what's trump been on about this week", "intent": "qa_factoid"}
+{"text": "what is the definition of marinara", "intent": "qa_definition"}
+{"text": "how people are thinking in such a manner that they can hide everything from god", "intent": "general_quirky"}
+{"text": "currency exchange rates", "intent": "qa_currency"}
+{"text": "what is a by", "intent": "qa_definition"}
+{"text": "how old is christie brinkley", "intent": "qa_factoid"}
+{"text": "tell me how the world began", "intent": "general_quirky"}
+{"text": "tell me the exchange rate of ten dollar to euro", "intent": "qa_currency"}
+{"text": "what is computer", "intent": "qa_definition"}
+{"text": "which is the smallest island in the world", "intent": "qa_factoid"}
+{"text": "how big is japan", "intent": "qa_factoid"}
+{"text": "how far is it from new york to japan", "intent": "transport_query"}
+{"text": "can you tell me what movies are playing at the movies tonight", "intent": "recommendation_movies"}
+{"text": "olly what is the definition of the word snafu", "intent": "qa_definition"}
+{"text": "olly what is the exchange rate between the us dollar and the aus dollar", "intent": "qa_currency"}
+{"text": "what apple trading at", "intent": "qa_stock"}
+{"text": "hey olly what is the definition of passive", "intent": "qa_definition"}
+{"text": "how old was albert einstein when he came up with relativity theory", "intent": "qa_factoid"}
+{"text": "calculate a close integral of exponential function from zero to five", "intent": "qa_factoid"}
+{"text": "tell me how brexit is going to affect e. u. citizens in the long and mid terms", "intent": "qa_factoid"}
+{"text": "please look up exchange between us and mexico", "intent": "qa_currency"}
+{"text": "olly find a description about a samsung t. v.", "intent": "qa_definition"}
+{"text": "what's the exchange rate for samsung", "intent": "qa_currency"}
+{"text": "how far away is", "intent": "qa_factoid"}
+{"text": "what is this thing", "intent": "qa_definition"}
+{"text": "what is i. b. m. stock at", "intent": "qa_stock"}
+{"text": "what trending on twitter", "intent": "social_query"}
+{"text": "what was the last thing my mom said", "intent": "social_query"}
+{"text": "get me updates from kenny's facebook from the weekend", "intent": "social_query"}
+{"text": "find me new comments from my facebook", "intent": "social_query"}
+{"text": "how many likes does my last instagram photo have", "intent": "social_query"}
+{"text": "read me the last tweet from the washington post", "intent": "social_query"}
+{"text": "post new status on facebook time to celebrate", "intent": "social_post"}
+{"text": "my facebook update in every three hour should be available", "intent": "social_query"}
+{"text": "put that on facebook", "intent": "social_post"}
+{"text": "this article is super cool can you share the link to facebook for me", "intent": "social_post"}
+{"text": "broadcast a video in youtube", "intent": "social_post"}
+{"text": "facebook status busy day", "intent": "social_post"}
+{"text": "please post to jeff", "intent": "social_post"}
+{"text": "please submit status to facebook", "intent": "social_post"}
+{"text": "show me a list of places where my relatives have been based on their photos", "intent": "social_query"}
+{"text": "latest news feed from facebook", "intent": "social_query"}
+{"text": "give me details of my twitter handle profile including the total number of followers", "intent": "social_query"}
+{"text": "nice can you post this to my facebook", "intent": "social_post"}
+{"text": "can you tell me what happened to my social media", "intent": "social_query"}
+{"text": "what is the latest from my feed", "intent": "social_query"}
+{"text": "please inform me of any new status updates", "intent": "social_query"}
+{"text": "trending social media", "intent": "social_query"}
+{"text": "new tweet", "intent": "social_post"}
+{"text": "bring up facebook and wish a happy birthday to the country u. s. a.", "intent": "social_post"}
+{"text": "i'm unhappy with tesco please help me", "intent": "social_post"}
+{"text": "can you send a tweet to lif saying that their app crashed", "intent": "social_post"}
+{"text": "post the following as a status on facebook", "intent": "social_post"}
+{"text": "please post a status on twitter say", "intent": "social_post"}
+{"text": "please post this picture to my facebook", "intent": "social_post"}
+{"text": "tweet lfi and let them know my app crashed", "intent": "social_post"}
+{"text": "tell my facebook group that i've arrived", "intent": "social_post"}
+{"text": "please make a complaint to levis", "intent": "social_post"}
+{"text": "tell them that their lines were too long", "intent": "social_post"}
+{"text": "i need a manger", "intent": "general_quirky"}
+{"text": "send this message to at microsoft on twitter", "intent": "social_post"}
+{"text": "post pic on my phone on facebook alexa", "intent": "social_post"}
+{"text": "tweet a complaint to old navy website", "intent": "social_post"}
+{"text": "send tweet to united airlines i'm angry you lost my bags", "intent": "social_post"}
+{"text": "i had a horrible service at olive garden i need to tweet them", "intent": "social_post"}
+{"text": "send complaint through twitter consumer service", "intent": "social_post"}
+{"text": "can you tweet a complaint to the furniture store customer service", "intent": "social_post"}
+{"text": "tell comcast i am still on hold", "intent": "social_post"}
+{"text": "write a complaint to alzacz for the tablet i bought today", "intent": "social_post"}
+{"text": "let national grid know the power is out again", "intent": "social_post"}
+{"text": "contact amazon customer service via twitter", "intent": "social_post"}
+{"text": "please update me on my social media accounts", "intent": "social_query"}
+{"text": "tweet complaint to samsung", "intent": "social_post"}
+{"text": "please make a tweet to dell company about the faulty service of laptop", "intent": "social_post"}
+{"text": "tweet walmart and tell them their customer service is horrible", "intent": "social_post"}
+{"text": "olly send a tweet to meijer tell them that they have the worst customer service", "intent": "social_post"}
+{"text": "customer service complaint tweet the following", "intent": "social_post"}
+{"text": "did mark post anything new on facebook", "intent": "social_query"}
+{"text": "send a tweet to dominoes about bad delivery", "intent": "social_post"}
+{"text": "remind me to tweet at this company", "intent": "calendar_set"}
+{"text": "post to facebook aww i'm sick", "intent": "social_post"}
+{"text": "post to tumblr i'm having fun", "intent": "social_post"}
+{"text": "address the situation", "intent": "general_quirky"}
+{"text": "tweet complaint to burger king", "intent": "social_post"}
+{"text": "olly send a tweet to company", "intent": "social_post"}
+{"text": "tweet a complaint about my refrigerator to l. g.", "intent": "social_post"}
+{"text": "open gallery post video name", "intent": "social_post"}
+{"text": "post to twitter got a hectic day ahead", "intent": "social_post"}
+{"text": "tweet customer service not good for liter per gram service in my twitter account", "intent": "social_post"}
+{"text": "tweet complaint", "intent": "social_post"}
+{"text": "what are the latest photos on my instagram account", "intent": "social_query"}
+{"text": "ok google tweet the service at moe's diner is terrible", "intent": "social_post"}
+{"text": "tweet for me the complaint about drainage choke up", "intent": "social_post"}
+{"text": "social info", "intent": "social_query"}
+{"text": "tweet consumer service that i am very disappointed with my recent interaction", "intent": "social_post"}
+{"text": "i want to post a status on twitter", "intent": "social_post"}
+{"text": "when did i get an email from john smith about car accident", "intent": "email_query"}
+{"text": "let me know if i have new emails", "intent": "email_query"}
+{"text": "send email to emilia saying i will be late please don't wait with dinner", "intent": "email_sendemail"}
+{"text": "is there any email from emilia", "intent": "email_query"}
+{"text": "can you send an email to chelsea please", "intent": "email_sendemail"}
+{"text": "check my inbox", "intent": "email_query"}
+{"text": "email david about the meeting tomorrow david can we have the meeting in the afternoon", "intent": "email_sendemail"}
+{"text": "olly i would like to know about jane's party", "intent": "general_quirky"}
+{"text": "open my most recent email and reply", "intent": "email_sendemail"}
+{"text": "send this content via email", "intent": "email_sendemail"}
+{"text": "send an email to mom subject weather body what is the weather like there this week", "intent": "email_sendemail"}
+{"text": "check emails for unread emails from mom", "intent": "email_query"}
+{"text": "please give me details of allen from my contact", "intent": "email_querycontact"}
+{"text": "is there a contact named allen in my list", "intent": "email_querycontact"}
+{"text": "send happy new year to john at gmail dot com", "intent": "email_sendemail"}
+{"text": "what is john's last name", "intent": "email_querycontact"}
+{"text": "send a reply to my friend for his question", "intent": "email_sendemail"}
+{"text": "check emails for last two hours", "intent": "email_query"}
+{"text": "check emails for last twelve hours", "intent": "email_query"}
+{"text": "alexa add erosser at hotmail dot com as a new contact for emily rosser", "intent": "email_addcontact"}
+{"text": "let me know if there are any new emails from ebay", "intent": "email_query"}
+{"text": "email the following message to this contact please", "intent": "email_sendemail"}
+{"text": "check and see if i've received any emails from eddie richards having to do with budgets", "intent": "email_query"}
+{"text": "save this email in contact", "intent": "email_addcontact"}
+{"text": "send ashmit his latest tech topics available", "intent": "email_sendemail"}
+{"text": "let me know when casey emails me", "intent": "email_query"}
+{"text": "let me know what's accumulated in my inbox since three p. m.", "intent": "email_query"}
+{"text": "can you send email to my friend rohit which says i am busy tomorrow", "intent": "email_sendemail"}
+{"text": "search matthews deadlines", "intent": "email_query"}
+{"text": "hey start an email to coworker", "intent": "email_sendemail"}
+{"text": "open new email to this coworker at this email", "intent": "email_sendemail"}
+{"text": "please refresh my gmail inbox", "intent": "email_query"}
+{"text": "send a hi to", "intent": "email_sendemail"}
+{"text": "show latest email from mark", "intent": "email_query"}
+{"text": "send an email to my manager", "intent": "email_sendemail"}
+{"text": "display latest emails olly", "intent": "email_query"}
+{"text": "email george brown", "intent": "email_sendemail"}
+{"text": "any incoming emails in the last five minutes", "intent": "email_query"}
+{"text": "send an email to my friend say birthday wishes", "intent": "email_sendemail"}
+{"text": "what is mom's email address", "intent": "email_querycontact"}
+{"text": "i would like this new email should be added to my contacts", "intent": "email_sendemail"}
+{"text": "send email to enalen i'm going to send the files the next day", "intent": "email_sendemail"}
+{"text": "show all the received emails recently with time stamp", "intent": "email_query"}
+{"text": "show me new email", "intent": "email_query"}
+{"text": "open reply", "intent": "email_sendemail"}
+{"text": "reply back to this email", "intent": "email_sendemail"}
+{"text": "send email to gbaby tell her gma loves her and hopes she has a great weekend", "intent": "email_sendemail"}
+{"text": "compose reply", "intent": "email_sendemail"}
+{"text": "tell me the contact details of my brother", "intent": "email_querycontact"}
+{"text": "send this message to the family group starts with a", "intent": "email_sendemail"}
+{"text": "who have emailed me recently and what are the subjects of each email", "intent": "email_query"}
+{"text": "olly please respond to greg's email stating that his idea is fantastic", "intent": "email_sendemail"}
+{"text": "send email to boss to meet for performance review", "intent": "email_sendemail"}
+{"text": "does bob live in france", "intent": "email_querycontact"}
+{"text": "notify me if i receive any mail on my email account", "intent": "email_query"}
+{"text": "email the message hi come down for dinner tonight to bro", "intent": "email_sendemail"}
+{"text": "send an email to guy selling the boat telling him that i have the money", "intent": "email_sendemail"}
+{"text": "tell me who send the email about the boss yesterday", "intent": "email_query"}
+{"text": "what did the clinic say about my exams", "intent": "email_query"}
+{"text": "can i find out information about a contact", "intent": "email_querycontact"}
+{"text": "read my unread emails", "intent": "email_query"}
+{"text": "check for new emails", "intent": "email_query"}
+{"text": "can you check to see if i have any recent email alerts", "intent": "email_query"}
+{"text": "send an email for me", "intent": "email_sendemail"}
+{"text": "reply to all", "intent": "email_sendemail"}
+{"text": "tell bob smith", "intent": "email_sendemail"}
+{"text": "reply with thanks", "intent": "email_sendemail"}
+{"text": "do i have any new emails from john smith", "intent": "email_query"}
+{"text": "are there any emails in regard to my promotion", "intent": "email_query"}
+{"text": "hey check emails", "intent": "email_query"}
+{"text": "list the subjects and senders of all emails to me in the last week", "intent": "email_query"}
+{"text": "who emailed me recently and what did they email about", "intent": "email_query"}
+{"text": "send the email to john", "intent": "email_sendemail"}
+{"text": "start email", "intent": "email_sendemail"}
+{"text": "how many unread emails do i have", "intent": "email_query"}
+{"text": "send email to robert what time is dinner", "intent": "email_sendemail"}
+{"text": "send email to comcast that their service sucks", "intent": "email_sendemail"}
+{"text": "please check for recent email study from this sender", "intent": "email_query"}
+{"text": "open my email account and check for new email", "intent": "email_query"}
+{"text": "send an email to my boss saying i will be late", "intent": "email_sendemail"}
+{"text": "what new messages do i have", "intent": "email_query"}
+{"text": "open my new emails", "intent": "email_query"}
+{"text": "check emails from cindy", "intent": "email_query"}
+{"text": "reply to mark's email", "intent": "email_sendemail"}
+{"text": "how many emails today", "intent": "email_query"}
+{"text": "did my mom send me an email", "intent": "email_query"}
+{"text": "send email to mom want to go shopping tomorrow", "intent": "email_sendemail"}
+{"text": "check all emails from eric", "intent": "email_query"}
+{"text": "will you help me write an email to chelsea", "intent": "email_sendemail"}
+{"text": "olly please check if i got any emails from mom", "intent": "email_query"}
+{"text": "send an email to all my company workers", "intent": "email_sendemail"}
+{"text": "email message to address", "intent": "email_sendemail"}
+{"text": "new address", "intent": "email_sendemail"}
+{"text": "google find the new email address for bill that i added friday", "intent": "email_query"}
+{"text": "is this the correct area code for my boss", "intent": "email_querycontact"}
+{"text": "reply", "intent": "email_sendemail"}
+{"text": "please delete the contacts that i haven't spoken to in three of months", "intent": "email_querycontact"}
+{"text": "i want to send email to jack at gmail dot com", "intent": "email_sendemail"}
+{"text": "send email to daughter saying i love you", "intent": "email_sendemail"}
+{"text": "send email to mom saying happy birthday", "intent": "email_sendemail"}
+{"text": "please tell me if july has sent me any emails", "intent": "email_query"}
+{"text": "any new email from the boss", "intent": "email_query"}
+{"text": "did i receive any email in the past hour", "intent": "email_query"}
+{"text": "has any personal emails come in yet", "intent": "email_query"}
+{"text": "open up my sister's email from yesterday click reply and turn on voice activation for my response", "intent": "email_sendemail"}
+{"text": "how many contacts do i have in my phone book", "intent": "email_querycontact"}
+{"text": "can you see what andrew emailed me about", "intent": "email_query"}
+{"text": "i want to find emails from bob with the subject that contains the word meeting", "intent": "email_query"}
+{"text": "please send the email to my mom", "intent": "email_sendemail"}
+{"text": "did mike send me an email", "intent": "email_query"}
+{"text": "look at my email", "intent": "email_query"}
+{"text": "open terry's email", "intent": "email_sendemail"}
+{"text": "search email for contact", "intent": "email_query"}
+{"text": "find contact", "intent": "email_query"}
+{"text": "bring up my email", "intent": "email_query"}
+{"text": "open the contact named john", "intent": "email_querycontact"}
+{"text": "who did i email recently", "intent": "email_query"}
+{"text": "what are the subject line and sender from today's email inbox", "intent": "email_query"}
+{"text": "please open my contact list", "intent": "email_querycontact"}
+{"text": "open derek's contact information", "intent": "email_querycontact"}
+{"text": "check for all emails from tom brady", "intent": "email_query"}
+{"text": "send a reply to mike", "intent": "email_sendemail"}
+{"text": "hey did i get any new emails", "intent": "email_query"}
+{"text": "email tom", "intent": "email_sendemail"}
+{"text": "check my mail", "intent": "email_query"}
+{"text": "i need to email susan and metion", "intent": "email_sendemail"}
+{"text": "show unread", "intent": "email_query"}
+{"text": "are there new emails in my inbox", "intent": "email_query"}
+{"text": "reply mail", "intent": "email_sendemail"}
+{"text": "send an email to m. s. palmer ask her if dean turned in his last homework assignment", "intent": "email_sendemail"}
+{"text": "send a response to my last email", "intent": "email_sendemail"}
+{"text": "reply to jason's email with the response six thirty", "intent": "email_sendemail"}
+{"text": "what mail do i have", "intent": "email_query"}
+{"text": "i want to reply to jean's email", "intent": "email_sendemail"}
+{"text": "check emails from jane doe", "intent": "email_query"}
+{"text": "is there any new emails", "intent": "email_query"}
+{"text": "check by inbox for me", "intent": "email_query"}
+{"text": "save the email to my contact", "intent": "email_addcontact"}
+{"text": "save to contacts", "intent": "email_addcontact"}
+{"text": "give me all my recent emails", "intent": "email_query"}
+{"text": "what is my recent email activity", "intent": "email_query"}
+{"text": "give me contact mail id", "intent": "email_querycontact"}
+{"text": "please let me know new emails from michael", "intent": "email_query"}
+{"text": "just let me know new emails from sara", "intent": "email_query"}
+{"text": "have i received any email since five p. m.", "intent": "email_query"}
+{"text": "did i get any emails from sam today", "intent": "email_query"}
+{"text": "publish an email to my company worker with today's scheduled meeting information", "intent": "email_sendemail"}
+{"text": "did i get any new emails today from claire", "intent": "email_query"}
+{"text": "send email to marissa", "intent": "email_sendemail"}
+{"text": "call raju phone number", "intent": "email_querycontact"}
+{"text": "report any new emails", "intent": "email_query"}
+{"text": "how many unread messages have i got", "intent": "email_query"}
+{"text": "please respond to the email i just read", "intent": "email_sendemail"}
+{"text": "did bert write me today", "intent": "email_query"}
+{"text": "what's the address for alex", "intent": "email_querycontact"}
