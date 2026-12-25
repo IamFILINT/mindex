@@ -113,7 +113,8 @@ jobs:
         run: |
           set -x
           wc -l data/intent_train.txt
-          cargo run --release --quiet -- train-decisions --data data/intent_train.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.005 --epochs 50 --batch-size 32 --encoder-epochs 12 --encoder-lr 0.002 2>&1
+          # Supervised fine-tuning trains the encoder and all heads; keep the frozen-head pass disabled.
+          cargo run --release --quiet -- train-decisions --data data/intent_train.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.005 --epochs 0 --batch-size 32 --encoder-epochs 12 --encoder-lr 0.002 2>&1
         timeout-minutes: 50
 
       - name: Evaluate on held-out test split

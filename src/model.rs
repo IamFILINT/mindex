@@ -392,15 +392,20 @@ impl Model {
                     let logit = dot(pooled, &self.head.noul_proj.weight.data) + self.head.noul_proj.bias.data[0];
                     let pred = 1.0 / (1.0 + (-logit).exp());
                     let target = ex.needs_human;
-                    let loss = -(target * pred.ln() + (1.0 - target) * (1.0 - pred).ln());
+                    let p = pred.clamp(1e-7, 1.0 - 1e-7);
+                    let loss = -(target * p.ln() + (1.0 - target) * (1.0 - p).ln());
                     batch_loss += loss;
                     // grad wrt logit: (pred - target)
-                    let dlogit = pred - target;
-                    // SGD update: W -= lr * dlogit * pooled
-                    for d in 0..dim {
-                        self.head.noul_proj.weight.data[d] -= trainer.lr * dlogit * pooled[d];
+                    let dlogit = (pred - target).clamp(-1.0, 1.0);
+                    if dlogit.is_finite() {
+                        // SGD update: W -= lr * dlogit * pooled
+                        for d in 0..dim {
+                            if pooled[d].is_finite() {
+                                self.head.noul_proj.weight.data[d] -= trainer.lr * dlogit * pooled[d];
+                            }
+                        }
+                        self.head.noul_proj.bias.data[0] -= trainer.lr * dlogit;
                     }
-                    self.head.noul_proj.bias.data[0] -= trainer.lr * dlogit;
 
                     // --- priority score ---
                     let slogit = dot(pooled, &self.head.score_proj.weight.data) + self.head.score_proj.bias.data[0];
