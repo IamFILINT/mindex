@@ -41,7 +41,7 @@ Example output:
   "answers": [
     { "id": "needs_human", "noul": 0.92, "confidence": 0.84, "type": "Noul" },
     { "id": "route", "selected": "technical", "confidence": 0.71, "type": "Choice" },
-    { "id": "urgency", "score": 1.8, "confidence": 0.7, "type": "Score" }
+    { "id": "urgency", "score": 1.62, "confidence": 0.78, "probabilities": [["low", 0.05], ["medium", 0.28], ["high", 0.67]], "type": "Score" }
   ],
   "thinking": "Thinking about ... via urgency assessment ...",
   "elapsed_ms": 3
@@ -66,7 +66,7 @@ src/           pure Rust implementation
 |------|---------|--------|
 | `noul` | yes/no judgment | probability of true + confidence |
 | `choice` | pick from options | selected choice + per-option probabilities + confidence |
-| `score` | rate on ordered scale | score + level probabilities + confidence |
+| `score` | rate on ordered scale | expected score + level probabilities + confidence (trained on low/medium/high) |
 | `thinking` | internal trace | thought string + confidence (feeds later decisions) |
 
 ## CI
@@ -77,7 +77,7 @@ The manual `train-large` job trains the model only on CI:
 
 1. `scripts/prepare_external_data.py` builds the MLM corpus and merged route data from CLINC and `data/external/`.
 2. `train` runs MLM pretraining on the merged corpus (vocab 6144, dim 96, 2 layers, 4 heads).
-3. `train-decisions` runs supervised fine-tuning on the merged route set, then `eval` scores the CLINC test split and a mapped external held-out split.
+3. `train-decisions` runs supervised fine-tuning on the merged route set with label smoothing for calibration, then `eval` scores the CLINC test split and a mapped external held-out split. `eval` reports accuracy, ECE (expected calibration error), and Brier score for each question type.
 4. The trained model is uploaded as the `mindex-trained-model` artifact.
 
 ## License

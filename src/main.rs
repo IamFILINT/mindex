@@ -276,6 +276,15 @@ fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>
     let mut route_correct = 0usize;
     let mut noul_correct = 0usize;
     let mut priority_correct = 0usize;
+    let mut route_conf: Vec<f32> = Vec::new();
+    let mut route_ok: Vec<bool> = Vec::new();
+    let mut route_brier = 0.0f64;
+    let mut noul_conf: Vec<f32> = Vec::new();
+    let mut noul_ok: Vec<bool> = Vec::new();
+    let mut noul_brier = 0.0f64;
+    let mut priority_conf: Vec<f32> = Vec::new();
+    let mut priority_ok: Vec<bool> = Vec::new();
+    let mut priority_brier = 0.0f64;
     for ex in &examples {
         let state = State::text(ex.text.clone());
         let questions = vec![
@@ -286,17 +295,35 @@ fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>
         let result = runtime.decide(&state, &questions);
         for answer in &result.answers {
             match answer {
-                Answer::Noul { noul, .. } => {
+                Answer::Noul { noul, confidence, .. } => {
                     let pred = *noul >= 0.5;
                     let target = ex.needs_human >= 0.5;
-                    if pred == target { noul_correct += 1; }
+                    let ok = pred == target;
+                    if ok { noul_correct += 1; }
+                    noul_conf.push(*confidence);
+                    noul_ok.push(ok);
+                    noul_brier += (*noul as f64 - ex.needs_human as f64).powi(2);
                 }
-                Answer::Choice { selected, .. } => {
-                    if selected == &ex.route { route_correct += 1; }
+                Answer::Choice { selected, probabilities, confidence, .. } => {
+                    let ok = selected == &ex.route;
+                    if ok { route_correct += 1; }
+                    route_conf.push(*confidence);
+                    route_ok.push(ok);
+                    route_brier += probabilities.iter().map(|(label, p)| {
+                        let y = if label == &ex.route { 1.0 } else { 0.0 };
+                        (*p as f64 - y).powi(2)
+                    }).sum::<f64>();
                 }
-                Answer::Score { probabilities, .. } => {
+                Answer::Score { probabilities, confidence, .. } => {
                     if let Some((label, _)) = probabilities.iter().max_by(|a, b| a.1.total_cmp(&b.1)) {
-                        if label == &ex.priority { priority_correct += 1; }
+                        let ok = label == &ex.priority;
+                        if ok { priority_correct += 1; }
+                        priority_conf.push(*confidence);
+                        priority_ok.push(ok);
+                        priority_brier += probabilities.iter().map(|(l, p)| {
+                            let y = if l == &ex.priority { 1.0 } else { 0.0 };
+                            (*p as f64 - y).powi(2)
+                        }).sum::<f64>();
                     }
                 }
                 Answer::Thinking { .. } => {}
@@ -309,9 +336,45 @@ fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>
         "route_accuracy": route_correct as f64 / n,
         "needs_human_accuracy": noul_correct as f64 / n,
         "priority_accuracy": priority_correct as f64 / n,
+        "route_ece": ece(&route_conf, &route_ok, 10),
+        "route_brier": route_brier / n,
+        "needs_human_ece": ece(&noul_conf, &noul_ok, 10),
+        "needs_human_brier": noul_brier / n,
+        "priority_ece": ece(&priority_conf, &priority_ok, 10),
+        "priority_brier": priority_brier / n,
+        "route_mean_confidence": mean(&route_conf),
+        "priority_mean_confidence": mean(&priority_conf),
     });
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
+}
+
+fn mean(xs: &[f32]) -> f64 {
+    if xs.is_empty() { return 0.0; }
+    xs.iter().map(|x| *x as f64).sum::<f64>() / xs.len() as f64
+}
+
+/// Expected calibration error: weighted mean gap between confidence and accuracy.
+fn ece(conf: &[f32], correct: &[bool], bins: usize) -> f64 {
+    if conf.is_empty() { return 0.0; }
+    let mut bin_conf = vec![0.0f64; bins];
+    let mut bin_acc = vec![0.0f64; bins];
+    let mut bin_cnt = vec![0usize; bins];
+    for (c, ok) in conf.iter().zip(correct) {
+        let b = ((c.clamp(0.0, 1.0) * bins as f32) as usize).min(bins - 1);
+        bin_conf[b] += *c as f64;
+        bin_acc[b] += if *ok { 1.0 } else { 0.0 };
+        bin_cnt[b] += 1;
+    }
+    let total = conf.len() as f64;
+    let mut out = 0.0;
+    for b in 0..bins {
+        if bin_cnt[b] == 0 { continue; }
+        let avg_conf = bin_conf[b] / bin_cnt[b] as f64;
+        let avg_acc = bin_acc[b] / bin_cnt[b] as f64;
+        out += (bin_cnt[b] as f64 / total) * (avg_conf - avg_acc).abs();
+    }
+    out
 }
 
 fn init_pieces(out: PathBuf) -> Result<(), Box<dyn std::error::Error>> {

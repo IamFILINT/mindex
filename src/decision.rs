@@ -13,7 +13,7 @@ pub struct DecisionHead {
     pub action_proj: Linear,       // [thought|state] -> action logits
     pub noul_proj: Linear,         // [state] -> noul logit
     pub choice_proj: Linear,       // [state] -> choice logits
-    pub score_proj: Linear,        // [state] -> score logits
+    pub score_proj: Linear,        // [state] -> 3 ordered score logits (low/medium/high)
     pub dim: usize,
 }
 
@@ -24,7 +24,7 @@ impl DecisionHead {
             action_proj: Linear::new(num_choices, dim, rng),
             noul_proj: Linear::new(1, dim, rng),
             choice_proj: Linear::new(num_choices, dim, rng),
-            score_proj: Linear::new(1, dim, rng),
+            score_proj: Linear::new(3, dim, rng),
             dim,
         }
     }
@@ -92,11 +92,47 @@ impl DecisionHead {
                     answers.push(Answer::Choice { id: id.clone(), selected: choices[best].clone(), probabilities: pairs, confidence });
                 }
                 Question::Score { id, instructions: _, levels } => {
-                    let logit = self.score_proj.forward(&conditioned)?.data[0];
-                    let n = levels.len() as f32;
-                    let score = (logit.tanh() + 1.0) / 2.0 * (n - 1.0);
-                    let confidence = 0.7;
-                    let pairs: Vec<(String, f32)> = levels.iter().enumerate().map(|(i, l)| (l.clone(), if (i as f32 - score).abs() < 0.5 { 0.6 } else { 0.1 })).collect();
+                    // The head is trained on three ordered levels: low, medium, high.
+                    let logits = self.score_proj.forward(&conditioned)?;
+                    let k = logits.data.len().min(3);
+                    let max_logit = logits.data[..k].iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+                    let ex: Vec<f32> = logits.data[..k].iter().map(|l| (l - max_logit).exp()).collect();
+                    let sum: f32 = ex.iter().sum();
+                    let base: Vec<f32> = ex.iter().map(|p| if sum > 0.0 { p / sum } else { 1.0 / k as f32 }).collect();
+                    let n = levels.len();
+                    if n == 0 {
+                        answers.push(Answer::Score { id: id.clone(), score: 0.0, legend: vec![], probabilities: vec![], confidence: 0.0 });
+                        continue;
+                    }
+                    let probs: Vec<f32> = if n == k {
+                        base.clone()
+                    } else {
+                        // Map the 3-level CDF onto n ordered levels without retraining.
+                        let cdf = |u: f32| -> f32 {
+                            let u = u.clamp(0.0, 1.0) * (k as f32 - 1.0);
+                            let lo = (u.floor() as usize).min(k - 1);
+                            let hi = (lo + 1).min(k - 1);
+                            let t = u - lo as f32;
+                            let mut c = 0.0f32;
+                            for p in base.iter().take(lo) { c += *p; }
+                            c + base[lo] * (1.0 - t) + if hi != lo { base[hi] * t } else { 0.0 }
+                        };
+                        let mut out = Vec::with_capacity(n);
+                        let mut prev = 0.0f32;
+                        for i in 0..n {
+                            let upper = if i + 1 == n { 1.0 } else { cdf((i as f32 + 0.5) / n as f32) };
+                            out.push((upper - prev).max(0.0));
+                            prev = upper;
+                        }
+                        let s: f32 = out.iter().sum();
+                        if s > 0.0 { out.iter().map(|p| p / s).collect() } else { vec![1.0 / n as f32; n] }
+                    };
+                    let score: f32 = probs.iter().enumerate().map(|(i, p)| i as f32 * p).sum();
+                    let best = probs.iter().enumerate()
+                        .max_by(|(_, a), (_, b)| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Less))
+                        .map(|(i, _)| i).unwrap_or(0);
+                    let confidence = probs.get(best).copied().unwrap_or(0.0);
+                    let pairs: Vec<(String, f32)> = levels.iter().zip(probs.iter()).map(|(l, p)| (l.clone(), *p)).collect();
                     answers.push(Answer::Score { id: id.clone(), score, legend: levels.clone(), probabilities: pairs, confidence });
                 }
                 Question::Thinking { .. } => { /* already handled */ }

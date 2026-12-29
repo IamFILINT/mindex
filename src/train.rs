@@ -685,7 +685,7 @@ fn supervised_offsets(model: &Model) -> Vec<(usize, usize)> {
     let dim = model.config.dim;
     let mut offs = Vec::new();
     let mut cur = 0usize;
-    let mut push_range = |offs: &mut Vec<(usize, usize)>, cur: &mut usize, len: usize| {
+    let push_range = |offs: &mut Vec<(usize, usize)>, cur: &mut usize, len: usize| {
         offs.push((*cur, *cur + len));
         *cur += len;
     };
@@ -707,7 +707,7 @@ fn supervised_offsets(model: &Model) -> Vec<(usize, usize)> {
     offs
 }
 
-fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f32, target_score: f32, offs: &[(usize, usize)]) -> (f32, Vec<f32>) {
+fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f32, target_score: usize, offs: &[(usize, usize)]) -> (f32, Vec<f32>) {
     let dim = model.config.dim;
     let seq = ids.len();
     let num_heads = model.config.num_heads;
@@ -737,29 +737,42 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
     for c in 0..nc { ex[c] = (logits[c] - mx).exp(); s += ex[c]; }
     let mut probs = vec![0.0f32; nc];
     for c in 0..nc { probs[c] = ex[c] / s; }
-    let route_loss = -(probs[target].max(1e-9)).ln();
+    // Label smoothing keeps predicted probabilities calibrated.
+    let smooth = 0.05f32;
+    let route_target = |c: usize| (1.0 - smooth) * if c == target { 1.0 } else { 0.0 } + smooth / nc as f32;
+    let route_loss: f32 = (0..nc).map(|c| -route_target(c) * probs[c].max(1e-9).ln()).sum();
     let mut dlogits = probs;
-    dlogits[target] -= 1.0;
+    for c in 0..nc { dlogits[c] -= route_target(c); }
 
     // Escalation (needs_human) head.
     let noul_w = &model.head.noul_proj.weight.data[..dim];
     let mut noul_logit = model.head.noul_proj.bias.data[0];
     for d in 0..dim { noul_logit += pooled[d] * noul_w[d]; }
     let noul_pred = 1.0 / (1.0 + (-noul_logit).exp());
-    let noul_loss = -(target_noul * noul_pred.max(1e-9).ln() + (1.0 - target_noul) * (1.0 - noul_pred).max(1e-9).ln());
-    let dnoul = noul_pred - target_noul;
+    let noul_target = target_noul.clamp(0.0, 1.0) * (1.0 - 2.0 * 0.02) + 0.02;
+    let noul_loss = -(noul_target * noul_pred.max(1e-9).ln() + (1.0 - noul_target) * (1.0 - noul_pred).max(1e-9).ln());
+    let dnoul = noul_pred - noul_target;
 
-    // Priority score head: score = tanh(logit) + 1 in [0, 2].
-    let score_w = &model.head.score_proj.weight.data[..dim];
-    let mut score_logit = model.head.score_proj.bias.data[0];
-    for d in 0..dim { score_logit += pooled[d] * score_w[d]; }
-    let th = score_logit.tanh();
-    let score_pred = th + 1.0;
-    let score_loss = (score_pred - target_score).powi(2);
-    let dscore = 2.0 * (score_pred - target_score) * (1.0 - th * th);
+    // Priority score head: 3 ordered classes (low, medium, high).
+    let nscore = 3usize;
+    let mut score_logits = vec![0.0f32; nscore];
+    for c in 0..nscore {
+        score_logits[c] = model.head.score_proj.bias.data[c];
+        let wc = &model.head.score_proj.weight.data[c * dim..(c + 1) * dim];
+        for d in 0..dim { score_logits[c] += pooled[d] * wc[d]; }
+    }
+    let smx = score_logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    let mut score_probs = vec![0.0f32; nscore];
+    let mut ssum = 0.0f32;
+    for c in 0..nscore { score_probs[c] = (score_logits[c] - smx).exp(); ssum += score_probs[c]; }
+    for c in 0..nscore { score_probs[c] /= ssum; }
+    let sidx = target_score.min(nscore - 1);
+    let score_target = |c: usize| (1.0 - smooth) * if c == sidx { 1.0 } else { 0.0 } + smooth / nscore as f32;
+    let score_loss: f32 = (0..nscore).map(|c| -score_target(c) * score_probs[c].max(1e-9).ln()).sum();
+    let dscore: Vec<f32> = (0..nscore).map(|c| score_probs[c] - score_target(c)).collect();
 
     let loss = route_loss + noul_loss + score_loss;
-    if !loss.is_finite() || dlogits.iter().any(|x| !x.is_finite()) || !dnoul.is_finite() || !dscore.is_finite() {
+    if !loss.is_finite() || dlogits.iter().any(|x| !x.is_finite()) || !dnoul.is_finite() || dscore.iter().any(|x| !x.is_finite()) {
         return (0.0, vec![0.0; total]);
     }
 
@@ -791,11 +804,15 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
     g[noul_off.0 + noul_w_len] += dnoul;
     // priority score head gradients
     let score_w_len = model.head.score_proj.weight.len();
-    for d in 0..dim {
-        g[score_off.0 + d] += dscore * pooled[d];
-        d_pooled[d] += dscore * score_w[d];
+    for c in 0..nscore {
+        let ds = dscore[c];
+        let wc = &model.head.score_proj.weight.data[c * dim..(c + 1) * dim];
+        for d in 0..dim {
+            g[score_off.0 + c * dim + d] += ds * pooled[d];
+            d_pooled[d] += ds * wc[d];
+        }
+        g[score_off.0 + score_w_len + c] += ds;
     }
-    g[score_off.0 + score_w_len] += dscore;
     let mut grad_h = vec![0.0f32; seq * dim];
     for i in 0..seq {
         for d in 0..dim { grad_h[i * dim + d] = d_pooled[d] * inv_seq; }
@@ -994,16 +1011,16 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
     routes.dedup();
     let route_to_idx: std::collections::HashMap<String, usize> = routes.iter().enumerate().map(|(i, r)| (r.clone(), i)).collect();
     model.ensure_choice_capacity(routes.len());
-    let seqs: Vec<(Vec<usize>, usize, f32, f32)> = examples.iter().filter_map(|e| {
+    let seqs: Vec<(Vec<usize>, usize, f32, usize)> = examples.iter().filter_map(|e| {
         let ids: Vec<usize> = model.tok.encode(&e.text).into_iter().take(model.config.max_seq).collect();
         if ids.len() < 2 { return None; }
         let target = *route_to_idx.get(&e.route)?;
-        let priority_score = match e.priority.as_str() {
-            "low" => 0.0,
-            "high" => 2.0,
-            _ => 1.0,
+        let priority_idx: usize = match e.priority.as_str() {
+            "low" => 0,
+            "high" => 2,
+            _ => 1,
         };
-        Some((ids, target, e.needs_human.clamp(0.0, 1.0), priority_score))
+        Some((ids, target, e.needs_human.clamp(0.0, 1.0), priority_idx))
     }).collect();
     if seqs.is_empty() {
         return SupervisedReport { epoch_losses: vec![], final_loss: f32::NAN };

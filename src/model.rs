@@ -165,6 +165,22 @@ pub fn load_model<P: AsRef<Path>>(dir: P) -> Result<Model, std::io::Error> {
     if model.head.choice_proj.bias.data.len() == nc {
         model.head.choice_proj.bias.shape = vec![nc];
     }
+    // Migrate old scalar score head [1, dim] (score = tanh(s) + 1) to 3 ordered logits.
+    // logits = [-s - t, 0, s - t] keeps the same thresholds at s = +-atanh(0.5).
+    if model.head.score_proj.weight.data.len() == dim {
+        let old_w = model.head.score_proj.weight.data.clone();
+        let old_b = model.head.score_proj.bias.data[0];
+        let t = 0.5f32.atanh();
+        let mut new_w = vec![0.0f32; 3 * dim];
+        for d in 0..dim {
+            new_w[d] = -old_w[d];
+            new_w[2 * dim + d] = old_w[d];
+        }
+        model.head.score_proj.weight.data = new_w;
+        model.head.score_proj.weight.shape = vec![3, dim];
+        model.head.score_proj.bias.data = vec![-old_b - t, 0.0, old_b - t];
+        model.head.score_proj.bias.shape = vec![3];
+    }
     Ok(model)
 }
 
@@ -375,7 +391,7 @@ impl Model {
         let dim = self.config.dim;
         let mut losses = Vec::new();
 
-        for epoch in 0..trainer.epochs {
+        for _epoch in 0..trainer.epochs {
             let mut shuffled: Vec<usize> = (0..examples.len()).collect();
             shuffled.shuffle(rng);
             let mut epoch_loss = 0.0f32;
@@ -388,10 +404,15 @@ impl Model {
                     let ex = &examples[idx];
                     let pooled = &encoded[idx];
 
+                    // Label smoothing keeps predicted probabilities calibrated.
+                    let route_smooth = 0.05f32;
+                    let score_smooth = 0.05f32;
+                    let noul_smooth = 0.02f32;
+
                     // --- noul (needs_human) ---
                     let logit = dot(pooled, &self.head.noul_proj.weight.data) + self.head.noul_proj.bias.data[0];
                     let pred = 1.0 / (1.0 + (-logit).exp());
-                    let target = ex.needs_human;
+                    let target = ex.needs_human.clamp(0.0, 1.0) * (1.0 - 2.0 * noul_smooth) + noul_smooth;
                     let p = pred.clamp(1e-7, 1.0 - 1e-7);
                     let loss = -(target * p.ln() + (1.0 - target) * (1.0 - p).ln());
                     batch_loss += loss;
@@ -407,20 +428,29 @@ impl Model {
                         self.head.noul_proj.bias.data[0] -= trainer.lr * dlogit;
                     }
 
-                    // --- priority score ---
-                    let slogit = dot(pooled, &self.head.score_proj.weight.data) + self.head.score_proj.bias.data[0];
-                    let spred = (slogit.tanh() + 1.0) / 2.0 * 2.0; // 0..2
-                    let sidx = priority_levels.iter().position(|p| *p == ex.priority).unwrap_or(1) as f32;
-                    let sloss = (spred - sidx).powi(2);
-                    batch_loss += sloss;
-                    // d(loss)/d(slogit) = 2*err * d(tanh)/d(logit)
-                    let err = spred - sidx;
-                    let dtanh = 1.0 - slogit.tanh().powi(2);
-                    let dslogit = 2.0 * err * dtanh;
-                    for d in 0..dim {
-                        self.head.score_proj.weight.data[d] -= trainer.lr * dslogit * pooled[d];
+                    // --- priority score (3 ordered classes, probability distribution) ---
+                    let nscore = 3usize;
+                    let mut slogits = vec![0.0f32; nscore];
+                    for c in 0..nscore {
+                        slogits[c] = dot(pooled, &self.head.score_proj.weight.data[c * dim..(c + 1) * dim])
+                            + self.head.score_proj.bias.data[c];
                     }
-                    self.head.score_proj.bias.data[0] -= trainer.lr * dslogit;
+                    let smax = slogits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+                    let mut sprobs = vec![0.0f32; nscore];
+                    let mut ssum = 0.0f32;
+                    for c in 0..nscore { sprobs[c] = (slogits[c] - smax).exp(); ssum += sprobs[c]; }
+                    for c in 0..nscore { sprobs[c] /= ssum; }
+                    let sidx = priority_levels.iter().position(|p| *p == ex.priority).unwrap_or(1);
+                    let sm_target = |c: usize| (1.0 - score_smooth) * if c == sidx { 1.0 } else { 0.0 } + score_smooth / nscore as f32;
+                    let sloss: f32 = (0..nscore).map(|c| -sm_target(c) * sprobs[c].max(1e-9).ln()).sum();
+                    batch_loss += sloss;
+                    for c in 0..nscore {
+                        let g = sprobs[c] - sm_target(c);
+                        for d in 0..dim {
+                            self.head.score_proj.weight.data[c * dim + d] -= trainer.lr * g * pooled[d];
+                        }
+                        self.head.score_proj.bias.data[c] -= trainer.lr * g;
+                    }
 
                     // --- route choice ---
                     let nc = self.config.num_choices;
@@ -436,12 +466,13 @@ impl Model {
                     for c in 0..nc { logits[c] /= sum; }
 
                     let tidx = route_to_idx.get(&ex.route).copied().unwrap_or(0);
-                    let rloss = -logits[tidx].ln();
+                    let r_target = |c: usize| (1.0 - route_smooth) * if c == tidx { 1.0 } else { 0.0 } + route_smooth / nc as f32;
+                    let rloss: f32 = (0..nc).map(|c| -r_target(c) * logits[c].max(1e-9).ln()).sum();
                     batch_loss += rloss;
 
-                    // grad: softmax - onehot
+                    // grad: softmax - smoothed onehot
                     for c in 0..nc {
-                        let g = logits[c] - if c == tidx { 1.0 } else { 0.0 };
+                        let g = logits[c] - r_target(c);
                         for d in 0..dim {
                             self.head.choice_proj.weight.data[c * dim + d] -= trainer.lr * g * pooled[d];
                         }
