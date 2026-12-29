@@ -1,12 +1,13 @@
 //! Model: tokenizer + encoder + decision head assembled from pieces.
 
-use crate::decision::{run_decision, DecisionHead};
+use crate::decision::{run_decision_with_options, DecisionHead, OptionEmbeddings};
 use crate::encoder::{Encoder, LayerNorm};
 use crate::state::{DecisionResult, Question, State};
 use crate::tensor::{Embedding, Linear, Tensor};
 use crate::tokenizer::Tokenizer;
 use rand::prelude::*;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use std::path::Path;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -34,6 +35,7 @@ pub struct Model {
     pub head: DecisionHead,
     pub mlm_head: Linear,            // [vocab, dim] masked-language-model head
     pub tok: Tokenizer,
+    pub option_cache: std::cell::RefCell<HashMap<String, Vec<f32>>>,
 }
 
 impl Model {
@@ -43,7 +45,7 @@ impl Model {
         let encoder = Encoder::new(config.num_layers, config.dim, config.num_heads, config.hidden, rng);
         let head = DecisionHead::new(config.dim, config.num_choices, rng);
         let mlm_head = Linear::new(config.vocab_size, config.dim, rng);
-        Model { config, embedding, pos_embedding, encoder, head, mlm_head, tok }
+        Model { config, embedding, pos_embedding, encoder, head, mlm_head, tok, option_cache: std::cell::RefCell::new(HashMap::new()) }
     }
 
     pub fn vocab_size(&self) -> usize {
@@ -111,7 +113,19 @@ impl Model {
             crate::state::Entry::Array(arr) => self.encode_text(&arr.join(" ")),
         };
         let encoder_out = self.forward(&ids).expect("forward");
-        run_decision(state, questions, &encoder_out, &self.head)
+        let mut options: OptionEmbeddings = HashMap::new();
+        for q in questions {
+            if let crate::state::Question::Choice { choices, .. } = q {
+                for c in choices {
+                    let key = c.replace('_', " ").to_lowercase();
+                    if !options.contains_key(&key) {
+                        let emb = self.option_embedding(&key);
+                        options.insert(key, emb);
+                    }
+                }
+            }
+        }
+        run_decision_with_options(state, questions, &encoder_out, &self.head, &options)
     }
 }
 
@@ -229,6 +243,8 @@ pub struct HeadWeights {
     noul_proj: LinearWeights,
     choice_proj: LinearWeights,
     score_proj: LinearWeights,
+    #[serde(default)]
+    query_proj: Option<LinearWeights>,
 }
 
 fn model_weights(model: &Model) -> ModelWeights {
@@ -263,6 +279,7 @@ pub fn head_weights(h: &DecisionHead) -> HeadWeights {
         noul_proj: linear_weights(&h.noul_proj),
         choice_proj: linear_weights(&h.choice_proj),
         score_proj: linear_weights(&h.score_proj),
+        query_proj: Some(linear_weights(&h.query_proj)),
     }
 }
 
@@ -301,6 +318,14 @@ pub fn apply_head_weights(head: &mut DecisionHead, weights: HeadWeights) {
     apply_linear(&mut head.noul_proj, weights.noul_proj);
     apply_linear(&mut head.choice_proj, weights.choice_proj);
     apply_linear(&mut head.score_proj, weights.score_proj);
+    match weights.query_proj {
+        Some(w) => apply_linear(&mut head.query_proj, w),
+        None => {
+            // Older checkpoints have no option-text residual.
+            head.query_proj.weight.data.iter_mut().for_each(|v| *v = 0.0);
+            head.query_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
+        }
+    }
 }
 
 fn apply_linear(l: &mut Linear, w: LinearWeights) {
@@ -337,9 +362,19 @@ impl Default for DecisionTrainer {
 }
 
 impl Model {
+    /// Cached encoder mean-pool embedding for an option text (inference).
+    pub fn option_embedding(&self, key: &str) -> Vec<f32> {
+        if let Some(v) = self.option_cache.borrow().get(key) {
+            return v.clone();
+        }
+        let v = self.encode_pooled(key);
+        self.option_cache.borrow_mut().insert(key.to_string(), v.clone());
+        v
+    }
+
     /// Encode text and return mean-pooled representation [dim].
     /// Encoder is frozen (read-only).
-    fn encode_pooled(&self, text: &str) -> Vec<f32> {
+    pub(crate) fn encode_pooled(&self, text: &str) -> Vec<f32> {
         let ids = self.tok.encode(text);
         let seq = ids.len().min(self.config.max_seq);
         if seq == 0 {
@@ -387,6 +422,11 @@ impl Model {
 
         // Pre-encode all examples once (encoder frozen)
         let encoded: Vec<Vec<f32>> = examples.iter().map(|e| self.encode_pooled(&e.text)).collect();
+        // Option-text embeddings for the learned residual on choice logits.
+        let option_embs: Vec<Vec<f32>> = routes.iter()
+            .map(|r| self.encode_pooled(&r.replace('_', " ").to_lowercase()))
+            .collect();
+        let inv_sqrt_dim = 1.0 / (self.config.dim.max(1) as f32).sqrt();
 
         let dim = self.config.dim;
         let mut losses = Vec::new();
@@ -405,14 +445,14 @@ impl Model {
                     let pooled = &encoded[idx];
 
                     // Label smoothing keeps predicted probabilities calibrated.
+                    // needs_human is very unbalanced, so it gets no smoothing.
                     let route_smooth = 0.05f32;
                     let score_smooth = 0.05f32;
-                    let noul_smooth = 0.02f32;
 
                     // --- noul (needs_human) ---
                     let logit = dot(pooled, &self.head.noul_proj.weight.data) + self.head.noul_proj.bias.data[0];
                     let pred = 1.0 / (1.0 + (-logit).exp());
-                    let target = ex.needs_human.clamp(0.0, 1.0) * (1.0 - 2.0 * noul_smooth) + noul_smooth;
+                    let target = ex.needs_human.clamp(0.0, 1.0);
                     let p = pred.clamp(1e-7, 1.0 - 1e-7);
                     let loss = -(target * p.ln() + (1.0 - target) * (1.0 - p).ln());
                     batch_loss += loss;
@@ -452,12 +492,24 @@ impl Model {
                         self.head.score_proj.bias.data[c] -= trainer.lr * g;
                     }
 
-                    // --- route choice ---
+                    // --- route choice (classifier logits + option-text residual) ---
                     let nc = self.config.num_choices;
+                    let mut q = vec![0.0f32; dim];
+                    for j in 0..dim {
+                        let mut acc = self.head.query_proj.bias.data[j];
+                        let row = &self.head.query_proj.weight.data[j * dim..(j + 1) * dim];
+                        for d in 0..dim { acc += row[d] * pooled[d]; }
+                        q[j] = acc;
+                    }
                     let mut logits = vec![0.0f32; nc];
                     for c in 0..nc {
-                        logits[c] = dot(pooled, &self.head.choice_proj.weight.data[c * dim..])
+                        let mut lg = dot(pooled, &self.head.choice_proj.weight.data[c * dim..])
                             + self.head.choice_proj.bias.data[c];
+                        if let Some(e) = option_embs.get(c) {
+                            let ex: f32 = q.iter().zip(e.iter()).map(|(a, b)| a * b).sum();
+                            lg += ex * inv_sqrt_dim;
+                        }
+                        logits[c] = lg;
                     }
                     // softmax
                     let mx = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
@@ -471,12 +523,23 @@ impl Model {
                     batch_loss += rloss;
 
                     // grad: softmax - smoothed onehot
+                    let mut dq = vec![0.0f32; dim];
                     for c in 0..nc {
                         let g = logits[c] - r_target(c);
                         for d in 0..dim {
                             self.head.choice_proj.weight.data[c * dim + d] -= trainer.lr * g * pooled[d];
                         }
                         self.head.choice_proj.bias.data[c] -= trainer.lr * g;
+                        if let Some(e) = option_embs.get(c) {
+                            let ge = g * inv_sqrt_dim;
+                            for j in 0..dim { dq[j] += ge * e[j]; }
+                        }
+                    }
+                    for j in 0..dim {
+                        let dj = dq[j];
+                        let row = &mut self.head.query_proj.weight.data[j * dim..(j + 1) * dim];
+                        for d in 0..dim { row[d] -= trainer.lr * dj * pooled[d]; }
+                        self.head.query_proj.bias.data[j] -= trainer.lr * dj;
                     }
                 }
 

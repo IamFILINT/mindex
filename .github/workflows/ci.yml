@@ -115,7 +115,7 @@ jobs:
           set -x
           wc -l data/generated/intent_train_merged.txt
           # Supervised fine-tuning trains the encoder and all heads; keep the frozen-head pass disabled.
-          cargo run --release --quiet -- train-decisions --data data/generated/intent_train_merged.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.005 --epochs 0 --batch-size 32 --encoder-epochs 20 --encoder-lr 0.002 2>&1
+          cargo run --release --quiet -- train-decisions --data data/generated/intent_train_merged.txt --pieces /tmp/mindex_pieces --out /tmp/mindex_trained --lr 0.005 --epochs 0 --batch-size 32 --encoder-epochs 25 --encoder-lr 0.002 2>&1
         timeout-minutes: 80
 
       - name: Evaluate on CLINC held-out test split

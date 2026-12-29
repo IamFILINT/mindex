@@ -5,7 +5,11 @@
 use crate::state::{Answer, DecisionResult, Question, State};
 use crate::tensor::{Linear, Tensor};
 use rand::prelude::*;
+use std::collections::HashMap;
 use std::time::Instant;
+
+/// Encoder embeddings of option texts, keyed by normalized option text.
+pub type OptionEmbeddings = HashMap<String, Vec<f32>>;
 
 #[derive(Debug, Clone)]
 pub struct DecisionHead {
@@ -14,19 +18,42 @@ pub struct DecisionHead {
     pub noul_proj: Linear,         // [state] -> noul logit
     pub choice_proj: Linear,       // [state] -> choice logits
     pub score_proj: Linear,        // [state] -> 3 ordered score logits (low/medium/high)
+    pub query_proj: Linear,        // [state] -> query vector for option-text matching
     pub dim: usize,
 }
 
 impl DecisionHead {
     pub fn new(dim: usize, num_choices: usize, rng: &mut impl RngCore) -> Self {
+        let mut query_proj = Linear::new(dim, dim, rng);
+        // Start at zero so option-text matching is a learned residual on top of choice_proj.
+        query_proj.weight.data.iter_mut().for_each(|v| *v = 0.0);
+        query_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
         DecisionHead {
             thought_proj: Linear::new(dim, dim, rng),
             action_proj: Linear::new(num_choices, dim, rng),
             noul_proj: Linear::new(1, dim, rng),
             choice_proj: Linear::new(num_choices, dim, rng),
             score_proj: Linear::new(3, dim, rng),
+            query_proj,
             dim,
         }
+    }
+
+    /// Extra choice logits from matching the state against each option's encoder embedding.
+    fn option_logits(&self, conditioned: &Tensor, choices: &[String], option_embs: Option<&OptionEmbeddings>) -> Result<Vec<f32>, crate::tensor::TensorError> {
+        let n = choices.len();
+        let mut extra = vec![0.0f32; n];
+        let Some(map) = option_embs else { return Ok(extra); };
+        let q = self.query_proj.forward(conditioned)?.data;
+        let scale = 1.0 / (self.dim.max(1) as f32).sqrt();
+        for (i, c) in choices.iter().enumerate() {
+            let key = c.replace('_', " ").to_lowercase();
+            if let Some(e) = map.get(&key) {
+                let dot = q.iter().zip(e.iter()).map(|(a, b)| a * b).sum::<f32>();
+                extra[i] = dot * scale;
+            }
+        }
+        Ok(extra)
     }
 
     fn mean_pool(x: &Tensor) -> Tensor {
@@ -45,6 +72,10 @@ impl DecisionHead {
     }
 
     pub fn forward(&self, encoder_out: &Tensor, questions: &[Question]) -> Result<Vec<Answer>, crate::tensor::TensorError> {
+        self.forward_with_options(encoder_out, questions, None)
+    }
+
+    pub fn forward_with_options(&self, encoder_out: &Tensor, questions: &[Question], option_embs: Option<&OptionEmbeddings>) -> Result<Vec<Answer>, crate::tensor::TensorError> {
         let pooled = Self::mean_pool(encoder_out); // [dim]
         let mut answers = Vec::with_capacity(questions.len());
         let mut thought_trace: Option<String> = None;
@@ -82,10 +113,16 @@ impl DecisionHead {
                 Question::Choice { id, instructions: _, choices } => {
                     let logits = self.choice_proj.forward(&conditioned)?;
                     let n = choices.len().min(logits.data.len());
-                    let max_logit = logits.data[..n].iter().cloned().fold(f32::NEG_INFINITY, f32::max);
-                    let probs: Vec<f32> = logits.data[..n].iter().map(|l| (l - max_logit).exp()).collect();
-                    let sum: f32 = probs.iter().sum();
-                    let probs: Vec<f32> = probs.iter().map(|p| if sum > 0.0 { p / sum } else { 1.0 / n as f32 }).collect();
+                    if n == 0 {
+                        answers.push(Answer::Choice { id: id.clone(), selected: String::new(), probabilities: vec![], confidence: 0.0 });
+                        continue;
+                    }
+                    let extra = self.option_logits(&conditioned, choices, option_embs)?;
+                    let totals: Vec<f32> = (0..n).map(|i| logits.data[i] + extra[i]).collect();
+                    let max_logit = totals.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+                    let ex: Vec<f32> = totals.iter().map(|l| (l - max_logit).exp()).collect();
+                    let sum: f32 = ex.iter().sum();
+                    let probs: Vec<f32> = ex.iter().map(|p| if sum > 0.0 { p / sum } else { 1.0 / n as f32 }).collect();
                     let best = probs.iter().enumerate().max_by(|(_, a), (_, b)| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Less)).map(|(i, _)| i).unwrap_or(0);
                     let confidence = probs[best];
                     let pairs: Vec<(String, f32)> = choices.iter().zip(probs.iter()).map(|(c, p)| (c.clone(), *p)).collect();
@@ -159,7 +196,11 @@ impl DecisionHead {
 
     /// Thinking chain: run thinking questions, then decide the final action.
     pub fn think_and_decide(&self, encoder_out: &Tensor, questions: &[Question]) -> Result<(Vec<Answer>, Option<String>), crate::tensor::TensorError> {
-        let answers = self.forward(encoder_out, questions)?;
+        self.think_and_decide_with_options(encoder_out, questions, None)
+    }
+
+    pub fn think_and_decide_with_options(&self, encoder_out: &Tensor, questions: &[Question], option_embs: Option<&OptionEmbeddings>) -> Result<(Vec<Answer>, Option<String>), crate::tensor::TensorError> {
+        let answers = self.forward_with_options(encoder_out, questions, option_embs)?;
         let thought = questions.iter().find_map(|q| {
             if let Question::Thinking { id, .. } = q {
                 answers.iter().find(|a| a.id() == id).and_then(|a| {
@@ -187,5 +228,11 @@ fn hash_trace(trace: &str) -> u64 {
 pub fn run_decision(_state: &State, questions: &[Question], encoder_out: &Tensor, head: &DecisionHead) -> DecisionResult {
     let start = Instant::now();
     let (answers, thought) = head.think_and_decide(encoder_out, questions).expect("forward");
+    DecisionResult { answers, elapsed_ms: start.elapsed().as_millis() as u64, thinking: thought }
+}
+
+pub fn run_decision_with_options(_state: &State, questions: &[Question], encoder_out: &Tensor, head: &DecisionHead, option_embs: &OptionEmbeddings) -> DecisionResult {
+    let start = Instant::now();
+    let (answers, thought) = head.think_and_decide_with_options(encoder_out, questions, Some(option_embs)).expect("forward");
     DecisionResult { answers, elapsed_ms: start.elapsed().as_millis() as u64, thinking: thought }
 }
