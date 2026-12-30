@@ -1,5 +1,7 @@
 # mindex
 
+**Languages:** [English](README.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [فارسی](README.fa.md) · [العربية](README.ar.md)
+
 A modular AI runtime in pure Rust: a **decision model with typed questions**, built from file-based pieces, CPU-only, trains on your own data.
 
 ## What it is
