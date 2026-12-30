@@ -44,21 +44,6 @@ fn tokenizer_encode_decode() {
 }
 
 #[test]
-fn tokenizer_subword_fallback() {
-    let texts = vec!["hello world".to_string(), "hello there world".to_string()];
-    let tok = Tokenizer::train_from_text(&texts, 48).unwrap();
-    assert!(tok.subword);
-    assert!(tok.vocab_size() <= 48);
-    let ids = tok.encode("HELLO low!");
-    assert_eq!(ids[0], tok.vocab[Tokenizer::BOS]);
-    assert_eq!(*ids.last().unwrap(), tok.vocab[Tokenizer::EOS]);
-    assert!(!ids.contains(&tok.vocab[Tokenizer::UNK]));
-    let text = tok.decode(&ids);
-    assert!(text.contains("hello"));
-    assert!(text.contains("low"));
-}
-
-#[test]
 fn state_question_ids() {
     let q = Question::noul("q1", "is it urgent?");
     assert_eq!(q.id(), "q1");
