@@ -9,7 +9,7 @@ A modular AI runtime in pure Rust: a **decision model with an internal thinking 
 - Takes a **state** (text / JSON / text array)
 - Runs one or more **typed questions** in parallel: `noul` (yes/no), `choice` (pick one), `score` (rate on a scale), `thinking` (internal chain-of-thought trace)
 - Returns **typed answers with probabilities and calibrated confidence**
-- Optionally runs a **thinking chain**: internal thought → conditioned action decision
+- Optionally returns an internal **thinking trace**; decisions use the pooled state directly, with no hash noise
 
 The same core can behave as a decision model, a small generative LLM, or a hybrid that thinks internally before deciding.
 
@@ -67,7 +67,7 @@ src/           pure Rust implementation
 | `noul` | yes/no judgment | probability of true + confidence |
 | `choice` | pick from options | selected choice + per-option probabilities + confidence (uses the option text as a learned residual) |
 | `score` | rate on ordered scale | expected score + level probabilities + confidence (trained on low/medium/high) |
-| `thinking` | internal trace | thought string + confidence (feeds later decisions) |
+| `thinking` | internal trace | thought string + confidence (diagnostic only; does not change decisions) |
 
 ## CI
 
@@ -77,7 +77,7 @@ The manual `train-large` job trains the model only on CI:
 
 1. `scripts/prepare_external_data.py` builds the MLM corpus and merged route data from CLINC and `data/external/`.
 2. `train` runs MLM pretraining on the merged corpus (vocab 6144, dim 96, 2 layers, 4 heads).
-3. `train-decisions` runs supervised fine-tuning on the merged route set. It uses label smoothing for calibration (not on `needs_human`), an option-text residual on the choice head, balanced route weights, a push-pull alignment loss, dropout, weight decay, and warm-up with cosine learning-rate decay. These add no model weights. Then `eval` scores the CLINC test split and a mapped external held-out split. `eval` reports accuracy, ECE (expected calibration error), and Brier score for each question type.
+3. `train-decisions` runs supervised fine-tuning on the merged route set. It uses label smoothing for calibration (not on `needs_human`), an option-text residual on the choice head, balanced route weights, a push-pull alignment loss, dropout, weight decay, and warm-up with cosine learning-rate decay. Pooling uses a small learned attention gate over tokens (96 numbers, zero-initialized so older models keep mean pooling). Then `eval` scores the CLINC test split and a mapped external held-out split. `eval` reports accuracy, ECE (expected calibration error), and Brier score for each question type.
 4. The trained model is uploaded as the `mindex-trained-model` artifact.
 
 ## License

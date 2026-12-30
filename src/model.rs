@@ -245,6 +245,8 @@ pub struct HeadWeights {
     score_proj: LinearWeights,
     #[serde(default)]
     query_proj: Option<LinearWeights>,
+    #[serde(default)]
+    pool_proj: Option<LinearWeights>,
 }
 
 fn model_weights(model: &Model) -> ModelWeights {
@@ -280,6 +282,7 @@ pub fn head_weights(h: &DecisionHead) -> HeadWeights {
         choice_proj: linear_weights(&h.choice_proj),
         score_proj: linear_weights(&h.score_proj),
         query_proj: Some(linear_weights(&h.query_proj)),
+        pool_proj: Some(linear_weights(&h.pool_proj)),
     }
 }
 
@@ -324,6 +327,14 @@ pub fn apply_head_weights(head: &mut DecisionHead, weights: HeadWeights) {
             // Older checkpoints have no option-text residual.
             head.query_proj.weight.data.iter_mut().for_each(|v| *v = 0.0);
             head.query_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
+        }
+    }
+    match weights.pool_proj {
+        Some(w) => apply_linear(&mut head.pool_proj, w),
+        None => {
+            // Older checkpoints have no attention gate: use plain mean pooling.
+            head.pool_proj.weight.data.iter_mut().for_each(|v| *v = 0.0);
+            head.pool_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
         }
     }
 }
@@ -382,19 +393,7 @@ impl Model {
         }
         let ids: Vec<usize> = ids.iter().take(seq).copied().collect();
         match self.forward(&ids) {
-            Ok(out) => {
-                let mut pooled = vec![0.0f32; self.config.dim];
-                let dim = self.config.dim;
-                for i in 0..seq {
-                    for d in 0..dim {
-                        pooled[d] += out.data[i * dim + d];
-                    }
-                }
-                for d in 0..dim {
-                    pooled[d] /= seq as f32;
-                }
-                pooled
-            }
+            Ok(out) => self.head.pool(&out).data,
             Err(_) => vec![0.0; self.config.dim],
         }
     }

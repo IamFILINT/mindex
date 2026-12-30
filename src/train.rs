@@ -724,6 +724,7 @@ fn supervised_offsets(model: &Model) -> Vec<(usize, usize)> {
     push_range(&mut offs, &mut cur, model.head.noul_proj.weight.len() + model.head.noul_proj.bias.len());
     push_range(&mut offs, &mut cur, model.head.score_proj.weight.len() + model.head.score_proj.bias.len());
     push_range(&mut offs, &mut cur, model.head.query_proj.weight.len() + model.head.query_proj.bias.len());
+    push_range(&mut offs, &mut cur, model.head.pool_proj.weight.len() + model.head.pool_proj.bias.len());
     offs
 }
 
@@ -738,10 +739,23 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
 
     let (h, caches) = model_forward(model, ids);
 
-    let inv_seq = 1.0 / seq.max(1) as f32;
+    // Attention pooling: weight each token by a learned gate score.
+    let gate_w = &model.head.pool_proj.weight.data;
+    let gate_b = model.head.pool_proj.bias.data[0];
+    let mut gate_scores = vec![0.0f32; seq];
+    for i in 0..seq {
+        let mut acc = gate_b;
+        for d in 0..dim { acc += gate_w[d] * h[i * dim + d]; }
+        gate_scores[i] = acc;
+    }
+    let gmax = gate_scores.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    let mut attn = vec![0.0f32; seq];
+    let mut asum = 0.0f32;
+    for i in 0..seq { attn[i] = (gate_scores[i] - gmax).exp(); asum += attn[i]; }
+    for i in 0..seq { attn[i] /= asum; }
     let mut pooled = vec![0.0f32; dim];
     for i in 0..seq {
-        for d in 0..dim { pooled[d] += h[i * dim + d] * inv_seq; }
+        for d in 0..dim { pooled[d] += attn[i] * h[i * dim + d]; }
     }
 
     // Dropout on the pooled state for regularization. No new weights.
@@ -858,7 +872,7 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
     }
 
     let mut g = vec![0.0f32; total];
-    let head_base = offs.len() - 4;
+    let head_base = offs.len() - 5;
     let choice_off = offs[head_base];
     let noul_off = offs[head_base + 1];
     let score_off = offs[head_base + 2];
@@ -914,10 +928,37 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
         g[score_off.0 + score_w_len + c] += ds;
     }
     for d in 0..dim { d_pooled[d] += d_proto_pooled[d]; }
+
+    // Backprop through dropout and attention pooling.
+    let mut d_raw = vec![0.0f32; dim];
+    for d in 0..dim { d_raw[d] = d_pooled[d] * drop_mask[d]; }
+    let mut token_dot = vec![0.0f32; seq];
+    for i in 0..seq {
+        let mut acc = 0.0f32;
+        for d in 0..dim { acc += h[i * dim + d] * d_raw[d]; }
+        token_dot[i] = acc;
+    }
+    let mut expected_dot = 0.0f32;
+    for i in 0..seq { expected_dot += attn[i] * token_dot[i]; }
+    let mut d_gate_scores = vec![0.0f32; seq];
+    for i in 0..seq { d_gate_scores[i] = attn[i] * (token_dot[i] - expected_dot); }
     let mut grad_h = vec![0.0f32; seq * dim];
     for i in 0..seq {
-        for d in 0..dim { grad_h[i * dim + d] = d_pooled[d] * drop_mask[d] * inv_seq; }
+        let ds = d_gate_scores[i];
+        for d in 0..dim {
+            grad_h[i * dim + d] = attn[i] * d_raw[d] + ds * gate_w[d];
+        }
     }
+    // Gradient for the attention gate.
+    let pool_off = offs[offs.len() - 1];
+    for d in 0..dim {
+        let mut acc = 0.0f32;
+        for i in 0..seq { acc += d_gate_scores[i] * h[i * dim + d]; }
+        g[pool_off.0 + d] += acc;
+    }
+    let mut gate_b_grad = 0.0f32;
+    for i in 0..seq { gate_b_grad += d_gate_scores[i]; }
+    g[pool_off.0 + dim] += gate_b_grad;
 
     // backward through encoder layers
     for (li, layer) in model.encoder.layers.iter().enumerate().rev() {
@@ -1109,6 +1150,13 @@ fn adam_apply_supervised(model: &mut Model, grads: &[f32], m: &mut [f32], v: &mu
     apply(&mut model.head.query_proj.weight.data, &mut m[off..off + query_wl], &mut v[off..off + query_wl], true);
     off += query_wl;
     apply(&mut model.head.query_proj.bias.data, &mut m[off..off + query_bl], &mut v[off..off + query_bl], false);
+    off += query_bl;
+    let pool_wl = model.head.pool_proj.weight.data.len();
+    let pool_bl = model.head.pool_proj.bias.data.len();
+    apply(&mut model.head.pool_proj.weight.data, &mut m[off..off + pool_wl], &mut v[off..off + pool_wl], true);
+    off += pool_wl;
+    apply(&mut model.head.pool_proj.bias.data, &mut m[off..off + pool_bl], &mut v[off..off + pool_bl], false);
+    let _ = off;
 }
 
 /// Fine-tune encoder and decision heads on labeled examples (full backprop).

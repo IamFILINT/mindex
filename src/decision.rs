@@ -19,6 +19,7 @@ pub struct DecisionHead {
     pub choice_proj: Linear,       // [state] -> choice logits
     pub score_proj: Linear,        // [state] -> 3 ordered score logits (low/medium/high)
     pub query_proj: Linear,        // [state] -> query vector for option-text matching
+    pub pool_proj: Linear,         // [token] -> attention score for pooling
     pub dim: usize,
 }
 
@@ -28,6 +29,10 @@ impl DecisionHead {
         // Start at zero so option-text matching is a learned residual on top of choice_proj.
         query_proj.weight.data.iter_mut().for_each(|v| *v = 0.0);
         query_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
+        let mut pool_proj = Linear::new(1, dim, rng);
+        // Start at zero so pooling starts as a plain mean, matching older models.
+        pool_proj.weight.data.iter_mut().for_each(|v| *v = 0.0);
+        pool_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
         DecisionHead {
             thought_proj: Linear::new(dim, dim, rng),
             action_proj: Linear::new(num_choices, dim, rng),
@@ -35,6 +40,7 @@ impl DecisionHead {
             choice_proj: Linear::new(num_choices, dim, rng),
             score_proj: Linear::new(3, dim, rng),
             query_proj,
+            pool_proj,
             dim,
         }
     }
@@ -56,17 +62,30 @@ impl DecisionHead {
         Ok(extra)
     }
 
-    fn mean_pool(x: &Tensor) -> Tensor {
+    /// Attention pooling: weight each token by a learned score, then sum.
+    /// Zero gate weights give a plain mean pooling, so older checkpoints keep their behavior.
+    pub fn pool(&self, x: &Tensor) -> Tensor {
         let seq = x.shape[0];
-        let dim = x.shape[1];
+        let dim = self.dim;
+        if seq == 0 {
+            return Tensor { shape: vec![dim], data: vec![0.0; dim] };
+        }
+        let gate_w = &self.pool_proj.weight.data;
+        let gate_b = self.pool_proj.bias.data[0];
+        let mut scores = vec![0.0f32; seq];
+        for i in 0..seq {
+            let mut acc = gate_b;
+            for d in 0..dim { acc += gate_w[d] * x.data[i * dim + d]; }
+            scores[i] = acc;
+        }
+        let mx = scores.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        let mut weights = vec![0.0f32; seq];
+        let mut sum = 0.0f32;
+        for i in 0..seq { weights[i] = (scores[i] - mx).exp(); sum += weights[i]; }
+        for i in 0..seq { weights[i] /= sum; }
         let mut data = vec![0.0f32; dim];
         for i in 0..seq {
-            for d in 0..dim {
-                data[d] += x.data[i * dim + d];
-            }
-        }
-        for d in 0..dim {
-            data[d] /= seq as f32;
+            for d in 0..dim { data[d] += weights[i] * x.data[i * dim + d]; }
         }
         Tensor { shape: vec![dim], data }
     }
@@ -76,31 +95,20 @@ impl DecisionHead {
     }
 
     pub fn forward_with_options(&self, encoder_out: &Tensor, questions: &[Question], option_embs: Option<&OptionEmbeddings>) -> Result<Vec<Answer>, crate::tensor::TensorError> {
-        let pooled = Self::mean_pool(encoder_out); // [dim]
+        let pooled = self.pool(encoder_out); // [dim]
         let mut answers = Vec::with_capacity(questions.len());
-        let mut thought_trace: Option<String> = None;
 
-        // First pass: thinking questions produce internal trace.
+        // First pass: thinking questions produce an internal trace.
         for q in questions {
             if let Question::Thinking { id, instructions } = q {
                 let thought = self.generate_thought(instructions, &pooled);
-                thought_trace = Some(format!("[{id}] {instructions}\n{thought}"));
                 answers.push(Answer::Thinking { id: id.clone(), thought: thought.clone(), confidence: 0.8 });
             }
         }
 
-        // Second pass: decision questions, conditioned on thought if present.
-        let conditioned = if let Some(trace) = &thought_trace {
-            // mix thought trace hash into pooled vector as a lightweight bias
-            let mut p = pooled.data.clone();
-            let h = (hash_trace(trace) % 1_000_000) as f32 / 1_000_000.0 - 0.5;
-            for d in 0..p.len() {
-                p[d] += h * 0.01;
-            }
-            Tensor { shape: vec![self.dim], data: p }
-        } else {
-            pooled.clone()
-        };
+        // Second pass: direct decisions from the pooled state, like Jev.
+        // Thinking stays as a diagnostic trace and does not add noise to decisions.
+        let conditioned = pooled.clone();
 
         for q in questions {
             match q {
@@ -219,10 +227,6 @@ fn hash_str(s: &str) -> u64 {
         h = h.wrapping_mul(1099511628211);
     }
     h
-}
-
-fn hash_trace(trace: &str) -> u64 {
-    hash_str(trace)
 }
 
 pub fn run_decision(_state: &State, questions: &[Question], encoder_out: &Tensor, head: &DecisionHead) -> DecisionResult {
