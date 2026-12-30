@@ -279,6 +279,9 @@ fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>
     let mut route_conf: Vec<f32> = Vec::new();
     let mut route_ok: Vec<bool> = Vec::new();
     let mut route_brier = 0.0f64;
+    let mut route_total: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut route_right: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut route_confusion: std::collections::HashMap<(String, String), usize> = std::collections::HashMap::new();
     let mut noul_conf: Vec<f32> = Vec::new();
     let mut noul_ok: Vec<bool> = Vec::new();
     let mut noul_brier = 0.0f64;
@@ -307,6 +310,9 @@ fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>
                 Answer::Choice { selected, probabilities, confidence, .. } => {
                     let ok = selected == &ex.route;
                     if ok { route_correct += 1; }
+                    *route_total.entry(ex.route.clone()).or_insert(0) += 1;
+                    if ok { *route_right.entry(ex.route.clone()).or_insert(0) += 1; }
+                    *route_confusion.entry((ex.route.clone(), selected.clone())).or_insert(0) += 1;
                     route_conf.push(*confidence);
                     route_ok.push(ok);
                     route_brier += probabilities.iter().map(|(label, p)| {
@@ -331,8 +337,28 @@ fn eval(data: PathBuf, pieces: PathBuf) -> Result<(), Box<dyn std::error::Error>
         }
     }
     let n = examples.len() as f64;
+    let mut per_route: Vec<(String, usize, usize)> = route_total.iter()
+        .map(|(r, &tot)| (r.clone(), route_right.get(r).copied().unwrap_or(0), tot))
+        .collect();
+    per_route.sort_by(|a, b| {
+        let aa = a.1 as f64 / a.2.max(1) as f64;
+        let bb = b.1 as f64 / b.2.max(1) as f64;
+        aa.partial_cmp(&bb).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.0.cmp(&b.0))
+    });
+    let route_accuracy: serde_json::Map<String, serde_json::Value> = per_route.iter()
+        .map(|(r, right, tot)| (r.clone(), serde_json::json!({ "n": tot, "accuracy": *right as f64 / *tot as f64 })))
+        .collect();
+    let mut confusions: Vec<((String, String), usize)> = route_confusion.into_iter()
+        .filter(|((t, p), _)| t != p)
+        .collect();
+    confusions.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    let top_confusions: Vec<serde_json::Value> = confusions.iter().take(10)
+        .map(|((t, p), c)| serde_json::json!({ "true": t, "predicted": p, "count": c }))
+        .collect();
     let summary = serde_json::json!({
         "examples": examples.len(),
+        "route_per_accuracy": route_accuracy,
+        "route_top_confusions": top_confusions,
         "route_accuracy": route_correct as f64 / n,
         "needs_human_accuracy": noul_correct as f64 / n,
         "priority_accuracy": priority_correct as f64 / n,
@@ -453,6 +479,22 @@ fn train_decisions(
     }
     eprintln!("loaded {} labeled examples", examples.len());
 
+    // Hold out a small slice (every 12th row) for temperature calibration.
+    let mut train_examples: Vec<_> = Vec::new();
+    let mut calib_examples: Vec<_> = Vec::new();
+    for (i, ex) in examples.iter().cloned().enumerate() {
+        if i % 12 == 0 {
+            calib_examples.push(ex);
+        } else {
+            train_examples.push(ex);
+        }
+    }
+    if calib_examples.len() < 50 {
+        calib_examples = examples.clone();
+        train_examples = examples.clone();
+    }
+    eprintln!("training on {} examples, calibrating on {}", train_examples.len(), calib_examples.len());
+
     // Load existing model pieces
     let set = PieceSet::load_dir(&pieces)?;
     let mut runtime = Runtime::from_pieces(&set)?;
@@ -462,7 +504,7 @@ fn train_decisions(
         eprintln!("fine-tuning encoder for {} epochs (lr {})", encoder_epochs, encoder_lr);
         let report = mindex::train::train_supervised(
             &mut runtime.model,
-            &examples,
+            &train_examples,
             encoder_lr,
             encoder_epochs,
             batch_size,
@@ -477,7 +519,7 @@ fn train_decisions(
     // Train decision head (encoder frozen)
     let trainer = mindex::model::DecisionTrainer { lr, epochs, batch_size };
     let losses = runtime.model.train_decision_head(
-        &examples,
+        &train_examples,
         &trainer,
         &mut rand::rngs::StdRng::seed_from_u64(42),
     );
@@ -540,6 +582,10 @@ fn train_decisions(
     head_cfg.save(&head_dir)?;
     let head_w = mindex::model::head_weights(&runtime.model.head);
     std::fs::write(head_dir.join("weights.json"), serde_json::to_string_pretty(&head_w)?)?;
+
+    // Fit per-head temperatures on held-out calibration data.
+    let (tn, tc, ts) = runtime.model.fit_temperatures(&calib_examples);
+    eprintln!("temperatures: noul={:.3} choice={:.3} score={:.3}", tn, tc, ts);
 
     // Report
     eprintln!("decision training done: final_loss={:.4}", losses.last().unwrap_or(&0.0));

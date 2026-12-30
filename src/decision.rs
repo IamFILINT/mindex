@@ -20,6 +20,9 @@ pub struct DecisionHead {
     pub score_proj: Linear,        // [state] -> 3 ordered score logits (low/medium/high)
     pub query_proj: Linear,        // [state] -> query vector for option-text matching
     pub pool_proj: Linear,         // [token] -> attention score for pooling
+    pub temp_noul: f32,            // calibration temperature for noul logit
+    pub temp_choice: f32,          // calibration temperature for choice logits
+    pub temp_score: f32,           // calibration temperature for score logits
     pub dim: usize,
 }
 
@@ -41,6 +44,9 @@ impl DecisionHead {
             score_proj: Linear::new(3, dim, rng),
             query_proj,
             pool_proj,
+            temp_noul: 1.0,
+            temp_choice: 1.0,
+            temp_score: 1.0,
             dim,
         }
     }
@@ -114,7 +120,7 @@ impl DecisionHead {
             match q {
                 Question::Noul { id, instructions: _, criteria_true: _, criteria_false: _ } => {
                     let logit = self.noul_proj.forward(&conditioned)?.data[0];
-                    let noul = 1.0 / (1.0 + (-logit).exp());
+                    let noul = 1.0 / (1.0 + (-(logit / self.temp_noul)).exp());
                     let confidence = (noul - 0.5).abs() * 2.0;
                     answers.push(Answer::Noul { id: id.clone(), noul, confidence });
                 }
@@ -126,7 +132,7 @@ impl DecisionHead {
                         continue;
                     }
                     let extra = self.option_logits(&conditioned, choices, option_embs)?;
-                    let totals: Vec<f32> = (0..n).map(|i| logits.data[i] + extra[i]).collect();
+                    let totals: Vec<f32> = (0..n).map(|i| (logits.data[i] + extra[i]) / self.temp_choice).collect();
                     let max_logit = totals.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
                     let ex: Vec<f32> = totals.iter().map(|l| (l - max_logit).exp()).collect();
                     let sum: f32 = ex.iter().sum();
@@ -141,7 +147,7 @@ impl DecisionHead {
                     let logits = self.score_proj.forward(&conditioned)?;
                     let k = logits.data.len().min(3);
                     let max_logit = logits.data[..k].iter().cloned().fold(f32::NEG_INFINITY, f32::max);
-                    let ex: Vec<f32> = logits.data[..k].iter().map(|l| (l - max_logit).exp()).collect();
+                    let ex: Vec<f32> = logits.data[..k].iter().map(|l| ((l - max_logit) / self.temp_score).exp()).collect();
                     let sum: f32 = ex.iter().sum();
                     let base: Vec<f32> = ex.iter().map(|p| if sum > 0.0 { p / sum } else { 1.0 / k as f32 }).collect();
                     let n = levels.len();

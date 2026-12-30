@@ -118,7 +118,7 @@ This section records the actual state observed in the repository at the baseline
 - Existing CI workflow: .github/workflows/ci.yml
 - The repository tree at the reviewed commit did not contain a docs directory or this architecture document.
 
-The repository README describes Mindex as a modular decision model/runtime assembled from tokenizer, encoder, and decision-head pieces. It also describes the model as capable of acting as a small generative LLM or hybrid. The current source code does not implement a general autoregressive text-generation decoder. That README statement must be treated as an aspirational or outdated description, not as a verified capability.
+The repository README at that commit described Mindex as a modular decision model/runtime assembled from tokenizer, encoder, and decision-head pieces. It also described the model as capable of acting as a small generative LLM or hybrid. That wording has since been corrected in README.md; the model is now described as a typed decision model whose encoder is pretrained with masked language modeling. The current source code does not implement a general autoregressive text-generation decoder.
 
 ### 2.2 Existing model path
 

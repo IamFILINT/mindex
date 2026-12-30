@@ -43,12 +43,14 @@ CLINC150 is already in the repo as `data/intent_train.txt`, `data/intent_val.txt
 
 `scripts/prepare_external_data.py` reads these folders and writes files under `data/generated/` (gitignored):
 
-- `mlm_corpus.txt`: normalized and deduplicated text from CLINC plus up to 6,000 rows per external dataset, used for MLM pretraining.
-- `intent_train_merged.txt`: CLINC train+val plus mapped assistant rows from `massive_en`, `hwu64`, and `snips`. Up to 100 external rows per CLINC route are added. Rows without a clear CLINC match are skipped.
-- `intent_ext_eval.txt`: held-out mapped rows from MASSIVE/SNIPS validation+test and a 10% hash split of HWU64, used for route evaluation.
+- `mlm_corpus.txt`: normalized and deduplicated text from CLINC train+val plus up to 6,000 rows per external dataset folder. It is used to train the subword tokenizer and for MLM pretraining. Current output: 57,420 lines.
+- `intent_train_merged.txt`: CLINC train+val (deduplicated against the CLINC test set) plus mapped assistant rows from `massive_en`, `hwu64`, and `snips`. Up to 300 external rows per CLINC route are added. External rows get the majority `needs_human` and `priority` labels of their mapped CLINC route. Rows without a clear CLINC match are skipped. Current output: 25,282 rows.
+- `intent_ext_eval.txt`: held-out mapped rows from MASSIVE/SNIPS validation+test and a 10% hash split of HWU64, with duplicates against training and the CLINC test set removed. Current output: 3,780 rows.
 
-Text is lowercased and stripped to lowercase letters, digits, and single spaces to match the CLINC format.
+Text is lowercased and stripped to lowercase letters, digits, and single spaces to match the CLINC format. The tokenizer applies the same normalization when it encodes text.
 The other datasets (`banking77`, `bitext_customer_support`, `hint3`, `bavard_nlu_meta`) are used only in the MLM corpus because their intent labels do not match the CLINC 150 routes.
+
+A `train-large` run trains the tokenizer and MLM encoder on `mlm_corpus.txt`, then fine-tunes the decision heads on `intent_train_merged.txt`. It evaluates on `intent_test.txt` and `intent_ext_eval.txt`.
 
 ## Datasets not downloaded
 

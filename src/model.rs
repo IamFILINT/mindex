@@ -7,6 +7,8 @@ use crate::tensor::{Embedding, Linear, Tensor};
 use crate::tokenizer::Tokenizer;
 use rand::prelude::*;
 use serde::{Deserialize, Serialize};
+
+fn default_one() -> f32 { 1.0 }
 use std::collections::HashMap;
 use std::path::Path;
 
@@ -247,6 +249,12 @@ pub struct HeadWeights {
     query_proj: Option<LinearWeights>,
     #[serde(default)]
     pool_proj: Option<LinearWeights>,
+    #[serde(default = "default_one")]
+    temp_noul: f32,
+    #[serde(default = "default_one")]
+    temp_choice: f32,
+    #[serde(default = "default_one")]
+    temp_score: f32,
 }
 
 fn model_weights(model: &Model) -> ModelWeights {
@@ -283,6 +291,9 @@ pub fn head_weights(h: &DecisionHead) -> HeadWeights {
         score_proj: linear_weights(&h.score_proj),
         query_proj: Some(linear_weights(&h.query_proj)),
         pool_proj: Some(linear_weights(&h.pool_proj)),
+        temp_noul: h.temp_noul,
+        temp_choice: h.temp_choice,
+        temp_score: h.temp_score,
     }
 }
 
@@ -337,6 +348,9 @@ pub fn apply_head_weights(head: &mut DecisionHead, weights: HeadWeights) {
             head.pool_proj.bias.data.iter_mut().for_each(|v| *v = 0.0);
         }
     }
+    if weights.temp_noul.is_finite() && weights.temp_noul > 0.0 { head.temp_noul = weights.temp_noul; }
+    if weights.temp_choice.is_finite() && weights.temp_choice > 0.0 { head.temp_choice = weights.temp_choice; }
+    if weights.temp_score.is_finite() && weights.temp_score > 0.0 { head.temp_score = weights.temp_score; }
 }
 
 fn apply_linear(l: &mut Linear, w: LinearWeights) {
@@ -580,6 +594,128 @@ impl Model {
             .filter_map(|l| Self::parse_labeled_line(l))
             .collect()
     }
+}
+
+impl Model {
+    /// Fit one temperature per head on held-out examples (minimizes NLL).
+    pub fn fit_temperatures(&mut self, examples: &[LabeledExample]) -> (f32, f32, f32) {
+        let dim = self.config.dim;
+        let mut routes: Vec<String> = examples.iter().map(|e| e.route.clone()).collect();
+        routes.sort();
+        routes.dedup();
+        let route_to_idx: std::collections::HashMap<String, usize> =
+            routes.iter().enumerate().map(|(i, r)| (r.clone(), i)).collect();
+        let option_embs: Vec<Vec<f32>> = routes.iter()
+            .map(|r| self.encode_pooled(&r.replace('_', " ").to_lowercase()))
+            .collect();
+        let inv_sqrt_dim = 1.0 / (dim.max(1) as f32).sqrt();
+
+        let mut noul_logits: Vec<f32> = Vec::new();
+        let mut noul_targets: Vec<f32> = Vec::new();
+        let mut choice_logits: Vec<Vec<f32>> = Vec::new();
+        let mut choice_targets: Vec<usize> = Vec::new();
+        let mut score_logits: Vec<Vec<f32>> = Vec::new();
+        let mut score_targets: Vec<usize> = Vec::new();
+
+        for ex in examples {
+            let pooled = self.encode_pooled(&ex.text);
+            // noul logit
+            let mut nl = self.head.noul_proj.bias.data[0];
+            for d in 0..dim { nl += pooled[d] * self.head.noul_proj.weight.data[d]; }
+            noul_logits.push(nl);
+            noul_targets.push(ex.needs_human.clamp(0.0, 1.0));
+
+            // choice logits
+            let mut q = vec![0.0f32; dim];
+            for j in 0..dim {
+                let mut acc = self.head.query_proj.bias.data[j];
+                let row = &self.head.query_proj.weight.data[j * dim..(j + 1) * dim];
+                for d in 0..dim { acc += row[d] * pooled[d]; }
+                q[j] = acc;
+            }
+            let nc = routes.len().min(self.config.num_choices);
+            let mut clog = vec![0.0f32; nc];
+            for c in 0..nc {
+                let mut acc = self.head.choice_proj.bias.data[c];
+                let wc = &self.head.choice_proj.weight.data[c * dim..c * dim + dim];
+                for d in 0..dim { acc += pooled[d] * wc[d]; }
+                if let Some(e) = option_embs.get(c) {
+                    let exd: f32 = q.iter().zip(e.iter()).map(|(a, b)| a * b).sum();
+                    acc += exd * inv_sqrt_dim;
+                }
+                clog[c] = acc;
+            }
+            if let Some(&ti) = route_to_idx.get(&ex.route) {
+                if ti < nc {
+                    choice_logits.push(clog);
+                    choice_targets.push(ti);
+                }
+            }
+
+            // score logits
+            let mut slog = vec![0.0f32; 3];
+            for c in 0..3 {
+                let mut acc = self.head.score_proj.bias.data[c];
+                let wc = &self.head.score_proj.weight.data[c * dim..(c + 1) * dim];
+                for d in 0..dim { acc += pooled[d] * wc[d]; }
+                slog[c] = acc;
+            }
+            let si = match ex.priority.as_str() { "low" => 0, "high" => 2, _ => 1 };
+            score_logits.push(slog);
+            score_targets.push(si);
+        }
+
+        let grid: Vec<f32> = (1..=60).map(|i| 0.5 + i as f32 * 0.05).collect();
+        let best_t_noul = grid.iter().copied().min_by(|&a, &b| {
+            let la = noul_nll(&noul_logits, &noul_targets, a);
+            let lb = noul_nll(&noul_logits, &noul_targets, b);
+            la.partial_cmp(&lb).unwrap_or(std::cmp::Ordering::Equal)
+        }).unwrap_or(1.0);
+        let best_t_choice = grid.iter().copied().min_by(|&a, &b| {
+            let la = softmax_nll(&choice_logits, &choice_targets, a);
+            let lb = softmax_nll(&choice_logits, &choice_targets, b);
+            la.partial_cmp(&lb).unwrap_or(std::cmp::Ordering::Equal)
+        }).unwrap_or(1.0);
+        let best_t_score = grid.iter().copied().min_by(|&a, &b| {
+            let la = softmax_nll(&score_logits, &score_targets, a);
+            let lb = softmax_nll(&score_logits, &score_targets, b);
+            la.partial_cmp(&lb).unwrap_or(std::cmp::Ordering::Equal)
+        }).unwrap_or(1.0);
+
+        self.head.temp_noul = best_t_noul;
+        self.head.temp_choice = best_t_choice;
+        self.head.temp_score = best_t_score;
+        (best_t_noul, best_t_choice, best_t_score)
+    }
+}
+
+fn noul_nll(logits: &[f32], targets: &[f32], t: f32) -> f64 {
+    let mut s = 0.0f64;
+    for (l, y) in logits.iter().zip(targets) {
+        let yy = *y as f64;
+        let p = 1.0 / (1.0 + (-(*l as f64 / t as f64)).exp());
+        let p = p.clamp(1e-9, 1.0 - 1e-9);
+        s += -(yy * p.ln() + (1.0 - yy) * (1.0 - p).ln());
+    }
+    s / logits.len().max(1) as f64
+}
+
+fn softmax_nll(logits: &[Vec<f32>], targets: &[usize], t: f32) -> f64 {
+    let mut s = 0.0f64;
+    for (lg, &y) in logits.iter().zip(targets) {
+        let mx = lg.iter().copied().fold(f32::NEG_INFINITY, f32::max) as f64;
+        let mut sum = 0.0f64;
+        let mut vals = Vec::with_capacity(lg.len());
+        for &v in lg {
+            let e = ((v as f64 - mx) / t as f64).exp();
+            vals.push(e);
+            sum += e;
+        }
+        let p = vals[y] / sum;
+        let p = p.clamp(1e-9, 1.0);
+        s += -p.ln();
+    }
+    s / logits.len().max(1) as f64
 }
 
 fn dot(a: &[f32], b: &[f32]) -> f32 {
