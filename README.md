@@ -77,7 +77,7 @@ The manual `train-large` job trains the model only on CI:
 
 1. `scripts/prepare_external_data.py` builds the MLM corpus and merged route data from CLINC and `data/external/`.
 2. `train` runs MLM pretraining on the merged corpus (vocab 6144, dim 96, 2 layers, 4 heads).
-3. `train-decisions` runs supervised fine-tuning on the merged route set with label smoothing for calibration (not on `needs_human`) and an option-text residual on the choice head, then `eval` scores the CLINC test split and a mapped external held-out split. `eval` reports accuracy, ECE (expected calibration error), and Brier score for each question type.
+3. `train-decisions` runs supervised fine-tuning on the merged route set. It uses label smoothing for calibration (not on `needs_human`), an option-text residual on the choice head, balanced route weights, a push-pull alignment loss, dropout, weight decay, and warm-up with cosine learning-rate decay. These add no model weights. Then `eval` scores the CLINC test split and a mapped external held-out split. `eval` reports accuracy, ECE (expected calibration error), and Brier score for each question type.
 4. The trained model is uploaded as the `mindex-trained-model` artifact.
 
 ## License

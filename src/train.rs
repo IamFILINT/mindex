@@ -7,6 +7,25 @@ use crate::tokenizer::Tokenizer;
 use rand::prelude::*;
 use std::path::Path;
 
+// Supervised-training settings. These add no model weights.
+const SUPERVISED_DROPOUT: f32 = 0.1;
+const PROTO_TAU: f32 = 0.2;
+const PROTO_WEIGHT: f32 = 0.2;
+const WEIGHT_DECAY: f32 = 0.01;
+
+/// Learning-rate schedule: short warm-up, then cosine decay to 5% of base LR.
+fn scheduled_lr(base_lr: f32, step: usize, total_steps: usize, warmup_steps: usize) -> f32 {
+    if total_steps == 0 { return base_lr; }
+    let step = step.max(1).min(total_steps);
+    if step <= warmup_steps {
+        return base_lr * step as f32 / warmup_steps.max(1) as f32;
+    }
+    let span = (total_steps - warmup_steps).max(1) as f32;
+    let progress = ((step - warmup_steps) as f32 / span).min(1.0);
+    let cosine = 0.5 * (1.0 + (std::f32::consts::PI * progress).cos());
+    base_lr * (0.05 + 0.95 * cosine)
+}
+
 pub struct Trainer {
     pub lr: f32,
     pub batch_size: usize,
@@ -708,7 +727,7 @@ fn supervised_offsets(model: &Model) -> Vec<(usize, usize)> {
     offs
 }
 
-fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f32, target_score: usize, offs: &[(usize, usize)], option_embs: &[Vec<f32>]) -> (f32, Vec<f32>) {
+fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f32, target_score: usize, offs: &[(usize, usize)], option_embs: &[Vec<f32>], option_hats: &[Vec<f32>], route_weight: f32, dropout: f32, rng: &mut impl RngCore) -> (f32, Vec<f32>) {
     let dim = model.config.dim;
     let seq = ids.len();
     let num_heads = model.config.num_heads;
@@ -723,6 +742,21 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
     let mut pooled = vec![0.0f32; dim];
     for i in 0..seq {
         for d in 0..dim { pooled[d] += h[i * dim + d] * inv_seq; }
+    }
+
+    // Dropout on the pooled state for regularization. No new weights.
+    let mut drop_mask = vec![1.0f32; dim];
+    if dropout > 0.0 {
+        let keep = 1.0 - dropout;
+        for d in 0..dim {
+            if rng.gen::<f32>() < dropout {
+                drop_mask[d] = 0.0;
+                pooled[d] = 0.0;
+            } else {
+                drop_mask[d] = 1.0 / keep;
+                pooled[d] *= drop_mask[d];
+            }
+        }
     }
 
     // Query vector for option-text matching.
@@ -754,9 +788,9 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
     // Label smoothing keeps predicted probabilities calibrated.
     let smooth = 0.05f32;
     let route_target = |c: usize| (1.0 - smooth) * if c == target { 1.0 } else { 0.0 } + smooth / nc as f32;
-    let route_loss: f32 = (0..nc).map(|c| -route_target(c) * probs[c].max(1e-9).ln()).sum();
+    let route_loss: f32 = route_weight * (0..nc).map(|c| -route_target(c) * probs[c].max(1e-9).ln()).sum::<f32>();
     let mut dlogits = probs;
-    for c in 0..nc { dlogits[c] -= route_target(c); }
+    for c in 0..nc { dlogits[c] = route_weight * (dlogits[c] - route_target(c)); }
 
     // Escalation (needs_human) head.
     let noul_w = &model.head.noul_proj.weight.data[..dim];
@@ -786,7 +820,39 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
     let score_loss: f32 = (0..nscore).map(|c| -score_target(c) * score_probs[c].max(1e-9).ln()).sum();
     let dscore: Vec<f32> = (0..nscore).map(|c| score_probs[c] - score_target(c)).collect();
 
-    let loss = route_loss + noul_loss + score_loss;
+    // Push-pull alignment: pull the pooled state toward its route-text embedding
+    // and push it away from all other route-text embeddings. No new weights.
+    let mut proto_loss = 0.0f32;
+    let mut d_proto_pooled = vec![0.0f32; dim];
+    if option_hats.len() >= nc {
+        let p_norm = pooled.iter().map(|x| x * x).sum::<f32>().sqrt();
+        if p_norm > 1e-6 {
+            let p_hat: Vec<f32> = pooled.iter().map(|x| x / p_norm).collect();
+            let inv_tau = 1.0 / PROTO_TAU;
+            let mut sim = vec![0.0f32; nc];
+            for c in 0..nc {
+                let s: f32 = p_hat.iter().zip(option_hats[c].iter()).map(|(a, b)| a * b).sum();
+                sim[c] = s * inv_tau;
+            }
+            let sm = sim.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+            let mut pprobs = vec![0.0f32; nc];
+            let mut psum = 0.0f32;
+            for c in 0..nc { pprobs[c] = (sim[c] - sm).exp(); psum += pprobs[c]; }
+            for c in 0..nc { pprobs[c] /= psum; }
+            proto_loss = (0..nc).map(|c| -route_target(c) * pprobs[c].max(1e-9).ln()).sum();
+            let mut d_p_hat = vec![0.0f32; dim];
+            for c in 0..nc {
+                let ds = (pprobs[c] - route_target(c)) * inv_tau * PROTO_WEIGHT * route_weight;
+                for d in 0..dim { d_p_hat[d] += ds * option_hats[c][d]; }
+            }
+            let dot: f32 = p_hat.iter().zip(d_p_hat.iter()).map(|(a, b)| a * b).sum();
+            for d in 0..dim {
+                d_proto_pooled[d] = (d_p_hat[d] - p_hat[d] * dot) / p_norm;
+            }
+        }
+    }
+
+    let loss = route_loss + noul_loss + score_loss + PROTO_WEIGHT * route_weight * proto_loss;
     if !loss.is_finite() || dlogits.iter().any(|x| !x.is_finite()) || !dnoul.is_finite() || dscore.iter().any(|x| !x.is_finite()) {
         return (0.0, vec![0.0; total]);
     }
@@ -847,9 +913,10 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
         }
         g[score_off.0 + score_w_len + c] += ds;
     }
+    for d in 0..dim { d_pooled[d] += d_proto_pooled[d]; }
     let mut grad_h = vec![0.0f32; seq * dim];
     for i in 0..seq {
-        for d in 0..dim { grad_h[i * dim + d] = d_pooled[d] * inv_seq; }
+        for d in 0..dim { grad_h[i * dim + d] = d_pooled[d] * drop_mask[d] * inv_seq; }
     }
 
     // backward through encoder layers
@@ -968,7 +1035,7 @@ fn supervised_single(model: &Model, ids: &[usize], target: usize, target_noul: f
 fn adam_apply_supervised(model: &mut Model, grads: &[f32], m: &mut [f32], v: &mut [f32], t: usize, lr: f32, b1: f32, b2: f32, eps: f32) {
     let lr_t = lr * (1.0 - b2.powi(t as i32)).sqrt() / (1.0 - b1.powi(t as i32));
     let mut idx = 0usize;
-    let mut apply = |g: &mut [f32], mm: &mut [f32], vv: &mut [f32]| {
+    let mut apply = |g: &mut [f32], mm: &mut [f32], vv: &mut [f32], decay: bool| {
         for i in 0..g.len() {
             let gr = grads[idx]; idx += 1;
             mm[i] = b1 * mm[i] + (1.0 - b1) * gr;
@@ -976,71 +1043,72 @@ fn adam_apply_supervised(model: &mut Model, grads: &[f32], m: &mut [f32], v: &mu
             if !gr.is_finite() { continue; }
             let mh = mm[i] / (1.0 - b1.powi(t as i32));
             let vh = vv[i] / (1.0 - b2.powi(t as i32));
-            let updated = g[i] - lr_t * mh / (vh.sqrt() + eps);
+            let mut updated = g[i] - lr_t * mh / (vh.sqrt() + eps);
+            if decay { updated -= lr_t * WEIGHT_DECAY * g[i]; }
             if updated.is_finite() { g[i] = updated; }
         }
     };
 
     let emb_len = model.embedding.weight.data.len();
     let pos_len = model.pos_embedding.data.len();
-    apply(&mut model.embedding.weight.data, &mut m[..emb_len], &mut v[..emb_len]);
+    apply(&mut model.embedding.weight.data, &mut m[..emb_len], &mut v[..emb_len], true);
     let mut off = emb_len;
-    apply(&mut model.pos_embedding.data, &mut m[off..off + pos_len], &mut v[off..off + pos_len]);
+    apply(&mut model.pos_embedding.data, &mut m[off..off + pos_len], &mut v[off..off + pos_len], true);
     off += pos_len;
 
     for layer in &mut model.encoder.layers {
         for lw in [&mut layer.attention.q_proj, &mut layer.attention.k_proj, &mut layer.attention.v_proj, &mut layer.attention.out_proj] {
             let wl = lw.weight.data.len();
             let bl = lw.bias.data.len();
-            apply(&mut lw.weight.data, &mut m[off..off + wl], &mut v[off..off + wl]);
+            apply(&mut lw.weight.data, &mut m[off..off + wl], &mut v[off..off + wl], true);
             off += wl;
-            apply(&mut lw.bias.data, &mut m[off..off + bl], &mut v[off..off + bl]);
+            apply(&mut lw.bias.data, &mut m[off..off + bl], &mut v[off..off + bl], false);
             off += bl;
         }
         for lw in [&mut layer.feed_forward.w1, &mut layer.feed_forward.w2] {
             let wl = lw.weight.data.len();
             let bl = lw.bias.data.len();
-            apply(&mut lw.weight.data, &mut m[off..off + wl], &mut v[off..off + wl]);
+            apply(&mut lw.weight.data, &mut m[off..off + wl], &mut v[off..off + wl], true);
             off += wl;
-            apply(&mut lw.bias.data, &mut m[off..off + bl], &mut v[off..off + bl]);
+            apply(&mut lw.bias.data, &mut m[off..off + bl], &mut v[off..off + bl], false);
             off += bl;
         }
         let ln1_wl = layer.ln1.weight.data.len();
         let ln1_bl = layer.ln1.bias.data.len();
-        apply(&mut layer.ln1.weight.data, &mut m[off..off + ln1_wl], &mut v[off..off + ln1_wl]);
+        apply(&mut layer.ln1.weight.data, &mut m[off..off + ln1_wl], &mut v[off..off + ln1_wl], false);
         off += ln1_wl;
-        apply(&mut layer.ln1.bias.data, &mut m[off..off + ln1_bl], &mut v[off..off + ln1_bl]);
+        apply(&mut layer.ln1.bias.data, &mut m[off..off + ln1_bl], &mut v[off..off + ln1_bl], false);
         off += ln1_bl;
         let ln2_wl = layer.ln2.weight.data.len();
         let ln2_bl = layer.ln2.bias.data.len();
-        apply(&mut layer.ln2.weight.data, &mut m[off..off + ln2_wl], &mut v[off..off + ln2_wl]);
+        apply(&mut layer.ln2.weight.data, &mut m[off..off + ln2_wl], &mut v[off..off + ln2_wl], false);
         off += ln2_wl;
-        apply(&mut layer.ln2.bias.data, &mut m[off..off + ln2_bl], &mut v[off..off + ln2_bl]);
+        apply(&mut layer.ln2.bias.data, &mut m[off..off + ln2_bl], &mut v[off..off + ln2_bl], false);
         off += ln2_bl;
     }
     let head_wl = model.head.choice_proj.weight.data.len();
     let head_bl = model.head.choice_proj.bias.data.len();
-    apply(&mut model.head.choice_proj.weight.data, &mut m[off..off + head_wl], &mut v[off..off + head_wl]);
+    apply(&mut model.head.choice_proj.weight.data, &mut m[off..off + head_wl], &mut v[off..off + head_wl], true);
     off += head_wl;
-    apply(&mut model.head.choice_proj.bias.data, &mut m[off..off + head_bl], &mut v[off..off + head_bl]);
+    apply(&mut model.head.choice_proj.bias.data, &mut m[off..off + head_bl], &mut v[off..off + head_bl], false);
     off += head_bl;
     let noul_wl = model.head.noul_proj.weight.data.len();
     let noul_bl = model.head.noul_proj.bias.data.len();
-    apply(&mut model.head.noul_proj.weight.data, &mut m[off..off + noul_wl], &mut v[off..off + noul_wl]);
+    apply(&mut model.head.noul_proj.weight.data, &mut m[off..off + noul_wl], &mut v[off..off + noul_wl], true);
     off += noul_wl;
-    apply(&mut model.head.noul_proj.bias.data, &mut m[off..off + noul_bl], &mut v[off..off + noul_bl]);
+    apply(&mut model.head.noul_proj.bias.data, &mut m[off..off + noul_bl], &mut v[off..off + noul_bl], false);
     off += noul_bl;
     let score_wl = model.head.score_proj.weight.data.len();
     let score_bl = model.head.score_proj.bias.data.len();
-    apply(&mut model.head.score_proj.weight.data, &mut m[off..off + score_wl], &mut v[off..off + score_wl]);
+    apply(&mut model.head.score_proj.weight.data, &mut m[off..off + score_wl], &mut v[off..off + score_wl], true);
     off += score_wl;
-    apply(&mut model.head.score_proj.bias.data, &mut m[off..off + score_bl], &mut v[off..off + score_bl]);
+    apply(&mut model.head.score_proj.bias.data, &mut m[off..off + score_bl], &mut v[off..off + score_bl], false);
     off += score_bl;
     let query_wl = model.head.query_proj.weight.data.len();
     let query_bl = model.head.query_proj.bias.data.len();
-    apply(&mut model.head.query_proj.weight.data, &mut m[off..off + query_wl], &mut v[off..off + query_wl]);
+    apply(&mut model.head.query_proj.weight.data, &mut m[off..off + query_wl], &mut v[off..off + query_wl], true);
     off += query_wl;
-    apply(&mut model.head.query_proj.bias.data, &mut m[off..off + query_bl], &mut v[off..off + query_bl]);
+    apply(&mut model.head.query_proj.bias.data, &mut m[off..off + query_bl], &mut v[off..off + query_bl], false);
 }
 
 /// Fine-tune encoder and decision heads on labeled examples (full backprop).
@@ -1076,9 +1144,31 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
     let (b1, b2, eps) = (0.9f32, 0.999f32, 1e-8f32);
     let mut flat = vec![0.0f32; n_params];
     let mut epoch_losses = Vec::new();
+
+    // Route weights: routes with more rows get less weight (inverse sqrt frequency).
+    let mut route_counts = vec![0usize; routes.len()];
+    for (_, target, _, _) in &seqs { route_counts[*target] += 1; }
+    let mean_count = seqs.len() as f32 / routes.len().max(1) as f32;
+    let mut route_weights: Vec<f32> = route_counts.iter()
+        .map(|&c| (mean_count / c.max(1) as f32).sqrt())
+        .collect();
+    let mean_weight = seqs.iter().map(|(_, target, _, _)| route_weights[*target]).sum::<f32>()
+        / seqs.len() as f32;
+    if mean_weight > 0.0 {
+        for w in route_weights.iter_mut() { *w /= mean_weight; }
+    }
+
+    let batches_per_epoch = (seqs.len() + batch_size.max(1) - 1) / batch_size.max(1);
+    let total_steps = batches_per_epoch * epochs;
+    let warmup_steps = (total_steps / 10).max(1);
+
     for _ in 0..epochs {
         // Refresh option-text embeddings from the current encoder once per epoch.
         let option_embs: Vec<Vec<f32>> = route_option_texts.iter().map(|t| model.encode_pooled(t)).collect();
+        let option_hats: Vec<Vec<f32>> = option_embs.iter().map(|e| {
+            let n = e.iter().map(|x| x * x).sum::<f32>().sqrt();
+            if n > 1e-6 { e.iter().map(|x| x / n).collect() } else { vec![0.0; e.len()] }
+        }).collect();
         let mut order: Vec<usize> = (0..seqs.len()).collect();
         order.shuffle(rng);
         let mut loss_sum = 0.0f64;
@@ -1088,7 +1178,10 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
             let mut batch_loss = 0.0f32;
             for &idx in batch {
                 let (ids, target, target_noul, target_score) = &seqs[idx];
-                let (loss, g) = supervised_single(model, ids, *target, *target_noul, *target_score, &offs, &option_embs);
+                let (loss, g) = supervised_single(
+                    model, ids, *target, *target_noul, *target_score, &offs,
+                    &option_embs, &option_hats, route_weights[*target], SUPERVISED_DROPOUT, &mut *rng,
+                );
                 batch_loss += loss;
                 add_into(&mut flat, &g);
             }
@@ -1104,7 +1197,8 @@ pub fn train_supervised(model: &mut Model, examples: &[crate::model::LabeledExam
                 for x in flat.iter_mut() { *x /= norm; }
             }
             t += 1;
-            adam_apply_supervised(model, &flat, &mut m, &mut v, t, lr, b1, b2, eps);
+            let step_lr = scheduled_lr(lr, t, total_steps, warmup_steps);
+            adam_apply_supervised(model, &flat, &mut m, &mut v, t, step_lr, b1, b2, eps);
         }
         epoch_losses.push((loss_sum / count.max(1) as f64) as f32);
     }
